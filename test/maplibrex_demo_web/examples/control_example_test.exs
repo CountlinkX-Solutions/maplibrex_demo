@@ -44,6 +44,29 @@ defmodule MaplibrexDemoWeb.Examples.ControlExampleTest do
     assert has_element?(view, "#assign-basemap", "positron")
   end
 
+  test "a position button moves the same control, form and all", %{conn: conn} do
+    view = mount_example(conn)
+
+    view |> element("#example-control-position-bottom-right") |> render_click()
+
+    assert has_element?(
+             view,
+             ~s(#example-control-basemaps[phx-hook="ControlHook"][data-config*='"position":"bottom-right"'])
+           )
+
+    assert has_element?(view, "#example-control-basemaps-content #example-control-basemap-form")
+    assert has_element?(view, ~s(#example-control-position-bottom-right[aria-pressed="true"]))
+    assert has_element?(view, "#assign-position", "bottom-right")
+  end
+
+  test "an unknown position is ignored", %{conn: conn} do
+    view = mount_example(conn)
+
+    render_click(view, "position", %{"position" => "middle"})
+
+    assert has_element?(view, "#assign-position", "top-left")
+  end
+
   test "an unknown basemap is ignored", %{conn: conn} do
     view = mount_example(conn)
 

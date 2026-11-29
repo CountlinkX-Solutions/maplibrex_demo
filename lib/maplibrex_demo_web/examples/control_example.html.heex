@@ -11,8 +11,9 @@
 
   <%!-- Anything in the slot becomes the control: here a form with radio
         buttons. Its bindings work as anywhere else in the LiveView, and its
-        content follows the assigns: the page's theme picks the choices. --%>
-  <.control id="example-control-basemaps" map_id="example-control-map" position="top-left">
+        content follows the assigns: the page's theme picks the choices. A
+        new position moves the same control. --%>
+  <.control id="example-control-basemaps" map_id="example-control-map" position={@position}>
     <form id="example-control-basemap-form" phx-change="basemap" class="px-3 py-2 font-sans">
       <fieldset>
         <legend class="mb-1 text-label font-bold">{gettext("Basemap")}</legend>
@@ -35,7 +36,20 @@
     </form>
   </.control>
 
-  <div class="border-t border-line px-4 py-4">
+  <div class="space-y-4 border-t border-line px-4 py-4">
+    <.example_group id="example-control-positions" label="position" code>
+      <.example_button
+        :for={position <- positions()}
+        id={"example-control-position-#{position}"}
+        code
+        pressed={@position == position}
+        phx-click="position"
+        phx-value-position={position}
+      >
+        {position}
+      </.example_button>
+    </.example_group>
+
     <.example_note id="example-control-hint" icon="hero-cursor-arrow-rays-micro">
       {gettext(
         "Choose a basemap in the control on the map: the form's phx-change sets the assign."
@@ -43,5 +57,9 @@
     </.example_note>
   </div>
 
-  <.example_readout values={[basemap: @chosen[@theme], style: style_url(@chosen[@theme])]} />
+  <.example_readout values={[
+    basemap: @chosen[@theme],
+    style: style_url(@chosen[@theme]),
+    position: @position
+  ]} />
 </div>
