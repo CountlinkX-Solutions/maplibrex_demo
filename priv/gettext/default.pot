@@ -550,6 +550,7 @@ msgstr ""
 msgid "Roadmap"
 msgstr ""
 
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:50
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:101
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:67
 #: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
@@ -594,7 +595,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:41
 #: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:30
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:28
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:24
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:25
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:36
@@ -996,7 +997,7 @@ msgstr ""
 msgid "Sample data: connections between twenty US cities, and points generated for the demo. None of it is real. Click an arc, a hexagon or a point."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:48
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr ""
