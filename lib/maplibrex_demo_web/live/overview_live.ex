@@ -8,7 +8,8 @@ defmodule MaplibrexDemoWeb.OverviewLive do
   deck.gl, the reasons); the code in them and the minimal template are
   copied from it. Keep them in step with it, except the dependency: the
   Hex release when the demo runs that release, and the library's `main`
-  branch while `main` is ahead of Hex (see `install_dependency/1`). Every
+  branch when it runs a checkout ahead of Hex (`MAPLIBREX_PATH`, see
+  `install_dependency/1`). Every
   count is computed from `MaplibrexDemoWeb.Catalogue`.
   """
   use MaplibrexDemoWeb, :live_view
@@ -475,9 +476,9 @@ defmodule MaplibrexDemoWeb.OverviewLive do
 
   When the demo runs the release Hex has, the dependency is that release's
   requirement (`Catalogue.hex_requirement/1`), followed by a line saying the
-  demo itself runs the library's `main` branch, which has nothing unreleased
-  beyond it. While `main` is ahead of Hex, the dependency is `main`, after a
-  line saying the Hex release lacks the fixes the roadmap lists.
+  demo itself runs that release. While it runs a checkout ahead of Hex
+  (`MAPLIBREX_PATH`), the dependency is `main`, after a line saying the Hex
+  release lacks the fixes the roadmap lists.
   """
   attr :version, :string, required: true
   attr :hex, :string, required: true
@@ -517,7 +518,7 @@ defmodule MaplibrexDemoWeb.OverviewLive do
       class="mt-3 max-w-measure text-body text-ink-muted"
     >
       {gettext(
-        "The demo itself runs the library's main branch, which has nothing unreleased beyond MaplibreX %{hex}, the latest release on Hex.",
+        "The demo itself runs MaplibreX %{hex}, the latest release on Hex.",
         hex: @hex
       )}
     </p>

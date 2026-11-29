@@ -20,9 +20,9 @@ defmodule MaplibrexDemoWeb.Catalogue do
       behaviour that does not. The issue is linked.
     * `:planned` — cannot be used yet; the linked issue tracks the fix.
 
-  Statuses follow the library's `main` branch, derived from its open issues.
-  Problems that affect every component the same way do not change individual
-  statuses; the roadmap lists what the library's next release fixes.
+  Statuses follow the release the demo runs, derived from the library's open
+  issues. Problems that affect every component the same way do not change
+  individual statuses; the roadmap lists what the latest release fixes.
 
   Text is translated when these functions are called, so call them per render
   rather than caching their result across locales.
@@ -35,11 +35,12 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @issues_url "https://github.com/CountlinkX-Solutions/maplibrex/issues"
 
-  # The latest MaplibreX version published on Hex. It cannot be read from the
-  # library the demo runs, which follows `main`, so it is written here once.
-  # Bump it whenever the library publishes a release on Hex: the overview's
+  # The latest MaplibreX version published on Hex, the one mix.exs depends on
+  # by default. It is written here rather than read from the library because
+  # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
+  # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.2.1"
+  @hex_release "0.3.0"
 
   @family_ids [:map, :markers, :layers, :sources, :controls, :three_d, :advanced]
 
@@ -670,14 +671,15 @@ defmodule MaplibrexDemoWeb.Catalogue do
   end
 
   @doc """
-  The library's next release and what it fixes, each item with the issues
-  it closes (#3 only for layers, sources and terrain).
+  The release whose fixes the roadmap lists, and what it fixes, each item
+  with the issues it closes.
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it; the demo follows `main`, so the statuses
-  already reflect it. Source: the library's 0.2.0 changelog and its closed
-  issues. No dates: the library has not announced one.
+  `:published` once Hex has it. Source: the library's 0.3.0 changelog and
+  its closed issues; the items are the faults the statuses cited before
+  0.3.0. The issues the library moved to 0.4.0 are still open, and the
+  statuses cite the ones that limit a component.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -685,42 +687,60 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.2.0"
+    version = "0.3.0"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [3],
+          issues: [21, 25, 26],
           text:
             gettext(
-              "Layers, sources and terrain apply changes to their assigns after mount. Controls do not yet."
+              "The map uses the configured defaults, turns on debug logging with `debug={true}`, and applies changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` and `attribution_control` after mount."
             )
         },
         %{
-          issues: [4, 16],
-          text: gettext("Sources, layers and terrain survive a change of map style.")
-        },
-        %{
-          issues: [5, 12, 17],
+          issues: [35, 36, 37],
           text:
             gettext(
-              "A layer, source or terrain appears whatever its place in the template and whenever it mounts."
+              "A marker's popup opens above the marker and can be added, removed or emptied after mount; a popup with the default `anchor` no longer makes MapLibre throw."
             )
         },
         %{
-          issues: [15],
+          issues: [22],
           text:
-            gettext("Components placed inside `<.map>` update like the ones placed next to it.")
+            gettext(
+              "The JS commands of `geojson_layer` and `popup` act in the browser instead of pushing an event to the LiveView."
+            )
         },
         %{
-          issues: [18],
-          text: gettext("Removing a source together with its layers leaves nothing on the map.")
+          issues: [3, 38, 39],
+          text:
+            gettext(
+              "The control components and `zoom_range` follow their assigns after mount; a `<.control_button>` stays inside its `<.control_group>`, and `orientation=\"horizontal\"` lays the group out in a row."
+            )
         },
         %{
-          issues: [20],
-          text: gettext("`layer:source_loaded` is sent once the layer's source has loaded.")
+          issues: [19, 40],
+          text:
+            gettext(
+              "`<.terrain_control enabled={true}>` works at mount and turns its terrain off when removed; `show_user_heading={false}` on `<.geolocate_control>` no longer hides the location dot, and `geolocate:user_location_updated` reports the user's position."
+            )
+        },
+        %{
+          issues: [10, 24],
+          text:
+            gettext(
+              "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
+            )
+        },
+        %{
+          issues: [34, 27],
+          text:
+            gettext(
+              "`<.custom_layer>` follows changes to its uniforms and other attributes after mount, and goes back above the basemap after a change of map style."
+            )
         }
       ]
     }
@@ -751,10 +771,10 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.2.1"` for 0.2.1, as the library README
+  and its later patch releases: `"~> 0.3.0"` for 0.3.0, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
-  release.
+  release, 0.2.1.
   """
   @spec hex_requirement(String.t()) :: String.t()
   def hex_requirement(hex \\ @hex_release) do
@@ -764,8 +784,9 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   Whether `version` is ahead of the release on Hex, `hex` (by default
-  `hex_release/0`): true while the library's `main` branch carries work that
-  is not published yet. A version that cannot be parsed is not ahead.
+  `hex_release/0`): true while the demo runs a checkout (`MAPLIBREX_PATH`)
+  that carries work not published yet. A version that cannot be parsed is
+  not ahead.
   """
   @spec unreleased?(String.t(), String.t()) :: boolean()
   def unreleased?(version, hex \\ @hex_release) do
