@@ -9,7 +9,9 @@
     />
   </.example_frame>
 
-  <%!-- Markers sit next to <.map>, not inside it, and name it with map_id. --%>
+  <%!-- Markers sit next to <.map>, not inside it, and name it with map_id.
+        A click on the marker opens its popup above the pin; an empty
+        popup_text gives it none. --%>
   <.marker
     id="example-marker"
     map_id="example-marker-map"
@@ -79,6 +81,7 @@
     color: @color,
     scale: @scale,
     draggable: @draggable,
+    popup_text: shown(@popup_text),
     pins: length(@pins)
   ]} />
 </div>

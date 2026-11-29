@@ -59,18 +59,23 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExampleTest do
     assert has_element?(view, "#assign-draggable", "false")
   end
 
-  test "a blank popup text keeps the last one", %{conn: conn} do
+  test "a blank popup text removes the popup, and a new text adds it back", %{conn: conn} do
     view = mount_example(conn)
-
-    view
-    |> element("#example-marker-options")
-    |> render_change(%{"scale" => "1.0", "draggable" => "true", "popup_text" => "Kept"})
+    assert has_element?(view, "#assign-popup_text", "Drag me to a new place.")
 
     view
     |> element("#example-marker-options")
     |> render_change(%{"scale" => "1.0", "draggable" => "true", "popup_text" => "  "})
 
-    assert has_element?(view, config("example-marker", ~s(\\"text\\":\\"Kept\\")))
+    refute has_element?(view, config("example-marker", ~s(\\"popup\\":)))
+    assert has_element?(view, "#assign-popup_text", "—")
+
+    view
+    |> element("#example-marker-options")
+    |> render_change(%{"scale" => "1.0", "draggable" => "true", "popup_text" => "Back again"})
+
+    assert has_element?(view, config("example-marker", ~s(\\"text\\":\\"Back again\\")))
+    assert has_element?(view, "#assign-popup_text", "Back again")
   end
 
   test "marker:drag_end brings the dropped position back into the assigns", %{conn: conn} do

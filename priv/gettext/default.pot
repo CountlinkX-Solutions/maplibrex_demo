@@ -177,7 +177,7 @@ msgstr ""
 msgid "Browse the components"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:173
+#: lib/maplibrex_demo_web/examples/map_example.ex:175
 #, elixir-autogen, elixir-format
 msgid "Buenos Aires"
 msgstr ""
@@ -360,7 +360,7 @@ msgstr ""
 msgid "Loading the map"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:172
+#: lib/maplibrex_demo_web/examples/map_example.ex:174
 #, elixir-autogen, elixir-format
 msgid "Madrid"
 msgstr ""
@@ -390,7 +390,7 @@ msgstr ""
 msgid "Meant to add an atmospheric sky to 3D views; it cannot render yet."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:174
+#: lib/maplibrex_demo_web/examples/map_example.ex:176
 #, elixir-autogen, elixir-format
 msgid "Nairobi"
 msgstr ""
@@ -597,7 +597,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:36
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:34
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
@@ -890,12 +890,12 @@ msgstr ""
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:66
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "Add and remove markers"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:68
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Add at the centre"
 msgstr ""
@@ -920,7 +920,7 @@ msgstr ""
 msgid "Dolomites"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:36
+#: lib/maplibrex_demo_web/examples/marker_example.ex:37
 #, elixir-autogen, elixir-format
 msgid "Drag me to a new place."
 msgstr ""
@@ -970,7 +970,7 @@ msgstr ""
 msgid "Previous and next scenario"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:71
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Remove the last"
 msgstr ""
