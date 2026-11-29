@@ -1,7 +1,8 @@
 defmodule MaplibrexDemoWeb.Examples.ControlGroupExample do
   @moduledoc """
-  The example of `<.control_group>`: three buttons shown as one map
-  control, each setting the map's zoom from the server.
+  The example of `<.control_group>`: three `<.control_button>` components
+  shown as one map control, each setting the map's zoom from the server,
+  laid out in the orientation the assigns choose.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -23,9 +24,11 @@ defmodule MaplibrexDemoWeb.Examples.ControlGroupExample do
     %{id: "street", zoom: 16, icon: "hero-map-pin"}
   ]
 
+  @orientations ~w(vertical horizontal)
+
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, zoom: 11, map_error: nil)}
+    {:ok, assign(socket, zoom: 11, orientation: "vertical", map_error: nil)}
   end
 
   # From the buttons in the group.
@@ -36,6 +39,13 @@ defmodule MaplibrexDemoWeb.Examples.ControlGroupExample do
       level -> {:noreply, assign(socket, :zoom, level.zoom)}
     end
   end
+
+  def handle_event("orientation", %{"orientation" => orientation}, socket)
+      when orientation in @orientations do
+    {:noreply, assign(socket, :orientation, orientation)}
+  end
+
+  def handle_event("orientation", _params, socket), do: {:noreply, socket}
 
   # The visitor can zoom the map too; map:moved keeps the zoom assign in
   # step, so a button always has a new zoom to set.
@@ -51,6 +61,7 @@ defmodule MaplibrexDemoWeb.Examples.ControlGroupExample do
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp levels, do: @levels
+  defp orientations, do: @orientations
 
   defp label("country"), do: gettext("Zoom to the country")
   defp label("city"), do: gettext("Zoom to the city")
