@@ -9,10 +9,10 @@
     />
   </.example_frame>
 
-  <%!-- MaplibreX reads a control's options only when it mounts (#3). They are
-        part of the id, so new options mount a new control in their place. --%>
+  <%!-- The control follows its assigns: a new position moves it, a new
+        container_id replaces it in the same place. --%>
   <.fullscreen_control
-    id={"example-fullscreen-#{@position}-#{@container_id || "map"}"}
+    id="example-fullscreen"
     map_id="example-fullscreen-map"
     position={@position}
     container_id={@container_id}
