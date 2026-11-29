@@ -1,4 +1,18 @@
 <div id="particles-scenario">
+  <%!-- The shaders are strings, and every other attribute is an assign the
+        layer follows after mount. The component can come before its map:
+        the layer is added once the map can take it. --%>
+  <.custom_layer
+    id="scenario-particles-layer"
+    map_id="scenario-particles-map"
+    vertex_shader={vertex_shader()}
+    fragment_shader={fragment_shader()}
+    uniforms={@uniforms}
+    before_id={@before_id}
+    min_zoom={@min_zoom}
+    max_zoom={@max_zoom}
+  />
+
   <.example_frame error={@map_error} error_id="scenario-particles-map-error" tall>
     <%!-- Dark in both themes: the white particles would vanish on a light
           basemap. --%>
@@ -6,22 +20,12 @@
       id="scenario-particles-map"
       center={[0, 20]}
       zoom={1.6}
-      style="https://tiles.openfreemap.org/styles/dark"
+      style={style_url(@basemap)}
       class="h-full w-full"
     />
   </.example_frame>
 
   <.navigation_control id="scenario-particles-navigation" map_id="scenario-particles-map" />
-
-  <%!-- The shaders are strings. The uniforms here are the ones the layer
-        mounts with; later changes are pushed (#34, see the module). --%>
-  <.custom_layer
-    id="scenario-particles-layer"
-    map_id="scenario-particles-map"
-    vertex_shader={vertex_shader()}
-    fragment_shader={fragment_shader()}
-    uniforms={@uniforms}
-  />
 
   <div class="space-y-4 border-t border-line px-4 py-4">
     <div class="grid gap-x-8 gap-y-4 lg:grid-cols-[auto_1fr]">
@@ -48,6 +52,58 @@
           phx-value-color={name}
         >
           <.example_swatch color={css_color(color)} />{inspect(color)}
+        </.example_button>
+      </.example_group>
+
+      <.example_group id="scenario-particles-basemaps" label="basemap" code>
+        <.example_button
+          :for={basemap <- basemaps()}
+          id={"scenario-particles-basemap-#{basemap}"}
+          code
+          pressed={@basemap == basemap}
+          phx-click="basemap"
+          phx-value-basemap={basemap}
+        >
+          {basemap}
+        </.example_button>
+      </.example_group>
+
+      <.example_group id="scenario-particles-before-id" label="before_id" code>
+        <.example_button
+          :for={before_id <- before_ids()}
+          id={"scenario-particles-before-id-#{before_id || "nil"}"}
+          code
+          pressed={@before_id == before_id}
+          phx-click="before_id"
+          phx-value-before_id={before_id || ""}
+        >
+          {inspect(before_id)}
+        </.example_button>
+      </.example_group>
+
+      <.example_group id="scenario-particles-min-zoom" label="min_zoom" code>
+        <.example_button
+          :for={zoom <- min_zooms()}
+          id={"scenario-particles-min-zoom-#{zoom || "nil"}"}
+          code
+          pressed={@min_zoom == zoom}
+          phx-click="min_zoom"
+          phx-value-zoom={zoom || ""}
+        >
+          {inspect(zoom)}
+        </.example_button>
+      </.example_group>
+
+      <.example_group id="scenario-particles-max-zoom" label="max_zoom" code>
+        <.example_button
+          :for={zoom <- max_zooms()}
+          id={"scenario-particles-max-zoom-#{zoom || "nil"}"}
+          code
+          pressed={@max_zoom == zoom}
+          phx-click="max_zoom"
+          phx-value-zoom={zoom || ""}
+        >
+          {inspect(zoom)}
         </.example_button>
       </.example_group>
     </div>
@@ -90,6 +146,7 @@
         max="10"
         step="0.5"
       />
+      <%!-- Pushed to the layer with update_uniforms_<id>: see the module. --%>
       <.example_range field={@options[:opacity]} label="opacity" min="0" max="1" step="0.05" />
     </.form>
   </div>
@@ -99,6 +156,11 @@
     speed: @speed,
     turbulence: @turbulence,
     direction: "#{@direction}°",
-    point_size: @point_size
+    point_size: @point_size,
+    opacity: @opacity,
+    basemap: @basemap,
+    before_id: inspect(@before_id),
+    min_zoom: inspect(@min_zoom),
+    max_zoom: inspect(@max_zoom)
   ]} />
 </div>
