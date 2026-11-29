@@ -150,4 +150,77 @@ defmodule MaplibrexDemoWeb.Examples.MapExampleTest do
 
     refute has_element?(view, ~s(#example-map[data-config*="\\"attributionControl\\":false"]))
   end
+
+  describe "the opening flight" do
+    defp flies?(view), do: has_element?(view, ~s(#example-map[data-config*='"fly":{']))
+
+    test "the map opens far out and flies to its camera", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert flies?(view)
+      assert has_element?(view, ~s(#example-map[data-config*='"center":[-3.7038,40.4168]']))
+    end
+
+    test "replay takes the map out of the page and puts it back, nested markers too",
+         %{conn: conn} do
+      view = mount_example(conn)
+      view |> element("#example-place-nairobi") |> render_click()
+
+      reply = view |> element("#example-fly-replay") |> render_click()
+
+      # The reply to the click has no map; the example's next message adds a
+      # new one, which flies again, to the camera in the assigns.
+      assert reply |> LazyHTML.from_fragment() |> LazyHTML.query("#example-map") |> Enum.empty?()
+      assert flies?(view)
+      assert has_element?(view, ~s(#example-map[data-config*="36.8219"]))
+      assert has_element?(view, ~s(#example-map-place-nairobi[phx-hook="MarkerHook"]))
+    end
+  end
+
+  describe "limits and options after mount" do
+    defp set_limits(view, params) do
+      view
+      |> element("#example-limits")
+      |> render_change(
+        Map.merge(
+          %{"max_zoom" => "22", "interactive" => "true", "attribution_control" => "true"},
+          params
+        )
+      )
+    end
+
+    test "start at MapLibre's defaults", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, ~s(#example-map[data-config*='"maxZoom":22']))
+      assert has_element?(view, ~s(#example-map[data-config*='"interactive":true']))
+      assert has_element?(view, ~s(#example-map[data-config*='"attributionControl":true']))
+    end
+
+    test "max_zoom, interactive and attribution_control follow the form", %{conn: conn} do
+      view = mount_example(conn)
+
+      set_limits(view, %{
+        "max_zoom" => "9",
+        "interactive" => "false",
+        "attribution_control" => "false"
+      })
+
+      assert has_element?(view, ~s(#example-map[data-config*='"maxZoom":9']))
+      assert has_element?(view, ~s(#example-map[data-config*='"interactive":false']))
+      assert has_element?(view, ~s(#example-map[data-config*='"attributionControl":false']))
+      assert has_element?(view, "#assign-max_zoom", "9")
+      assert has_element?(view, "#assign-interactive", "false")
+      assert has_element?(view, "#assign-attribution_control", "false")
+    end
+
+    test "a max_zoom that is not a number keeps the last one", %{conn: conn} do
+      view = mount_example(conn)
+      set_limits(view, %{"max_zoom" => "12"})
+
+      set_limits(view, %{"max_zoom" => "many"})
+
+      assert has_element?(view, "#assign-max_zoom", "12")
+    end
+  end
 end

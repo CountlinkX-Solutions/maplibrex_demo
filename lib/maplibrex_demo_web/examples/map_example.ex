@@ -1,6 +1,7 @@
 defmodule MaplibrexDemoWeb.Examples.MapExample do
   @moduledoc """
-  The reference example for `<.map>`: a camera driven from the server,
+  The reference example for `<.map>`: an opening flight, a camera driven from
+  the server, limits and options that follow the assigns after mount,
   commands that run in the browser, the map's events coming back, and
   components nested in the map that follow the assigns.
 
@@ -43,7 +44,9 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
       socket
       |> assign(home: @home, place: @home.id, markers: true, last_click: nil, map_error: nil)
       |> assign(:markers_form, to_form(%{"markers" => true}))
+      |> assign(:mounted, true)
       |> assign_camera(center: @home.center, zoom: @home.zoom, pitch: 0, bearing: 0)
+      |> assign_limits(max_zoom: 22, interactive: true, attribution_control: true)
 
     {:ok, socket}
   end
@@ -75,6 +78,35 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
      assign_camera(socket, zoom: number(zoom), pitch: number(pitch), bearing: number(bearing))}
   end
 
+  # The limits and options follow their assigns after mount too: a lower
+  # max_zoom zooms the map out into the new range (and map:moved reports it),
+  # interactive turns the mouse, touch and keyboard off and on.
+  def handle_event("limits", params, socket) do
+    %{"max_zoom" => max_zoom, "interactive" => interactive, "attribution_control" => attribution} =
+      params
+
+    max_zoom =
+      case Integer.parse(max_zoom) do
+        {max_zoom, ""} -> max_zoom
+        _ -> socket.assigns.max_zoom
+      end
+
+    {:noreply,
+     assign_limits(socket,
+       max_zoom: max_zoom,
+       interactive: interactive == "true",
+       attribution_control: attribution == "true"
+     )}
+  end
+
+  # `fly` is read when the map mounts, so the replay mounts a new map: this
+  # reply takes the map out of the page, and the next one (handle_info below)
+  # puts it back. The new map flies to the camera in the assigns.
+  def handle_event("replay", _params, socket) do
+    send(self(), :remount)
+    {:noreply, assign(socket, :mounted, false)}
+  end
+
   # Events from the map. MaplibreX debounces map:moved by 150 ms, so keeping
   # the camera in the assigns does not flood the socket while panning.
 
@@ -98,6 +130,9 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
   # map:loaded and map:zoom_changed arrive too; this example does not use them.
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
+  @impl true
+  def handle_info(:remount, socket), do: {:noreply, assign(socket, :mounted, true)}
+
   # The camera lives in plain assigns, which <.map> reads, and in a form for
   # the sliders.
   defp assign_camera(socket, camera) do
@@ -111,6 +146,22 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
       })
 
     assign(socket, :camera, form)
+  end
+
+  defp assign_limits(socket, limits) do
+    socket = assign(socket, limits)
+
+    %{max_zoom: max_zoom, interactive: interactive, attribution_control: attribution} =
+      socket.assigns
+
+    form =
+      to_form(%{
+        "max_zoom" => max_zoom,
+        "interactive" => interactive,
+        "attribution_control" => attribution
+      })
+
+    assign(socket, :limits, form)
   end
 
   defp place_list, do: @places

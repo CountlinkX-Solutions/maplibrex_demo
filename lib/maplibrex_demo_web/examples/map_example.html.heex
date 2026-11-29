@@ -1,12 +1,20 @@
 <div id="map-example">
   <.example_frame error={@map_error} error_id="example-map-error">
+    <%!-- fly: the map opens far out and flies to its camera, once, when it
+          mounts; with reduced motion it opens there at once. Every other
+          attribute follows its assign after mount. --%>
     <.map
+      :if={@mounted}
       id="example-map"
       center={@center}
       zoom={@zoom}
       pitch={@pitch}
       bearing={@bearing}
+      max_zoom={@max_zoom}
+      interactive={@interactive}
+      attribution_control={@attribution_control}
       style={basemap(@theme)}
+      fly
       class="h-full w-full"
     >
       <%!-- Nested in <.map>: rendered right after the map element, so they
@@ -72,30 +80,57 @@
         />
       </.form>
 
+      <.form
+        for={@limits}
+        id="example-limits"
+        phx-change="limits"
+        class="grid w-full gap-4 pt-1 sm:grid-cols-[1fr_auto_auto] sm:items-end"
+      >
+        <.example_range field={@limits[:max_zoom]} label="max_zoom" min="4" max="22" step="1" />
+        <.example_checkbox field={@limits[:interactive]} label="interactive" />
+        <.example_checkbox field={@limits[:attribution_control]} label="attribution_control" />
+      </.form>
+
       <.form for={@markers_form} id="example-markers" phx-change="markers" class="pt-1">
         <.example_checkbox field={@markers_form[:markers]} label=":if markers" />
       </.form>
     </.example_group>
 
-    <%!-- Commands: JS structs that run in the browser, with no round trip. --%>
-    <.example_group id="example-commands" label={gettext("Run commands")}>
-      <.example_button id="example-zoom-in" code phx-click={MapCmd.zoom_in("example-map")}>
-        zoom_in
-      </.example_button>
-      <.example_button id="example-zoom-out" code phx-click={MapCmd.zoom_out("example-map")}>
-        zoom_out
-      </.example_button>
-      <.example_button id="example-reset-north" code phx-click={MapCmd.reset_north("example-map")}>
-        reset_north
-      </.example_button>
-      <.example_button
-        id="example-fly-home"
-        code
-        phx-click={MapCmd.fly_to("example-map", @home.center, @home.zoom, duration: 2000)}
-      >
-        fly_to
-      </.example_button>
-    </.example_group>
+    <div class="space-y-4">
+      <%!-- Commands: JS structs that run in the browser, with no round trip. --%>
+      <.example_group id="example-commands" label={gettext("Run commands")}>
+        <.example_button id="example-zoom-in" code phx-click={MapCmd.zoom_in("example-map")}>
+          zoom_in
+        </.example_button>
+        <.example_button id="example-zoom-out" code phx-click={MapCmd.zoom_out("example-map")}>
+          zoom_out
+        </.example_button>
+        <.example_button
+          id="example-reset-north"
+          code
+          phx-click={MapCmd.reset_north("example-map")}
+        >
+          reset_north
+        </.example_button>
+        <.example_button
+          id="example-fly-home"
+          code
+          phx-click={MapCmd.fly_to("example-map", @home.center, @home.zoom, duration: 2000)}
+        >
+          fly_to
+        </.example_button>
+      </.example_group>
+
+      <%!-- fly is read when the map mounts: the replay mounts a new map. --%>
+      <.example_group id="example-fly" label="fly" code>
+        <.example_button id="example-fly-replay" phx-click="replay">
+          {gettext("Replay the flight")}
+        </.example_button>
+        <.example_note id="example-fly-note" icon="hero-information-circle-micro">
+          {gettext("Once per mount. With reduced motion, the map opens where it lands.")}
+        </.example_note>
+      </.example_group>
+    </div>
   </div>
 
   <%!-- The assigns as they are now: map:moved and map:clicked keep them current. --%>
@@ -106,6 +141,9 @@
     zoom: @zoom,
     pitch: @pitch,
     bearing: @bearing,
-    last_click: lng_lat(@last_click)
+    last_click: lng_lat(@last_click),
+    max_zoom: @max_zoom,
+    interactive: @interactive,
+    attribution_control: @attribution_control
   ]} />
 </div>
