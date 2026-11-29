@@ -177,7 +177,7 @@ msgstr ""
 msgid "Browse the components"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:124
+#: lib/maplibrex_demo_web/examples/map_example.ex:173
 #, elixir-autogen, elixir-format
 msgid "Buenos Aires"
 msgstr ""
@@ -360,7 +360,7 @@ msgstr ""
 msgid "Loading the map"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:123
+#: lib/maplibrex_demo_web/examples/map_example.ex:172
 #, elixir-autogen, elixir-format
 msgid "Madrid"
 msgstr ""
@@ -390,7 +390,7 @@ msgstr ""
 msgid "Meant to add an atmospheric sky to 3D views; it cannot render yet."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:125
+#: lib/maplibrex_demo_web/examples/map_example.ex:174
 #, elixir-autogen, elixir-format
 msgid "Nairobi"
 msgstr ""
@@ -550,7 +550,7 @@ msgstr ""
 msgid "Roadmap"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:81
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:101
 #: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
 #: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:73
 #, elixir-autogen, elixir-format
@@ -596,7 +596,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:24
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:28
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:34
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:32
@@ -1450,4 +1450,14 @@ msgstr ""
 #: lib/maplibrex_demo_web/live/overview_live.ex:266
 #, elixir-autogen, elixir-format
 msgid "maplibre-gl 6 starts its worker from separate files that esbuild does not copy into your build, and without them the map draws no tile data; maplibre-gl 5 needs none of this. MaplibreX's `mix maplibrex.copy_worker` copies them next to `app.js`: add it to the asset aliases in `mix.exs`, after esbuild:"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:130
+#, elixir-autogen, elixir-format
+msgid "Once per mount. With reduced motion, the map opens where it lands."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:127
+#, elixir-autogen, elixir-format
+msgid "Replay the flight"
 msgstr ""
