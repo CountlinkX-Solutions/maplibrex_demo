@@ -71,6 +71,31 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExampleTest do
     assert has_element?(view, "##{@layer}")
   end
 
+  test "hide and show set the layer's visibility in the browser, with no event to the server",
+       %{conn: conn} do
+    view = mount_example(conn)
+
+    for {id, visibility} <- [
+          {"example-geojson-hide", "none"},
+          {"example-geojson-show", "visible"}
+        ] do
+      assert has_element?(view, ~s(##{id}[phx-click*="maplibrex:layer_set_layout_property"]))
+      assert has_element?(view, ~s(##{id}[phx-click*="#{@layer}"]))
+      assert has_element?(view, ~s(##{id}[phx-click*="#{visibility}"]))
+      refute has_element?(view, ~s(##{id}[phx-click*='"push"']))
+    end
+  end
+
+  test "hide and show are disabled while :if has removed the layer", %{conn: conn} do
+    view = mount_example(conn)
+    refute has_element?(view, "#example-geojson-hide[disabled]")
+
+    set_options(view, %{"visible" => "false"})
+
+    assert has_element?(view, "#example-geojson-hide[disabled]")
+    assert has_element?(view, "#example-geojson-show[disabled]")
+  end
+
   test "layer:feature_clicked shows the clicked point", %{conn: conn} do
     view = mount_example(conn)
 

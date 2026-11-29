@@ -1,13 +1,16 @@
 defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
   @moduledoc """
   The example of `<.geojson_layer>`: GeoJSON points drawn as a circle layer
-  whose paint follows assigns, shown and hidden with `:if`, with the clicked
-  point coming back as `layer:feature_clicked`.
+  whose paint follows assigns, added and removed with `:if`, hidden and shown
+  in the browser by commands, with the clicked point coming back as
+  `layer:feature_clicked`.
   """
   use MaplibrexDemoWeb, :live_view
 
   import MaplibreX.Components
   import MaplibrexDemoWeb.Examples.ExampleComponents
+
+  alias MaplibreX.Components.GeoJSONLayer, as: LayerCmd
 
   # Demo plumbing, not needed in an application: applies the page's locale,
   # copies each map event to the page's Events tab and keeps @theme on the

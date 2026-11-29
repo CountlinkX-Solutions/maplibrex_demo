@@ -20,29 +20,52 @@
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">
-    <%!-- Assigns: each control changes an assign; the layer follows. --%>
-    <.example_group id="example-geojson-assigns" label={gettext("Set assigns")}>
-      <.example_button
-        :for={{name, hex} <- colors()}
-        id={"example-geojson-color-#{name}"}
-        code
-        pressed={@color == hex}
-        phx-click="color"
-        phx-value-color={hex}
-      >
-        <.example_swatch color={hex} />{hex}
-      </.example_button>
+    <div class="grid gap-x-8 gap-y-4 lg:grid-cols-[1fr_auto]">
+      <%!-- Assigns: each control changes an assign; the layer follows. --%>
+      <.example_group id="example-geojson-assigns" label={gettext("Set assigns")}>
+        <.example_button
+          :for={{name, hex} <- colors()}
+          id={"example-geojson-color-#{name}"}
+          code
+          pressed={@color == hex}
+          phx-click="color"
+          phx-value-color={hex}
+        >
+          <.example_swatch color={hex} />{hex}
+        </.example_button>
 
-      <.form
-        for={@options}
-        id="example-geojson-options"
-        phx-change="options"
-        class="grid w-full gap-4 pt-2 sm:max-w-lg sm:grid-cols-[1fr_auto] sm:items-end"
-      >
-        <.example_range field={@options[:radius]} label="radius" min="3" max="20" />
-        <.example_checkbox field={@options[:visible]} label="visible" />
-      </.form>
-    </.example_group>
+        <.form
+          for={@options}
+          id="example-geojson-options"
+          phx-change="options"
+          class="grid w-full gap-4 pt-2 sm:max-w-lg sm:grid-cols-[1fr_auto] sm:items-end"
+        >
+          <.example_range field={@options[:radius]} label="radius" min="3" max="20" />
+          <.example_checkbox field={@options[:visible]} label="visible" />
+        </.form>
+      </.example_group>
+
+      <%!-- Commands: JS structs that hide and show the layer in the browser,
+            with no round trip, where :if above removes it and its source. --%>
+      <.example_group id="example-geojson-commands" label={gettext("Run commands")}>
+        <.example_button
+          id="example-geojson-hide"
+          code
+          disabled={!@visible}
+          phx-click={LayerCmd.hide("example-geojson-points")}
+        >
+          hide
+        </.example_button>
+        <.example_button
+          id="example-geojson-show"
+          code
+          disabled={!@visible}
+          phx-click={LayerCmd.show("example-geojson-points")}
+        >
+          show
+        </.example_button>
+      </.example_group>
+    </div>
 
     <.example_note id="example-geojson-sample-data">
       {gettext("Sample data: twelve points placed on a ring for this example. Click one.")}
