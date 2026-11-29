@@ -49,8 +49,8 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       refute code =~ "github:"
 
       assert count(step, ~s(#install-hex-release[data-state="released"])) == 1
-      assert text(step, "#install-hex-release") =~ "main"
-      assert text(step, "#install-hex-release") =~ "0.3.0"
+      assert text(step, "#install-hex-release") =~ "runs MaplibreX 0.3.0"
+      refute text(step, "#install-hex-release") =~ "main"
       assert count(step, "#install-hex-release a") == 0
     end
 
@@ -67,7 +67,7 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       assert count(step, ~s(#install-hex-release a[href="/roadmap#next-release-heading"])) == 1
     end
 
-    test "says in Spanish which branch the demo runs, in both states" do
+    test "says in Spanish what the demo runs, in both states" do
       # The locale belongs to this test's process only.
       Gettext.put_locale(MaplibrexDemoWeb.Gettext, "es")
 
@@ -77,7 +77,7 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       unreleased =
         render_note(&OverviewLive.install_dependency/1, version: "0.3.0", hex: "0.2.0")
 
-      assert text(released, "#install-hex-release") =~ "La propia demo ejecuta la rama main"
+      assert text(released, "#install-hex-release") =~ "La propia demo ejecuta MaplibreX 0.3.0"
       assert text(unreleased, "#install-hex-release") =~ "La demo usa la rama main"
     end
 
@@ -291,12 +291,15 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       assert text(lead, "#roadmap-lead") =~ "release on Hex is 0.1.1"
     end
 
-    test "says main has nothing unreleased once Hex has caught up" do
-      lead = render_note(&RoadmapLive.lead/1, version: "0.2.0", hex: "0.2.0")
+    test "names the release on Hex as the one the demo runs when it runs that release" do
+      lead = render_note(&RoadmapLive.lead/1, version: "0.3.0", hex: "0.3.0")
 
       assert count(lead, ~s(#roadmap-lead[data-state="released"])) == 1
-      assert text(lead, "#roadmap-lead") =~ "MaplibreX 0.2.0, the latest release on Hex"
-      assert text(lead, "#roadmap-lead") =~ "nothing unreleased"
+
+      assert text(lead, "#roadmap-lead") =~
+               "MaplibreX 0.3.0, the latest release on Hex, which this demo runs"
+
+      refute text(lead, "#roadmap-lead") =~ "main"
     end
 
     test "lists every limited and planned component and no stable one", %{conn: conn} do
@@ -328,7 +331,7 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
     test "shows what the release published on Hex fixes, with its issues", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/roadmap")
 
-      assert has_element?(view, "#next-release-heading", "0.2.0")
+      assert has_element?(view, "#next-release-heading", "0.3.0")
       assert has_element?(view, ~s(#next-release-state[data-state="published"]))
 
       for %{issues: issues} <- Catalogue.next_release().items, number <- issues do

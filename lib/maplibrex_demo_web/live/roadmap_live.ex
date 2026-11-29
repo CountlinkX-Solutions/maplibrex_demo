@@ -1,7 +1,7 @@
 defmodule MaplibrexDemoWeb.RoadmapLive do
   @moduledoc """
-  What does not fully work yet, and what the library's `main` branch fixes
-  that the release on Hex does not have.
+  What does not fully work yet in the MaplibreX release the demo runs, and
+  what that release fixes.
 
   The list is the catalogue filtered to limited and planned components, so it
   changes whenever a status does. The lead compares the version the demo runs
@@ -117,12 +117,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} reworks how layers, sources and terrain join and leave the map. It is merged on the library's main branch but not yet published on Hex, and no release date has been announced. This demo follows main, so the statuses above already include these fixes.",
+              "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} reworks how layers, sources and terrain join and leave the map. It is published on Hex.",
+              "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
@@ -177,9 +177,9 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
 
   @doc """
   The page's lead, given the `version` the demo runs and the `hex` release.
-  While the library's `main` is ahead of Hex it names both, and says the
-  fixes Hex lacks are at the end; otherwise it says `main` has nothing
-  unreleased.
+  While the demo runs a checkout ahead of Hex (`MAPLIBREX_PATH`) it names
+  both, and says the fixes Hex lacks are at the end; otherwise it names the
+  release on Hex as the one the demo runs.
   """
   attr :version, :string, required: true
   attr :hex, :string, required: true
@@ -201,7 +201,7 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         )}
       <% else %>
         {gettext(
-          "What does not fully work yet in MaplibreX %{version}, the latest release on Hex. The library's main branch, which this demo runs, has nothing unreleased beyond it. Every status that is not stable links to the library issue that explains it.",
+          "What does not fully work yet in MaplibreX %{version}, the latest release on Hex, which this demo runs. Every status that is not stable links to the library issue that explains it.",
           version: @hex
         )}
       <% end %>

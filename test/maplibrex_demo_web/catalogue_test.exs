@@ -281,25 +281,29 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "next_release/0" do
-    test "reports 0.2.0 as published on Hex, with the issues it fixes" do
+    test "reports 0.3.0 as published on Hex, with the issues it fixes" do
       release = Catalogue.next_release()
 
-      assert release.version == "0.2.0"
+      assert release.version == "0.3.0"
       assert release.state == :published
 
       assert release.items |> Enum.flat_map(& &1.issues) |> Enum.sort() ==
-               [3, 4, 5, 12, 15, 16, 17, 18, 20]
+               [3, 10, 19, 21, 22, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 40]
     end
 
     test "reports the release as published once Hex has it" do
-      assert Catalogue.next_release("0.1.1").state == :merged
-      assert Catalogue.next_release("0.2.0").state == :published
+      assert Catalogue.next_release("0.2.1").state == :merged
+      assert Catalogue.next_release("0.3.0").state == :published
     end
   end
 
   describe "hex_release/0 and unreleased?/2" do
     test "the Hex release is a version" do
       assert {:ok, _version} = Version.parse(Catalogue.hex_release())
+    end
+
+    test "the Hex release is 0.3.0, the one the demo depends on" do
+      assert Catalogue.hex_release() == "0.3.0"
     end
 
     test "a version ahead of the Hex release is unreleased" do
