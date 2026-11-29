@@ -107,6 +107,74 @@ defmodule MaplibrexDemoWeb.Examples.PopupExampleTest do
     assert has_element?(view, ~s(#example-popup-cmd-open[phx-click*="[12.4922,41.8902]"]))
   end
 
+  describe "LiveView bindings in the popup's content" do
+    test "the like button counts, and the popup shows the count", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, "#example-popup-content #example-popup-like[phx-click=like]")
+      assert has_element?(view, "#example-popup-content #example-popup-likes", "0 likes")
+
+      view |> element("#example-popup-like") |> render_click()
+      assert has_element?(view, "#example-popup-likes", "1 like")
+
+      view |> element("#example-popup-like") |> render_click()
+      assert has_element?(view, "#example-popup-likes", "2 likes")
+      assert has_element?(view, "#assign-likes", "2")
+    end
+
+    test "the note form has a labelled input, its length follows phx-change", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, "#example-popup-content form#example-popup-note[phx-change=note]")
+      assert has_element?(view, ~s(#example-popup-note label[for="example-popup-note-text"]))
+      assert has_element?(view, ~s(label[for="example-popup-note-text"]), "Note")
+      assert has_element?(view, ~s(#example-popup-note input#example-popup-note-text[type=text]))
+      assert has_element?(view, "#example-popup-note-length", "0/40")
+
+      view
+      |> element("#example-popup-note")
+      |> render_change(%{"note" => %{"text" => "Lovely place"}})
+
+      assert has_element?(view, ~s(#example-popup-note-text[value="Lovely place"]))
+      assert has_element?(view, "#example-popup-note-length", "12/40")
+      assert has_element?(view, "#assign-note", "—")
+    end
+
+    test "phx-submit saves the note, shown next to the map", %{conn: conn} do
+      view = mount_example(conn)
+
+      view
+      |> element("#example-popup-note")
+      |> render_submit(%{"note" => %{"text" => "  Lovely place "}})
+
+      assert has_element?(view, "#assign-note", "Lovely place")
+
+      view |> element("#example-popup-note") |> render_submit(%{"note" => %{"text" => "   "}})
+      assert has_element?(view, "#assign-note", "—")
+    end
+
+    test "the content stays with the popup through a move", %{conn: conn} do
+      view = mount_example(conn)
+      view |> element("#example-popup-like") |> render_click()
+      view |> element("#example-popup-note") |> render_submit(%{"note" => %{"text" => "Ciao"}})
+
+      view |> element("#example-popup-place-pantheon") |> render_click()
+
+      assert has_element?(view, "#example-popup-content", "Pantheon")
+      assert has_element?(view, "#example-popup-likes", "1 like")
+      assert has_element?(view, ~s(#example-popup-note-text[value="Ciao"]))
+    end
+
+    test "is translated", %{conn: conn} do
+      {:ok, view, _html} = live_isolated(conn, PopupExample, session: %{"locale" => "es"})
+
+      assert has_element?(view, "#example-popup-like", "Me gusta")
+      assert has_element?(view, "#example-popup-likes", "0 me gusta")
+      assert has_element?(view, ~s(label[for="example-popup-note-text"]), "Nota")
+      assert has_element?(view, "#example-popup-note-save", "Guardar")
+    end
+  end
+
   test "map:error is shown over the map", %{conn: conn} do
     view = mount_example(conn)
 

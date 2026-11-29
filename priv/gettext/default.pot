@@ -551,8 +551,8 @@ msgid "Roadmap"
 msgstr ""
 
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:50
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:101
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:67
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:106
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:108
 #: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
 #: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:73
 #, elixir-autogen, elixir-format
@@ -598,10 +598,10 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:25
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:36
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:41
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:30
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:71
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
 #: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:51
 #: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:43
@@ -1098,17 +1098,17 @@ msgstr ""
 msgid "Without `center`, `zoom` or `style`, the defaults configured for the library are not used."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:90
+#: lib/maplibrex_demo_web/examples/popup_example.ex:109
 #, elixir-autogen, elixir-format
 msgid "Colosseum"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:91
+#: lib/maplibrex_demo_web/examples/popup_example.ex:110
 #, elixir-autogen, elixir-format
 msgid "Pantheon"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:92
+#: lib/maplibrex_demo_web/examples/popup_example.ex:111
 #, elixir-autogen, elixir-format
 msgid "Trevi Fountain"
 msgstr ""
@@ -1454,12 +1454,34 @@ msgstr ""
 msgid "maplibre-gl 6 starts its worker from separate files that esbuild does not copy into your build, and without them the map draws no tile data; maplibre-gl 5 needs none of this. MaplibreX's `mix maplibrex.copy_worker` copies them next to `app.js`: add it to the asset aliases in `mix.exs`, after esbuild:"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:130
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:135
 #, elixir-autogen, elixir-format
 msgid "Once per mount. With reduced motion, the map opens where it lands."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:127
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "Replay the flight"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "1 like"
+msgid_plural "%{count} likes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "Like"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "Note"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Save"
 msgstr ""

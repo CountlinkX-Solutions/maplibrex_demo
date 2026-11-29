@@ -3,7 +3,8 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
   The example of `<.popup>`: a popup on its own, not attached to a marker,
   whose place, content, anchor and open state are assigns, opened and closed
   in the browser by commands too, with `popup:opened` and `popup:closed`
-  keeping the server in step.
+  keeping the server in step. Its content is LiveView content: a like
+  button and a note form in it talk to the server like any other.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -36,6 +37,7 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
     {:ok,
      socket
      |> assign(place: hd(@places), anchor: "auto", last_event: nil, map_error: nil)
+     |> assign(likes: 0, note: nil, note_form: note_form(""))
      |> assign_open(true)}
   end
 
@@ -61,6 +63,21 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
 
   def handle_event("anchor", _params, socket), do: {:noreply, socket}
 
+  # From the popup's content: its bindings reach this LiveView as any other.
+
+  def handle_event("like", _params, socket) do
+    {:noreply, update(socket, :likes, &(&1 + 1))}
+  end
+
+  def handle_event("note", %{"note" => %{"text" => text}}, socket) do
+    {:noreply, assign(socket, :note_form, note_form(text))}
+  end
+
+  def handle_event("save_note", %{"note" => %{"text" => text}}, socket) do
+    note = if String.trim(text) != "", do: String.trim(text)
+    {:noreply, assign(socket, note: note, note_form: note_form(text))}
+  end
+
   # Events from the popup. Its close button, a click on the map and the
   # commands open and close it in the browser; popup:opened and popup:closed
   # tell the server, so `open` stays true to what the visitor sees.
@@ -83,6 +100,8 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
   defp assign_open(socket, open) do
     assign(socket, open: open, options: to_form(%{"open" => open}))
   end
+
+  defp note_form(text), do: to_form(%{"text" => text}, as: :note)
 
   defp places, do: @places
   defp anchors, do: @anchors

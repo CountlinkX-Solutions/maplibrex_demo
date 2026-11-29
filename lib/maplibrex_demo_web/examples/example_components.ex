@@ -124,6 +124,27 @@ defmodule MaplibrexDemoWeb.Examples.ExampleComponents do
   end
 
   @doc """
+  A small button in a popup's content. MapLibre draws popups on white in
+  both themes (see `app.css`), so it takes the map's ink, not the page's
+  colours.
+  """
+  attr :type, :string, default: "button"
+  attr :rest, :global, include: ~w(disabled)
+  slot :inner_block, required: true
+
+  def example_popup_button(assigns) do
+    ~H"""
+    <button
+      type={@type}
+      class="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-ui border border-map-ink/25 px-2 font-bold hover:bg-map-ink/5 active:bg-map-ink/10"
+      {@rest}
+    >
+      {render_slot(@inner_block)}
+    </button>
+    """
+  end
+
+  @doc """
   A short note under the controls: that the data is sample data, or what
   the example needs to run.
   """
