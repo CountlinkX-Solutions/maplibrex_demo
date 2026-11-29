@@ -10,44 +10,90 @@
     />
   </.example_frame>
 
-  <%!-- The popup sits next to <.map> and names it with map_id. Where it is
-        and whether it is open are assigns; its content is the slot. The
-        Popup.open/2 and Popup.close/1 helpers need the server to echo
-        them back (#22), so this example sets assigns instead. The anchor
-        is set because the default, "auto", makes MapLibre throw when the
-        popup mounts. --%>
+  <%!-- The popup sits next to <.map> and names it with map_id. Where it is,
+        whether it is open and its anchor are assigns; its content is the
+        slot. Every one of them follows its assign after mount. --%>
   <.popup
     id="example-popup"
     map_id="example-popup-map"
     lng_lat={@place.lng_lat}
     open={@open}
-    anchor="bottom"
+    anchor={@anchor}
   >
     <p class="font-bold">{name(@place.id)}</p>
     <p class="font-mono">{lng_lat(@place.lng_lat)}</p>
   </.popup>
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
-    <%!-- Assigns: a place moves the popup and opens it. --%>
-    <.example_group id="example-popup-places" label={gettext("Set assigns")}>
-      <.example_button
-        :for={place <- places()}
-        id={"example-popup-place-#{place.id}"}
-        pressed={@place.id == place.id}
-        phx-click="place"
-        phx-value-place={place.id}
-      >
-        {name(place.id)}
-      </.example_button>
-    </.example_group>
+    <div class="space-y-4">
+      <%!-- Assigns: a place moves the popup and opens it. --%>
+      <.example_group id="example-popup-places" label={gettext("Set assigns")}>
+        <.example_button
+          :for={place <- places()}
+          id={"example-popup-place-#{place.id}"}
+          pressed={@place.id == place.id}
+          phx-click="place"
+          phx-value-place={place.id}
+        >
+          {name(place.id)}
+        </.example_button>
+      </.example_group>
 
-    <.example_group id="example-popup-toggle" label="open" code>
-      <.form for={@options} id="example-popup-options" phx-change="options" class="py-1.5">
-        <.example_checkbox field={@options[:open]} label="open" />
-      </.form>
+      <div class="flex flex-wrap gap-x-8 gap-y-4">
+        <.example_group id="example-popup-anchor" label="anchor" code>
+          <.example_button
+            :for={anchor <- anchors()}
+            id={"example-popup-anchor-#{anchor}"}
+            code
+            pressed={@anchor == anchor}
+            phx-click="anchor"
+            phx-value-anchor={anchor}
+          >
+            {anchor}
+          </.example_button>
+        </.example_group>
+
+        <.example_group id="example-popup-toggle" label="open" code>
+          <.form for={@options} id="example-popup-options" phx-change="options" class="py-1.5">
+            <.example_checkbox field={@options[:open]} label="open" />
+          </.form>
+        </.example_group>
+      </div>
+    </div>
+
+    <%!-- Commands: JS structs that open and close the popup in the browser,
+          with no round trip; popup:opened and popup:closed then tell the
+          server. --%>
+    <.example_group id="example-popup-commands" label={gettext("Run commands")}>
+      <.example_button
+        id="example-popup-cmd-open"
+        code
+        phx-click={PopupCmd.open("example-popup", @place.lng_lat)}
+      >
+        open
+      </.example_button>
+      <.example_button
+        id="example-popup-cmd-close"
+        code
+        phx-click={PopupCmd.close("example-popup")}
+      >
+        close
+      </.example_button>
+      <.example_button
+        id="example-popup-cmd-toggle"
+        code
+        phx-click={PopupCmd.toggle("example-popup")}
+      >
+        toggle
+      </.example_button>
     </.example_group>
   </div>
 
   <%!-- popup:opened and popup:closed keep open current. --%>
-  <.example_readout values={[place: @place.id, open: @open, last_event: @last_event || "—"]} />
+  <.example_readout values={[
+    place: @place.id,
+    anchor: @anchor,
+    open: @open,
+    last_event: @last_event || "—"
+  ]} />
 </div>

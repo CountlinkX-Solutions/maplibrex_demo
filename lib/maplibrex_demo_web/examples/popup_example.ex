@@ -1,13 +1,16 @@
 defmodule MaplibrexDemoWeb.Examples.PopupExample do
   @moduledoc """
   The example of `<.popup>`: a popup on its own, not attached to a marker,
-  whose place, content and open state are assigns, with `popup:opened` and
-  `popup:closed` keeping the server in step when the visitor closes it.
+  whose place, content, anchor and open state are assigns, opened and closed
+  in the browser by commands too, with `popup:opened` and `popup:closed`
+  keeping the server in step.
   """
   use MaplibrexDemoWeb, :live_view
 
   import MaplibreX.Components
   import MaplibrexDemoWeb.Examples.ExampleComponents
+
+  alias MaplibreX.Components.Popup, as: PopupCmd
 
   # Demo plumbing, not needed in an application: applies the page's locale,
   # copies each map event to the page's Events tab and keeps @theme on the
@@ -24,11 +27,15 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
     %{id: "trevi", lng_lat: [12.4833, 41.9009]}
   ]
 
+  # "auto", the default, lets MapLibre choose the side that keeps the popup
+  # in view; the others pin the popup's top or bottom to its place.
+  @anchors ~w(auto top bottom)
+
   @impl true
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(place: hd(@places), last_event: nil, map_error: nil)
+     |> assign(place: hd(@places), anchor: "auto", last_event: nil, map_error: nil)
      |> assign_open(true)}
   end
 
@@ -47,9 +54,16 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
     {:noreply, assign_open(socket, open == "true")}
   end
 
-  # Events from the popup. Its close button and a click on the map close it
-  # in the browser; popup:closed tells the server, so `open` stays true to
-  # what the visitor sees.
+  # A new anchor replaces the popup with one anchored there, open if it was.
+  def handle_event("anchor", %{"anchor" => anchor}, socket) when anchor in @anchors do
+    {:noreply, assign(socket, :anchor, anchor)}
+  end
+
+  def handle_event("anchor", _params, socket), do: {:noreply, socket}
+
+  # Events from the popup. Its close button, a click on the map and the
+  # commands open and close it in the browser; popup:opened and popup:closed
+  # tell the server, so `open` stays true to what the visitor sees.
 
   def handle_event("popup:opened", _payload, socket) do
     {:noreply, socket |> assign(:last_event, "popup:opened") |> assign_open(true)}
@@ -71,6 +85,7 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
   end
 
   defp places, do: @places
+  defp anchors, do: @anchors
 
   defp name("colosseum"), do: gettext("Colosseum")
   defp name("pantheon"), do: gettext("Pantheon")

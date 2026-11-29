@@ -551,6 +551,7 @@ msgid "Roadmap"
 msgstr ""
 
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:101
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:67
 #: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
 #: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:73
 #, elixir-autogen, elixir-format
@@ -599,7 +600,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:32
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:30
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
 #: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:51
 #: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:43
@@ -1096,17 +1097,17 @@ msgstr ""
 msgid "Without `center`, `zoom` or `style`, the defaults configured for the library are not used."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:75
+#: lib/maplibrex_demo_web/examples/popup_example.ex:90
 #, elixir-autogen, elixir-format
 msgid "Colosseum"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:76
+#: lib/maplibrex_demo_web/examples/popup_example.ex:91
 #, elixir-autogen, elixir-format
 msgid "Pantheon"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:77
+#: lib/maplibrex_demo_web/examples/popup_example.ex:92
 #, elixir-autogen, elixir-format
 msgid "Trevi Fountain"
 msgstr ""

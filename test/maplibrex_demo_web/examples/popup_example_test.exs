@@ -69,6 +69,44 @@ defmodule MaplibrexDemoWeb.Examples.PopupExampleTest do
     assert has_element?(view, "#assign-last_event", "popup:opened")
   end
 
+  test "leaves the anchor to MapLibre until an anchor is chosen", %{conn: conn} do
+    view = mount_example(conn)
+
+    assert has_element?(view, ~s(#{@popup}[data-config*='"anchor":"auto"']))
+    assert has_element?(view, ~s(#example-popup-anchor-auto[aria-pressed="true"]))
+
+    view |> element("#example-popup-anchor-top") |> render_click()
+
+    assert has_element?(view, ~s(#{@popup}[data-config*='"anchor":"top"']))
+    assert has_element?(view, ~s(#example-popup-anchor-top[aria-pressed="true"]))
+    assert has_element?(view, "#assign-anchor", "top")
+  end
+
+  test "an unknown anchor is ignored", %{conn: conn} do
+    view = mount_example(conn)
+
+    render_click(view, "anchor", %{"anchor" => "sideways"})
+
+    assert has_element?(view, "#assign-anchor", "auto")
+  end
+
+  test "the commands act on the popup in the browser, with no event to the server",
+       %{conn: conn} do
+    view = mount_example(conn)
+
+    for {id, event} <- [
+          {"example-popup-cmd-open", "maplibrex:popup_open"},
+          {"example-popup-cmd-close", "maplibrex:popup_close"},
+          {"example-popup-cmd-toggle", "maplibrex:popup_toggle"}
+        ] do
+      assert has_element?(view, ~s(##{id}[phx-click*="#{event}"]))
+      assert has_element?(view, ~s(##{id}[phx-click*="#example-popup"]))
+      refute has_element?(view, ~s(##{id}[phx-click*='"push"']))
+    end
+
+    assert has_element?(view, ~s(#example-popup-cmd-open[phx-click*="[12.4922,41.8902]"]))
+  end
+
   test "map:error is shown over the map", %{conn: conn} do
     view = mount_example(conn)
 
