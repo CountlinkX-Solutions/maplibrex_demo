@@ -29,22 +29,23 @@ defmodule MaplibrexDemoWeb.Examples.ScaleControlExampleTest do
     assert has_element?(view, control(~s(\\"position\\":\\"bottom-left\\")))
   end
 
-  test "a unit button sets the unit and mounts a new control", %{conn: conn} do
+  test "a unit button sets the unit on the same control", %{conn: conn} do
     view = mount_example(conn)
 
     view |> element("#example-scale-unit-imperial") |> render_click()
 
+    assert control_ids(view) == ["example-scale"]
     assert has_element?(view, control(~s(\\"unit\\":\\"imperial\\")))
-    refute has_element?(view, control(~s(\\"unit\\":\\"metric\\")))
     assert has_element?(view, ~s(#example-scale-unit-imperial[aria-pressed="true"]))
     assert has_element?(view, "#assign-unit", "imperial")
   end
 
-  test "a position button moves the control", %{conn: conn} do
+  test "a position button moves the same control", %{conn: conn} do
     view = mount_example(conn)
 
     view |> element("#example-scale-position-top-right") |> render_click()
 
+    assert control_ids(view) == ["example-scale"]
     assert has_element?(view, control(~s(\\"position\\":\\"top-right\\")))
   end
 
@@ -53,6 +54,7 @@ defmodule MaplibrexDemoWeb.Examples.ScaleControlExampleTest do
 
     set_options(view, %{"max_width" => "200", "zoom" => "6.5"})
 
+    assert control_ids(view) == ["example-scale"]
     assert has_element?(view, control(~s(\\"maxWidth\\":200)))
     assert has_element?(view, ~s(#example-scale-map[data-config*="\\"zoom\\":6.5"]))
     assert has_element?(view, "#assign-max_width", "200")
@@ -80,5 +82,13 @@ defmodule MaplibrexDemoWeb.Examples.ScaleControlExampleTest do
     render_hook(view, "map:error", %{"error" => "Failed to fetch"})
 
     assert has_element?(view, ~s(#example-scale-map-error[role="alert"]), "Failed to fetch")
+  end
+
+  defp control_ids(view) do
+    view
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query(@control)
+    |> LazyHTML.attribute("id")
   end
 end
