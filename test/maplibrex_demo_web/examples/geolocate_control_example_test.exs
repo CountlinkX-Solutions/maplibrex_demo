@@ -20,11 +20,28 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExampleTest do
     })
   end
 
+  defp set_options(view, options) do
+    view
+    |> element("#example-geolocate-options")
+    |> render_change(
+      Map.merge(
+        %{
+          "track_user_location" => "true",
+          "show_user_location" => "true",
+          "show_accuracy_circle" => "true"
+        },
+        options
+      )
+    )
+  end
+
   test "renders a geolocate control that tracks the location", %{conn: conn} do
     view = mount_example(conn)
 
     assert has_element?(view, ~s(#{@control}[data-config*='"mapId":"example-geolocate-map"']))
     assert has_element?(view, ~s(#{@control}[data-config*='"trackUserLocation":true']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"showUserLocation":true']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"showAccuracyCircle":true']))
     assert has_element?(view, "#example-geolocate-hint")
     refute has_element?(view, "#example-geolocate-error")
     assert has_element?(view, "#assign-status", "waiting")
@@ -47,13 +64,41 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExampleTest do
     assert has_element?(view, "#assign-tracking", "true")
 
     render_hook(view, "geolocate:user_location_updated", %{
-      "coords" => %{"latitude" => 48.8566, "longitude" => 2.3522}
+      "coords" => %{"latitude" => 48.8566, "longitude" => 2.3522, "accuracy" => 12.4}
     })
 
     assert has_element?(view, "#assign-location", "48.8566, 2.3522")
+    assert has_element?(view, "#assign-accuracy", "12 m")
 
     render_hook(view, "geolocate:tracking_stopped", %{})
     assert has_element?(view, "#assign-tracking", "false")
+  end
+
+  test "the checkboxes set the options of the same control", %{conn: conn} do
+    view = mount_example(conn)
+
+    set_options(view, %{"show_user_location" => "false", "show_accuracy_circle" => "false"})
+
+    assert has_element?(view, ~s(#{@control}[data-config*='"showUserLocation":false']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"showAccuracyCircle":false']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"trackUserLocation":true']))
+
+    set_options(view, %{"track_user_location" => "false"})
+
+    assert has_element?(view, ~s(#{@control}[data-config*='"trackUserLocation":false']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"showUserLocation":true']))
+  end
+
+  test "the note offers to stop tracking only while the control tracks", %{conn: conn} do
+    view = mount_example(conn)
+
+    found(view, 40.41681, -3.70379)
+    assert has_element?(view, "#example-geolocate-found", "stop tracking")
+
+    set_options(view, %{"track_user_location" => "false"})
+
+    assert has_element?(view, "#example-geolocate-found", "shared its position")
+    refute has_element?(view, "#example-geolocate-found", "stop tracking")
   end
 
   test "a denied permission is explained, with how to recover", %{conn: conn} do

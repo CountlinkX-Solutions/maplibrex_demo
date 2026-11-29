@@ -596,11 +596,12 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:30
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:28
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:25
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:25
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:41
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
-#: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
+#: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:41
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:71
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
 #: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:51
@@ -1113,32 +1114,27 @@ msgstr ""
 msgid "Trevi Fountain"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:91
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:119
 #, elixir-autogen, elixir-format
 msgid "Finding your position took too long. Press the location button to try again."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:27
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Press the location button in the map's top-right corner. The browser asks for permission first; the position it shares arrives in this LiveView as an event."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:85
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:113
 #, elixir-autogen, elixir-format
 msgid "The browser could not find your position. Check that location services are on, then press the location button again."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:79
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:107
 #, elixir-autogen, elixir-format
 msgid "The browser denied access to your location. Allow location for this page in the browser's site settings, then press the location button again."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:54
-#, elixir-autogen, elixir-format
-msgid "The browser shared its position. Press the button again to stop tracking it."
-msgstr ""
-
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:41
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Your location is not available."
 msgstr ""
@@ -1484,4 +1480,14 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Save"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Press the button again to stop tracking it."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "The browser shared its position."
 msgstr ""

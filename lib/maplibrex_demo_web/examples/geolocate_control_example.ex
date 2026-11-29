@@ -2,7 +2,8 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExample do
   @moduledoc """
   The example of `<.geolocate_control>`: a button that asks the browser for
   its position and follows it, with the control's events telling the server
-  what happened, including when the browser does not share a position.
+  what happened, including when the browser does not share a position. Its
+  options follow the assigns, also while it tracks the position.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -20,21 +21,33 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExample do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     assign(socket,
-       status: "waiting",
-       tracking: false,
-       location: nil,
-       accuracy: nil,
-       error: nil,
-       map_error: nil
-     )}
+    socket =
+      socket
+      |> assign(status: "waiting", tracking: false, location: nil, accuracy: nil)
+      |> assign(error: nil, map_error: nil)
+      |> assign(track_user_location: true, show_user_location: true, show_accuracy_circle: true)
+      |> assign_options()
+
+    {:ok, socket}
+  end
+
+  # From the checkboxes. A new option replaces the control in the same place;
+  # one that was tracking the position goes on tracking it.
+  @impl true
+  def handle_event("options", params, socket) do
+    {:noreply,
+     socket
+     |> assign(
+       track_user_location: params["track_user_location"] == "true",
+       show_user_location: params["show_user_location"] == "true",
+       show_accuracy_circle: params["show_accuracy_circle"] == "true"
+     )
+     |> assign_options()}
   end
 
   # Events from the control. The browser asks the visitor for permission the
   # first time the button is pressed; the answer arrives as one of these.
 
-  @impl true
   def handle_event("geolocate:location_found", %{"coords" => coords}, socket) do
     {:noreply,
      assign(socket,
@@ -45,10 +58,14 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExample do
      )}
   end
 
-  # While tracking, this arrives each time the map stops moving. It carries
-  # the map's centre rather than the device's own position (library issue #40).
+  # While tracking, this arrives for every position the browser gives, also
+  # once the visitor has moved the map away from it.
   def handle_event("geolocate:user_location_updated", %{"coords" => coords}, socket) do
-    {:noreply, assign(socket, :location, [coords["latitude"], coords["longitude"]])}
+    {:noreply,
+     assign(socket,
+       location: [coords["latitude"], coords["longitude"]],
+       accuracy: coords["accuracy"]
+     )}
   end
 
   # A refusal (code 1) also ends tracking, without a tracking_stopped event.
@@ -73,6 +90,17 @@ defmodule MaplibrexDemoWeb.Examples.GeolocateControlExample do
 
   # The map's other events arrive too; this example does not use them.
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
+
+  defp assign_options(socket) do
+    form =
+      to_form(%{
+        "track_user_location" => socket.assigns.track_user_location,
+        "show_user_location" => socket.assigns.show_user_location,
+        "show_accuracy_circle" => socket.assigns.show_accuracy_circle
+      })
+
+    assign(socket, :options, form)
+  end
 
   # The codes of the browser's GeolocationPositionError.
   defp explain(%{code: 1}) do
