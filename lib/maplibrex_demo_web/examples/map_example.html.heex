@@ -3,6 +3,8 @@
     <%!-- fly: the map opens far out and flies to its camera, once, when it
           mounts; with reduced motion it opens there at once. projection:
           the flight starts from a globe, whatever the basemap declares.
+          curtain: the map stays covered until its first render is complete,
+          and the flight starts when the curtain lifts.
           Every other attribute follows its assign after mount. --%>
     <.map
       :if={@mounted}
@@ -17,6 +19,7 @@
       style={basemap(@theme)}
       fly={%{from: %{zoom: 1.5}}}
       projection="globe"
+      curtain
       class="h-full w-full"
     >
       <%!-- Nested in <.map>: rendered right after the map element, so they
