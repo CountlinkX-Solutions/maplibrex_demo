@@ -161,6 +161,12 @@ defmodule MaplibrexDemoWeb.Examples.MapExampleTest do
       assert has_element?(view, ~s(#example-map[data-config*='"center":[-3.7038,40.4168]']))
     end
 
+    test "the flight starts from a globe, whatever the basemap declares", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, ~s(#example-map[data-config*='"projection":"globe"']))
+    end
+
     test "replay takes the map out of the page and puts it back, nested markers too",
          %{conn: conn} do
       view = mount_example(conn)
