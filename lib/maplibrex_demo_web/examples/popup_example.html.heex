@@ -22,6 +22,47 @@
   >
     <p class="font-bold">{name(@place.id)}</p>
     <p class="font-mono">{lng_lat(@place.lng_lat)}</p>
+
+    <%!-- The popup shows the slot's own elements, so its ids are unique and
+          its bindings work: a click, a form and a label's for. --%>
+    <div class="mt-2 flex items-center gap-2">
+      <.example_popup_button id="example-popup-like" phx-click="like">
+        <.icon name="hero-heart-micro" class="size-4" />
+        {gettext("Like")}
+      </.example_popup_button>
+      <span id="example-popup-likes" class="tabular-nums">
+        {ngettext("1 like", "%{count} likes", @likes)}
+      </span>
+    </div>
+
+    <.form
+      for={@note_form}
+      id="example-popup-note"
+      phx-change="note"
+      phx-submit="save_note"
+      class="mt-2"
+    >
+      <div class="flex justify-between text-label">
+        <label for="example-popup-note-text" class="font-bold">{gettext("Note")}</label>
+        <span id="example-popup-note-length" class="font-mono tabular-nums">
+          {String.length(@note_form[:text].value)}/40
+        </span>
+      </div>
+      <div class="mt-1 flex gap-1.5">
+        <input
+          type="text"
+          id="example-popup-note-text"
+          name={@note_form[:text].name}
+          value={@note_form[:text].value}
+          maxlength="40"
+          autocomplete="off"
+          class="h-7 min-w-0 flex-1 rounded-ui border border-map-ink/25 bg-transparent px-2"
+        />
+        <.example_popup_button id="example-popup-note-save" type="submit">
+          {gettext("Save")}
+        </.example_popup_button>
+      </div>
+    </.form>
   </.popup>
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
@@ -94,6 +135,8 @@
     place: @place.id,
     anchor: @anchor,
     open: @open,
-    last_event: @last_event || "—"
+    last_event: @last_event || "—",
+    likes: @likes,
+    note: @note || "—"
   ]} />
 </div>
