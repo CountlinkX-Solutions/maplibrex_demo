@@ -9,30 +9,43 @@
     />
   </.example_frame>
 
-  <%!-- The group's content is plain buttons, drawn as one control. A
-        <.control_button> placed here would be added to the map as a
-        control of its own instead. --%>
+  <%!-- Each <.control_button> in the group is shown inside it, in template
+        order; active tints the current level. A new orientation applies to
+        the same group. --%>
   <.control_group
     id="example-control-group"
     map_id="example-control-group-map"
     position="top-left"
+    orientation={@orientation}
   >
-    <button
+    <.control_button
       :for={level <- levels()}
       id={"example-control-group-#{level.id}"}
-      type="button"
-      title={label(level.id)}
-      aria-label={label(level.id)}
-      aria-pressed={to_string(@zoom == level.zoom)}
-      class={["grid! place-items-center", @zoom == level.zoom && "maplibregl-ctrl-active"]}
+      map_id="example-control-group-map"
+      tooltip={label(level.id)}
+      active={@zoom == level.zoom}
+      class="grid! place-items-center"
       phx-click="zoom"
       phx-value-level={level.id}
     >
       <.icon name={level.icon} class="size-5" />
-    </button>
+    </.control_button>
   </.control_group>
 
-  <div class="border-t border-line px-4 py-4">
+  <div class="space-y-4 border-t border-line px-4 py-4">
+    <.example_group id="example-control-group-orientations" label="orientation" code>
+      <.example_button
+        :for={orientation <- orientations()}
+        id={"example-control-group-orientation-#{orientation}"}
+        code
+        pressed={@orientation == orientation}
+        phx-click="orientation"
+        phx-value-orientation={orientation}
+      >
+        {orientation}
+      </.example_button>
+    </.example_group>
+
     <.example_note id="example-control-group-hint" icon="hero-cursor-arrow-rays-micro">
       {gettext(
         "Use the three buttons in the map's top-left corner, or zoom the map yourself: map:moved keeps the zoom assign current."
@@ -40,5 +53,5 @@
     </.example_note>
   </div>
 
-  <.example_readout values={[zoom: @zoom]} />
+  <.example_readout values={[zoom: @zoom, orientation: @orientation]} />
 </div>
