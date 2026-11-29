@@ -36,27 +36,54 @@ defmodule MaplibrexDemoWeb.Examples.NavigationControlExampleTest do
     assert has_element?(view, control(~s(\\"visualizePitch\\":true)))
   end
 
-  test "a position button moves the control to that corner", %{conn: conn} do
+  test "a position button moves the same control to that corner", %{conn: conn} do
     view = mount_example(conn)
 
     view |> element("#example-navigation-position-bottom-left") |> render_click()
 
+    assert control_ids(view) == ["example-navigation"]
     assert has_element?(view, control(~s(\\"position\\":\\"bottom-left\\")))
-    refute has_element?(view, control(~s(\\"position\\":\\"top-right\\")))
     assert has_element?(view, ~s(#example-navigation-position-bottom-left[aria-pressed="true"]))
     assert has_element?(view, "#assign-position", "bottom-left")
   end
 
-  test "a new option mounts a new control, since options are read at mount", %{conn: conn} do
+  test "a new option reaches the same component, which replaces the control in place",
+       %{conn: conn} do
     view = mount_example(conn)
-    [before] = control_ids(view)
 
     set_options(view, %{"show_compass" => "false"})
 
-    [after_change] = control_ids(view)
-    assert after_change != before
+    assert control_ids(view) == ["example-navigation"]
     assert has_element?(view, control(~s(\\"showCompass\\":false)))
     assert has_element?(view, "#assign-show_compass", "false")
+  end
+
+  test "a full-screen button shares the top-right corner, after it in the template",
+       %{conn: conn} do
+    view = mount_example(conn)
+
+    hooks =
+      view
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query(~s([phx-hook$="ControlHook"]))
+      |> LazyHTML.attribute("id")
+
+    assert hooks == ["example-navigation", "example-navigation-fullscreen"]
+
+    assert has_element?(
+             view,
+             ~s(#example-navigation-fullscreen[phx-hook="FullscreenControlHook"][data-config*="\\"position\\":\\"top-right\\""])
+           )
+  end
+
+  test "the full-screen button's events are taken", %{conn: conn} do
+    view = mount_example(conn)
+
+    render_hook(view, "fullscreen:entered", %{"mapId" => "example-navigation-map"})
+    render_hook(view, "fullscreen:exited", %{"mapId" => "example-navigation-map"})
+
+    assert has_element?(view, "#assign-position", "top-right")
   end
 
   test "the options set show_zoom and visualize_pitch", %{conn: conn} do

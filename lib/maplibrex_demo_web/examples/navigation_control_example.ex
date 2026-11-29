@@ -1,7 +1,8 @@
 defmodule MaplibrexDemoWeb.Examples.NavigationControlExample do
   @moduledoc """
   The example of `<.navigation_control>`: zoom buttons and a compass, in the
-  corner and with the parts the assigns choose.
+  corner and with the parts the assigns choose, above a full-screen button
+  when they share a corner.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -53,8 +54,10 @@ defmodule MaplibrexDemoWeb.Examples.NavigationControlExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The map's other events arrive too; this example does not use them.
+  # The map's other events and the full-screen button's arrive too; this
+  # example does not use them.
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
+  def handle_event("fullscreen:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp assign_options(socket) do
     form =
