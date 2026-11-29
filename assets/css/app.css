@@ -370,12 +370,22 @@
 }
 
 /* A map control button in its active state: <.control_button active> adds
-   maplibregl-ctrl-active, and MapLibre styles it only for its own controls.
-   Outside the layers, so it wins over MapLibre's button rules. */
+   maplibregl-ctrl-active, which maplibrex.css tints with
+   --maplibrex-control-active-background; here the tint is the accent, with
+   the icon in on-accent. maplibrex.css's tint gives way to MapLibre's hover
+   background, so the hover keeps it here. Outside the layers, so it wins
+   over MapLibre's button rules. */
+.maplibregl-map {
+  --maplibrex-control-active-background: var(--color-accent);
+}
+
 .maplibregl-ctrl-group button.maplibregl-ctrl-active,
 .maplibregl-ctrl-group button.maplibregl-ctrl-active:hover {
-  background-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+.maplibregl-ctrl-group button.maplibregl-ctrl-active:hover {
+  background-color: var(--maplibrex-control-active-background);
 }
 
 @keyframes drawer-in {
