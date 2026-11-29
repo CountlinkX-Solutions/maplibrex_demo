@@ -171,7 +171,7 @@ msgstr "Atributos"
 msgid "Browse the components"
 msgstr "Ver los componentes"
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:173
+#: lib/maplibrex_demo_web/examples/map_example.ex:175
 #, elixir-autogen, elixir-format
 msgid "Buenos Aires"
 msgstr "Buenos Aires"
@@ -354,7 +354,7 @@ msgstr "Componentes limitados y planificados"
 msgid "Loading the map"
 msgstr "Cargando el mapa"
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:172
+#: lib/maplibrex_demo_web/examples/map_example.ex:174
 #, elixir-autogen, elixir-format
 msgid "Madrid"
 msgstr "Madrid"
@@ -384,7 +384,7 @@ msgstr "Marcadores y popups"
 msgid "Meant to add an atmospheric sky to 3D views; it cannot render yet."
 msgstr "Pensado para añadir un cielo atmosférico a las vistas 3D; todavía no puede renderizarse."
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:174
+#: lib/maplibrex_demo_web/examples/map_example.ex:176
 #, elixir-autogen, elixir-format
 msgid "Nairobi"
 msgstr "Nairobi"
@@ -591,7 +591,7 @@ msgstr "Ver sus atributos"
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:36
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:34
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:39
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:32
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
@@ -884,12 +884,12 @@ msgstr "Un escenario combina varios componentes en un mapa que funciona, junto c
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:66
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "Add and remove markers"
 msgstr "Añadir y quitar marcadores"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:68
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Add at the centre"
 msgstr "Añadir en el centro"
@@ -914,7 +914,7 @@ msgstr "Densidad"
 msgid "Dolomites"
 msgstr "Dolomitas"
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:36
+#: lib/maplibrex_demo_web/examples/marker_example.ex:37
 #, elixir-autogen, elixir-format
 msgid "Drag me to a new place."
 msgstr "Arrástrame a otro sitio."
@@ -964,7 +964,7 @@ msgstr "Abrir el escenario"
 msgid "Previous and next scenario"
 msgstr "Escenario anterior y siguiente"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:71
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Remove the last"
 msgstr "Quitar el último"

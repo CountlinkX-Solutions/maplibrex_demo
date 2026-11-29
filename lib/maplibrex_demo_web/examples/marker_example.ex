@@ -1,8 +1,9 @@
 defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   @moduledoc """
   The example of `<.marker>`: a marker whose colour, scale, dragging and
-  popup text follow assigns, whose dropped position comes back with
-  `marker:drag_end`, and markers added and removed from the server.
+  popup follow assigns (a blank popup text removes the popup, a new one adds
+  it back), whose dropped position comes back with `marker:drag_end`, and
+  markers added and removed from the server.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -53,10 +54,11 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   def handle_event("options", params, socket) do
     %{"scale" => scale, "draggable" => draggable, "popup_text" => text} = params
 
+    # A blank popup_text gives the marker no popup: it closes and goes.
     {:noreply,
      socket
      |> assign(scale: number(scale), draggable: draggable == "true")
-     |> assign_popup_text(String.trim(text))
+     |> assign(:popup_text, String.trim(text))
      |> assign_options()}
   end
 
@@ -99,11 +101,6 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   def handle_event("marker:" <> _event, _payload, socket), do: {:noreply, socket}
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
-  # A marker's popup cannot be removed after mount (#36), so a blank text
-  # keeps the last one.
-  defp assign_popup_text(socket, ""), do: socket
-  defp assign_popup_text(socket, text), do: assign(socket, :popup_text, text)
-
   defp assign_options(socket) do
     %{scale: scale, draggable: draggable, popup_text: text} = socket.assigns
     form = to_form(%{"scale" => scale, "draggable" => draggable, "popup_text" => text})
@@ -122,4 +119,7 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   end
 
   defp lng_lat([lng, lat]), do: "#{Float.round(lng / 1, 4)}, #{Float.round(lat / 1, 4)}"
+
+  defp shown(""), do: "—"
+  defp shown(text), do: text
 end
