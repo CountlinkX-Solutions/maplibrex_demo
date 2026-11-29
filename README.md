@@ -12,15 +12,15 @@ It runs locally; there is no public deployment.
 
 ## Coverage
 
-At the time of writing (MaplibreX 0.2.1, library `main` at `c84b7f9`), the catalogue lists all
-32 components of `MaplibreX.Components`:
+At the time of writing (MaplibreX 0.3.0, the release on Hex), the catalogue
+lists all 32 components of `MaplibreX.Components`:
 
 - 27 have an interactive example of their own.
 - `deckgl_layer` and `custom_layer` run in scenarios only.
-- `sky` (planned, #14), `terrain_control` (limited, #19) and `video_source`
-  (no openly licensed video lines up with four points on a map) have no
-  running example.
-- Statuses: 15 stable, 16 limited, 1 planned.
+- `terrain_control` runs in the `terrain` example, not in one of its own.
+- `sky` (planned, #14) and `video_source` (no openly licensed video lines up
+  with four points on a map) have no running example.
+- Statuses: 30 stable, 1 limited, 1 planned.
 
 These numbers are computed from the catalogue, and the app shows the current
 ones on `/` and `/roadmap`; trust the app over this list.
@@ -58,7 +58,7 @@ with esbuild, version 6 also needs its worker files served next to the bundle
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
 | `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `particles`, `deckgl` |
-| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.2.0 fixes |
+| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.3.0 fixes |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
 `/heatmap`, `/buildings`, `/particles`, `/deckgl`, `/tiles`, `/ogc`) redirect
@@ -71,13 +71,15 @@ setting.
 
 ## Which version of MaplibreX it runs
 
-The demo follows the library's `main` branch, not a Hex release, and its
-statuses describe `main`. `mix.exs` names the branch and `mix.lock` holds the
-commit. To move to the latest commit on `main`, run without `MAPLIBREX_PATH`:
+The demo runs MaplibreX 0.3.0, the release published on Hex, and its statuses
+describe that release. `mix.exs` asks for `~> 0.3.0` and `mix.lock` holds the
+version. To move to a later patch release, run without `MAPLIBREX_PATH`:
 
 ```bash
 mix deps.update maplibrex
 ```
+
+and bump the Hex release in `MaplibrexDemoWeb.Catalogue` with it.
 
 The version in the top bar is the one the running application loaded.
 
@@ -113,7 +115,7 @@ While developing the library:
 
 ```bash
 MAPLIBREX_PATH=../maplibrex mix test   # against a local checkout
-mix test                               # against the locked commit
+mix test                               # against the locked release
 mix precommit
 ```
 
