@@ -1,0 +1,21 @@
+{
+  "name": "maplibrex-demo-browser-checks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser checks of the MaplibreX demo: each one drives the running app in headless Chromium and prints ok/FAIL lines",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "comments": {
+    "playwright-core": "Pinned exactly: each Playwright release drives one Chromium build, and `npm run install-browser` installs that build."
+  },
+  "scripts": {
+    "install-browser": "playwright-core install chromium-headless-shell",
+    "check": "node support/run.mjs",
+    "serve": "node support/run.mjs --serve"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

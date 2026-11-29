@@ -61,3 +61,8 @@ npm-debug.log
 /.impeccable/tmp/
 /.impeccable/review/
 /.impeccable/decision-payload.json
+
+# Browser checks (test/browser): their npm dependencies, and the screenshots
+# and logs each run writes.
+/test/browser/node_modules/
+/test/browser/output/
