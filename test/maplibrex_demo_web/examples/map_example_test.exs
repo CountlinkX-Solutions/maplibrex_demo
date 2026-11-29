@@ -161,6 +161,12 @@ defmodule MaplibrexDemoWeb.Examples.MapExampleTest do
       assert has_element?(view, ~s(#example-map[data-config*='"center":[-3.7038,40.4168]']))
     end
 
+    test "a curtain covers the map until its first render is complete", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, "#example-map > .maplibrex-curtain[role=status]")
+    end
+
     test "the flight starts from a globe, whatever the basemap declares", %{conn: conn} do
       view = mount_example(conn)
 

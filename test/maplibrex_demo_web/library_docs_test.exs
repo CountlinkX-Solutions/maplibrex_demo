@@ -41,7 +41,8 @@ defmodule MaplibrexDemoWeb.LibraryDocsTest do
     test "lists slots" do
       {:ok, %{slots: slots}} = LibraryDocs.attributes(Catalogue.fetch!(:map))
 
-      assert [%{name: :inner_block, required: false}] = slots
+      # The list follows the library: 0.3.0 adds a :loader slot to the map.
+      assert %{required: false} = Enum.find(slots, &(&1.name == :inner_block))
     end
   end
 
