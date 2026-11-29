@@ -6,6 +6,7 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExampleTest do
   alias MaplibrexDemoWeb.Examples.TerrainExample
 
   @terrain "#terrain-example-terrain-map"
+  @control "#example-terrain-control"
 
   defp mount_example(conn) do
     {:ok, view, _html} = live_isolated(conn, TerrainExample, session: %{"locale" => "en"})
@@ -16,7 +17,10 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExampleTest do
     view
     |> element("#example-terrain-options")
     |> render_change(
-      Map.merge(%{"exaggeration" => "1.5", "pitch" => "70", "enabled" => "true"}, options)
+      Map.merge(
+        %{"exaggeration" => "1.5", "pitch" => "70", "enabled" => "true", "control" => "false"},
+        options
+      )
     )
   end
 
@@ -95,6 +99,49 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExampleTest do
     })
 
     assert has_element?(view, "#assign-pitch", "42.5")
+  end
+
+  test "the terrain_control checkbox adds a terrain button for the same DEM source",
+       %{conn: conn} do
+    view = mount_example(conn)
+    refute has_element?(view, @control)
+
+    set_options(view, %{"control" => "true", "exaggeration" => "2.5"})
+
+    assert has_element?(
+             view,
+             ~s(#{@control}[phx-hook="TerrainControlHook"][data-config*='"terrainSourceId":"example-terrain-dem"'])
+           )
+
+    assert has_element?(view, ~s(#{@control}[data-config*='"exaggeration":2.5']))
+    assert has_element?(view, ~s(#{@control}[data-config*='"enabled":true']))
+    assert has_element?(view, "#assign-control", "true")
+
+    set_options(view, %{"control" => "false"})
+    refute has_element?(view, @control)
+  end
+
+  test "terrain_control:toggled keeps the button's state, rendered back to it", %{conn: conn} do
+    view = mount_example(conn)
+    set_options(view, %{"control" => "true"})
+
+    render_hook(view, "terrain_control:toggled", %{
+      "enabled" => false,
+      "source_id" => "example-terrain-dem",
+      "exaggeration" => 1.5
+    })
+
+    assert has_element?(view, "#assign-control_enabled", "false")
+    assert has_element?(view, ~s(#{@control}[data-config*='"enabled":false']))
+  end
+
+  test "terrain_control:error is shown over the map", %{conn: conn} do
+    view = mount_example(conn)
+    set_options(view, %{"control" => "true"})
+
+    render_hook(view, "terrain_control:error", %{"error" => "source not found"})
+
+    assert has_element?(view, ~s(#example-terrain-map-error[role="alert"]), "source not found")
   end
 
   test "terrain:error and map:error are shown over the map", %{conn: conn} do
