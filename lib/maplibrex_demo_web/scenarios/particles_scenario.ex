@@ -6,13 +6,19 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
   MaplibreX places the particles at random over the world and, because the
   uniforms include `u_time`, advances that uniform in the browser on every
   frame. Everything else the shaders read (colour, speed, turbulence,
-  direction, size, opacity) is an assign: a preset or a slider changes the
-  assigns, and the layer reads the new uniforms on its next frame.
+  direction, size) is an assign: a preset or a slider changes the assigns,
+  the layer's `uniforms` attribute follows them, and the layer draws the new
+  uniforms from its next frame.
 
-  MaplibreX renders a custom layer's `uniforms` attribute when the layer
-  mounts and not again (library issue #34), so a later change does not reach
-  the browser by itself. The layer's hook also listens for
-  `"update_uniforms_<id>"`, and this scenario pushes every change there.
+  The opacity slider shows the other way in: it pushes `u_opacity` alone to
+  `"update_uniforms_<id>"`, without re-rendering the layer, and MaplibreX
+  merges it over the uniforms the layer has. The assign keeps the new
+  opacity too, so the next change of the `uniforms` attribute carries it.
+
+  The layer's place follows its assigns as well: `before_id` draws it under
+  the basemap's water, which hides the particles at sea, and `min_zoom` and
+  `max_zoom` limit the zooms it is drawn at. A new basemap is a new `style`
+  for the map; the particles go back to their place on it.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -103,6 +109,18 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
      }}
   ]
 
+  # Two dark basemaps: the white particles would vanish on a light one.
+  @basemaps ~w(dark fiord)
+
+  # Where the layer is drawn: on top of the basemap (no before_id), or under
+  # its water layer, which then covers the particles at sea.
+  @before_ids [nil, "water"]
+
+  # The map opens at zoom 1.6: with min_zoom 2 the particles appear once it
+  # is zoomed in to 2, with max_zoom 3 they go once it is zoomed in to 3.
+  @min_zooms [nil, 2]
+  @max_zooms [nil, 3]
+
   @colors [
     {"blue", [0.2, 0.6, 0.9]},
     {"white", [0.9, 0.9, 0.9]},
@@ -117,20 +135,21 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
     socket =
       socket
       |> assign(preset: id, map_error: nil)
+      |> assign(basemap: "dark", before_id: nil, min_zoom: nil, max_zoom: nil)
       |> assign(values)
-      |> assign_options()
+      |> assign_uniforms()
 
-    {:ok, assign(socket, :uniforms, uniforms(socket.assigns))}
+    {:ok, socket}
   end
 
-  # Driven from the server: every control changes assigns, and the new
-  # uniforms are pushed to the layer.
+  # Driven from the server: every control changes assigns, and the layer's
+  # attributes follow them.
 
   @impl true
   def handle_event("preset", %{"preset" => id}, socket) do
     case List.keyfind(@presets, id, 0) do
       {^id, values} ->
-        {:noreply, socket |> assign(:preset, id) |> assign(values) |> push_uniforms()}
+        {:noreply, socket |> assign(:preset, id) |> assign(values) |> assign_uniforms()}
 
       nil ->
         {:noreply, socket}
@@ -139,9 +158,22 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
 
   def handle_event("color", %{"color" => name}, socket) do
     case List.keyfind(@colors, name, 0) do
-      {^name, color} -> {:noreply, socket |> assign(:color, color) |> push_uniforms()}
+      {^name, color} -> {:noreply, socket |> assign(:color, color) |> assign_uniforms()}
       nil -> {:noreply, socket}
     end
+  end
+
+  # The opacity slider alone: pushed to the layer, whose attributes stay as
+  # they are. LiveView names the input that changed in "_target".
+  def handle_event("options", %{"_target" => ["opacity"], "opacity" => opacity}, socket) do
+    opacity = float(opacity)
+    uniforms = %{"u_opacity" => opacity}
+
+    {:noreply,
+     socket
+     |> assign(:opacity, opacity)
+     |> assign_options()
+     |> push_event("update_uniforms_scenario-particles-layer", %{uniforms: uniforms})}
   end
 
   def handle_event("options", params, socket) do
@@ -154,7 +186,23 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
        point_size: float(params["point_size"]),
        opacity: float(params["opacity"])
      )
-     |> push_uniforms()}
+     |> assign_uniforms()}
+  end
+
+  def handle_event("basemap", %{"basemap" => basemap}, socket) when basemap in @basemaps do
+    {:noreply, assign(socket, :basemap, basemap)}
+  end
+
+  def handle_event("before_id", %{"before_id" => value}, socket) do
+    choose(socket, :before_id, if(value == "", do: nil, else: value), @before_ids)
+  end
+
+  def handle_event("min_zoom", %{"zoom" => value}, socket) do
+    choose(socket, :min_zoom, zoom(value), @min_zooms)
+  end
+
+  def handle_event("max_zoom", %{"zoom" => value}, socket) do
+    choose(socket, :max_zoom, zoom(value), @max_zooms)
   end
 
   def handle_event("map:error", %{"error" => message}, socket) do
@@ -164,15 +212,16 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
   # The map's other events arrive too; this scenario does not use them.
   def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
 
-  # The layer's hook listens for "update_uniforms_" followed by its id. Needed
-  # while later uniforms do not reach it by themselves (#34).
-  defp push_uniforms(socket) do
-    uniforms = uniforms(socket.assigns)
+  # A choice of a set, from a button; any other value is ignored.
+  defp choose(socket, key, value, choices) do
+    if value in choices, do: {:noreply, assign(socket, key, value)}, else: {:noreply, socket}
+  end
 
+  # The layer's uniforms, and the form, from the current assigns.
+  defp assign_uniforms(socket) do
     socket
-    |> assign(:uniforms, uniforms)
+    |> assign(:uniforms, uniforms(socket.assigns))
     |> assign_options()
-    |> push_event("update_uniforms_scenario-particles-layer", %{uniforms: uniforms})
   end
 
   defp uniforms(assigns) do
@@ -199,6 +248,12 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
   defp fragment_shader, do: @fragment_shader
   defp presets, do: Enum.map(@presets, &elem(&1, 0))
   defp colors, do: @colors
+  defp basemaps, do: @basemaps
+  defp before_ids, do: @before_ids
+  defp min_zooms, do: @min_zooms
+  defp max_zooms, do: @max_zooms
+
+  defp style_url(basemap), do: "https://tiles.openfreemap.org/styles/#{basemap}"
 
   defp css_color([r, g, b]), do: "rgb(#{round(r * 255)}, #{round(g * 255)}, #{round(b * 255)})"
 
@@ -224,6 +279,16 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
     case Integer.parse(value || "") do
       {integer, _rest} -> integer
       :error -> 0
+    end
+  end
+
+  # A zoom button's value: "" for none, or a whole zoom level.
+  defp zoom(""), do: nil
+
+  defp zoom(value) do
+    case Integer.parse(value) do
+      {zoom, ""} -> zoom
+      _ -> :invalid
     end
   end
 end
