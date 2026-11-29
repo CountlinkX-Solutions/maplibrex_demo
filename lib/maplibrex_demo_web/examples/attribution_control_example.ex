@@ -2,7 +2,8 @@ defmodule MaplibrexDemoWeb.Examples.AttributionControlExample do
   @moduledoc """
   The example of `<.attribution_control>`: the map's attribution as a
   component, in the corner, the compact form and with the extra text the
-  assigns choose.
+  assigns choose. It takes the place of the map's own attribution while it
+  is on the page; removed with `:if`, the map shows its own again.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -28,6 +29,7 @@ defmodule MaplibrexDemoWeb.Examples.AttributionControlExample do
     socket =
       socket
       |> assign(position: "bottom-right", compact: false, custom: false, map_error: nil)
+      |> assign(enabled: true, map_attribution: true)
       |> assign_options()
 
     {:ok, socket}
@@ -44,7 +46,12 @@ defmodule MaplibrexDemoWeb.Examples.AttributionControlExample do
   def handle_event("options", params, socket) do
     {:noreply,
      socket
-     |> assign(compact: params["compact"] == "true", custom: params["custom"] == "true")
+     |> assign(
+       enabled: params["enabled"] == "true",
+       compact: params["compact"] == "true",
+       custom: params["custom"] == "true",
+       map_attribution: params["map"] == "true"
+     )
      |> assign_options()}
   end
 
@@ -56,7 +63,11 @@ defmodule MaplibrexDemoWeb.Examples.AttributionControlExample do
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp assign_options(socket) do
-    form = to_form(%{"compact" => socket.assigns.compact, "custom" => socket.assigns.custom})
+    %{enabled: enabled, compact: compact, custom: custom, map_attribution: map} = socket.assigns
+
+    form =
+      to_form(%{"enabled" => enabled, "compact" => compact, "custom" => custom, "map" => map})
+
     assign(socket, :options, form)
   end
 
