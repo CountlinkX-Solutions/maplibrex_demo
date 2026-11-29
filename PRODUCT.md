@@ -23,17 +23,17 @@ The map is declared in HEEx and driven from the server: assigns change the map, 
 ## Operating Context
 
 - Runs locally only: `mix setup` and `mix phx.server` (dev port 4003). There is no public deployment and none is planned.
-- Resolves the library from GitHub by default, or from a local checkout with `MAPLIBREX_PATH=../maplibrex`.
+- Resolves the library from Hex by default (MaplibreX 0.3.0), or from a local checkout with `MAPLIBREX_PATH=../maplibrex`.
 - Basemaps and data come from public services (OpenFreeMap, MapLibre demo tiles, Mapterhorn DEM, NASA GIBS imagery, sample images from the MapLibre GL JS documentation). No tile server of its own is needed; the old `/tiles` and `/ogc` pages are gone and their URLs redirect to the catalogue.
 - Interface copy is bilingual, English and Spanish, through Gettext.
 
 ## Capabilities and Constraints
 
 - Phoenix 1.8, LiveView 1.2, Tailwind CSS 4. Repository rules for building pages are in `AGENTS.md`.
-- MaplibreX 0.2.0 ships 32 components in these families: map; markers and popups; layers (GeoJSON plus nine typed layers); sources (vector, raster, raster DEM, image, video); controls (navigation, scale, attribution, fullscreen, geolocate, terrain control, and custom-control building blocks); 3D (terrain, sky); advanced (deck.gl layers, custom WebGL layers). As of 2026-11-26 the demo uses 29 of them, 27 with an interactive example of their own; `deckgl_layer` and `custom_layer` appear in scenarios.
+- MaplibreX 0.3.0 ships 32 components in these families: map; markers and popups; layers (GeoJSON plus nine typed layers); sources (vector, raster, raster DEM, image, video); controls (navigation, scale, attribution, fullscreen, geolocate, terrain control, and custom-control building blocks); 3D (terrain, sky); advanced (deck.gl layers, custom WebGL layers). As of 2026-11-26 the demo uses 29 of them, 27 with an interactive example of their own; `deckgl_layer` and `custom_layer` appear in scenarios.
 - Features that do not work yet, or are planned, appear in the demo's index with a status (stable, limited, planned) linked to the library issue; only working features get an interactive page. (Owner decision, 2026-11-25.)
-- Known limits in the library at the time of writing: `sky` cannot render (library issue #14); `terrain_control` has lifecycle faults (#19); deck.gl requires maplibre-gl 5 (#11); the 0.2.0 lifecycle work (style changes, component order, reactive assigns) was released in MaplibreX 0.2.0 (2026-11-26).
-- The demo follows the library's `main` branch. Source examples use public services that work after a clone; `/ogc` is removed as a page and the separate tile server becomes optional. Structure: a catalogue organised by library family, plus a section of full scenarios that combine components. (Owner decisions, 2026-11-25.)
+- Known limits in MaplibreX 0.3.0 (released on Hex on 2026-11-29): `sky` cannot render (library issue #14); deck.gl requires maplibre-gl 5 (#11); a component given no `events` list pushes every event it emits, so a LiveView without a catch-all `handle_event/3` crashes (#45). The library plans all three for 0.4.0. Reactive assigns for markers, popups, the controls and `custom_layer` were released in 0.3.0, after those for layers, sources and terrain in 0.2.0 (2026-11-26).
+- The demo runs the MaplibreX release published on Hex, 0.3.0; until 2026-11-29 it followed the library's `main` branch. Source examples use public services that work after a clone; `/ogc` is removed as a page and the separate tile server becomes optional. Structure: a catalogue organised by library family, plus a section of full scenarios that combine components. (Owner decisions, 2026-11-25.)
 - Undecided: whether sample data stays synthetic or moves to real datasets.
 
 ## Brand Commitments
