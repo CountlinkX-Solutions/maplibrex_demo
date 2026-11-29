@@ -9,23 +9,23 @@ defmodule MaplibrexDemo.LibraryCheckoutTest do
   defp project, do: Mix.Project.get!()
 
   describe "mix.lock" do
-    # The demo follows the library's main branch; `mix deps.update maplibrex`
-    # (run without MAPLIBREX_PATH) moves it to main's latest commit.
-    test "locks MaplibreX to a commit of its main branch" do
-      assert {:git, "https://github.com/CountlinkX-Solutions/maplibrex.git", sha, opts} =
+    # The demo runs the MaplibreX release published on Hex; `mix deps.update
+    # maplibrex` (run without MAPLIBREX_PATH) moves it to a later patch release.
+    test "locks MaplibreX to a release published on Hex" do
+      assert {:hex, :maplibrex, version, _hash, _managers, _deps, "hexpm", _outer} =
                maplibrex_lock()
 
-      assert sha =~ ~r/\A[0-9a-f]{40}\z/
-      assert opts[:branch] == "main"
+      assert {:ok, _version} = Version.parse(version)
     end
 
-    # The overview's install steps follow the library README at this commit,
-    # release 0.2.1: only the lines to add to the esbuild profile, the
+    # The overview's install steps follow the library README of this release,
+    # 0.3.0: only the lines to add to the esbuild profile, the
     # `mix maplibrex.copy_worker` task in the asset aliases (#48), and the
     # `events` attribute next to the catch-all clause. When the lock moves on,
     # check those steps against the README and move this with it.
-    test "locks MaplibreX at the commit the overview's install steps follow" do
-      assert {:git, _url, "c84b7f95443ae70c05e434736a655ca39ceef409", _opts} = maplibrex_lock()
+    test "locks MaplibreX at the release the overview's install steps follow" do
+      assert {:hex, :maplibrex, "0.3.0", _hash, _managers, _deps, "hexpm", _outer} =
+               maplibrex_lock()
     end
   end
 

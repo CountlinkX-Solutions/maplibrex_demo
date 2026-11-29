@@ -118,9 +118,10 @@ defmodule MaplibrexDemo.MixProject do
     end
   end
 
-  # The demo follows the library's main branch, not a Hex release: its
-  # catalogue documents what main does. mix.lock holds the commit; move it
-  # with `mix deps.update maplibrex`, run without MAPLIBREX_PATH.
+  # The demo runs the MaplibreX release published on Hex, 0.3.0: its catalogue
+  # documents what that release does. mix.lock holds the version; move it to
+  # a later patch release with `mix deps.update maplibrex`, run without
+  # MAPLIBREX_PATH, together with `MaplibrexDemoWeb.Catalogue`'s Hex release.
   #
   # Point at a local checkout while developing the library and the demo side by
   # side:
@@ -129,7 +130,7 @@ defmodule MaplibrexDemo.MixProject do
   #
   defp maplibrex_dep do
     case System.get_env("MAPLIBREX_PATH") do
-      nil -> {:maplibrex, github: "CountlinkX-Solutions/maplibrex", branch: "main"}
+      nil -> {:maplibrex, "~> 0.3.0"}
       path -> {:maplibrex, path: path}
     end
   end
