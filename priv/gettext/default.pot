@@ -553,7 +553,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:50
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:106
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:108
-#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
+#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:46
 #: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Run commands"
@@ -606,9 +606,9 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
 #: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:51
 #: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:43
-#: lib/maplibrex_demo_web/examples/terrain_example.html.heex:35
+#: lib/maplibrex_demo_web/examples/terrain_example.html.heex:47
 #: lib/maplibrex_demo_web/examples/vector_tile_source_example.html.heex:48
-#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:32
+#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:31
 #: lib/maplibrex_demo_web/scenarios/buildings_scenario.html.heex:42
 #: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:25
 #: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:54
@@ -1139,12 +1139,12 @@ msgstr ""
 msgid "Your location is not available."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_example.html.heex:18
+#: lib/maplibrex_demo_web/examples/control_example.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Basemap"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_example.html.heex:40
+#: lib/maplibrex_demo_web/examples/control_example.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Choose a basemap in the control on the map: the form's phx-change sets the assign."
 msgstr ""
@@ -1179,22 +1179,22 @@ msgstr ""
 msgid "Tilt the map"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_group_example.html.heex:37
+#: lib/maplibrex_demo_web/examples/control_group_example.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Use the three buttons in the map's top-left corner, or zoom the map yourself: map:moved keeps the zoom assign current."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:57
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:68
 #, elixir-autogen, elixir-format
 msgid "Zoom to street level"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:56
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:67
 #, elixir-autogen, elixir-format
 msgid "Zoom to the city"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:55
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:66
 #, elixir-autogen, elixir-format
 msgid "Zoom to the country"
 msgstr ""
