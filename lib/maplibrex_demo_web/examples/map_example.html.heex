@@ -1,8 +1,9 @@
 <div id="map-example">
   <.example_frame error={@map_error} error_id="example-map-error">
     <%!-- fly: the map opens far out and flies to its camera, once, when it
-          mounts; with reduced motion it opens there at once. Every other
-          attribute follows its assign after mount. --%>
+          mounts; with reduced motion it opens there at once. projection:
+          the flight starts from a globe, whatever the basemap declares.
+          Every other attribute follows its assign after mount. --%>
     <.map
       :if={@mounted}
       id="example-map"
@@ -15,6 +16,7 @@
       attribution_control={@attribution_control}
       style={basemap(@theme)}
       fly
+      projection="globe"
       class="h-full w-full"
     >
       <%!-- Nested in <.map>: rendered right after the map element, so they
