@@ -74,6 +74,7 @@ defmodule MaplibrexDemoWeb.OverviewLive do
 
     # ...
 
+    # Catch-all: components push every event they emit unless given `events`.
     def handle_event(_event, _params, socket), do: {:noreply, socket}
   end
   '''
