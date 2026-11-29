@@ -9,11 +9,10 @@
     />
 
     <%!-- The content stays where it is written, here over the map; MaplibreX
-          hides it outside the range. It reads min and max only when it
-          mounts (#3), so they are part of the id and a new range mounts it
-          again. --%>
+          hides it outside the range. A new min or max applies at once and
+          to every zoom after it. --%>
     <.zoom_range
-      id={"example-zoom-range-#{@range.id}"}
+      id="example-zoom-range"
       map_id="example-zoom-range-map"
       min={@range.min}
       max={@range.max}
