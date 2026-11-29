@@ -10,15 +10,31 @@
   </.example_frame>
 
   <%!-- With track_user_location the button keeps the map on the position as
-        it changes; pressing it again stops tracking. --%>
+        it changes; pressing it again stops tracking. A new option replaces
+        the control in the same place, still tracking if it was. --%>
   <.geolocate_control
     id="example-geolocate"
     map_id="example-geolocate-map"
-    track_user_location={true}
+    track_user_location={@track_user_location}
+    show_user_location={@show_user_location}
+    show_accuracy_circle={@show_accuracy_circle}
     fit_bounds_options={%{"maxZoom" => 14}}
   />
 
-  <div class="border-t border-line px-4 py-4">
+  <div class="space-y-4 border-t border-line px-4 py-4">
+    <.example_group id="example-geolocate-assigns" label={gettext("Set assigns")}>
+      <.form
+        for={@options}
+        id="example-geolocate-options"
+        phx-change="options"
+        class="flex flex-wrap gap-x-6 gap-y-2 py-1.5"
+      >
+        <.example_checkbox field={@options[:track_user_location]} label="track_user_location" />
+        <.example_checkbox field={@options[:show_user_location]} label="show_user_location" />
+        <.example_checkbox field={@options[:show_accuracy_circle]} label="show_accuracy_circle" />
+      </.form>
+    </.example_group>
+
     <.example_note
       :if={@status == "waiting"}
       id="example-geolocate-hint"
@@ -51,7 +67,10 @@
       id="example-geolocate-found"
       icon="hero-check-circle-micro"
     >
-      {gettext("The browser shared its position. Press the button again to stop tracking it.")}
+      {gettext("The browser shared its position.")}
+      <span :if={@track_user_location}>
+        {gettext("Press the button again to stop tracking it.")}
+      </span>
     </.example_note>
   </div>
 
