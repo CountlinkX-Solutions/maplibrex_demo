@@ -17,6 +17,7 @@ defmodule MaplibrexDemoWeb.Examples.ZoomRangeExampleTest do
   test "renders content shown from zoom 12, over the map", %{conn: conn} do
     view = mount_example(conn)
 
+    assert has_element?(view, ~s(#example-zoom-range#{@range}))
     assert has_element?(view, range(~s("mapId":"example-zoom-range-map")))
     assert has_element?(view, range(~s("min":12)))
     assert has_element?(view, range(~s("max":null)))
@@ -24,11 +25,12 @@ defmodule MaplibrexDemoWeb.Examples.ZoomRangeExampleTest do
     assert has_element?(view, "#assign-shown", "false")
   end
 
-  test "a range button mounts the content with that range", %{conn: conn} do
+  test "a range button gives the same component that range", %{conn: conn} do
     view = mount_example(conn)
 
     view |> element("#example-zoom-range-preset-between") |> render_click()
 
+    assert has_element?(view, ~s(#example-zoom-range#{@range}))
     assert has_element?(view, range(~s("min":8)))
     assert has_element?(view, range(~s("max":12)))
     refute has_element?(view, range(~s("min":12)))
