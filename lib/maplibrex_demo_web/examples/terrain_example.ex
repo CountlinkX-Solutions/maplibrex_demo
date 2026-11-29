@@ -2,7 +2,8 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExample do
   @moduledoc """
   The example of `<.terrain>`: 3D terrain from a raster DEM source, with its
   exaggeration and the map's pitch set from assigns, turned off and on with
-  `:if`.
+  `:if`. A `<.terrain_control>` can join it: while that button is on the
+  map, it decides the terrain.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -23,13 +24,15 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExample do
     socket =
       socket
       |> assign(exaggeration: 1.5, pitch: 70, enabled: true, status: "waiting", map_error: nil)
+      |> assign(control: false, control_enabled: true)
       |> assign_options()
 
     {:ok, socket}
   end
 
   # Driven from the server: the terrain follows exaggeration, the map
-  # follows pitch, and :if turns the terrain off and on.
+  # follows pitch, :if turns the terrain off and on, and the last checkbox
+  # adds or removes the terrain control.
 
   @impl true
   def handle_event("options", params, socket) do
@@ -40,9 +43,21 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExample do
      |> assign(
        exaggeration: float(exaggeration),
        pitch: number(pitch),
-       enabled: enabled == "true"
+       enabled: enabled == "true",
+       control: params["control"] == "true"
      )
      |> assign_options()}
+  end
+
+  # From the terrain control's button, once the terrain is on or off as the
+  # click asked. Rendered back as enabled, it keeps the button's state when
+  # the control is removed and added again.
+  def handle_event("terrain_control:toggled", %{"enabled" => enabled}, socket) do
+    {:noreply, assign(socket, :control_enabled, enabled)}
+  end
+
+  def handle_event("terrain_control:error", %{"error" => message}, socket) do
+    {:noreply, assign(socket, :map_error, message)}
   end
 
   # Events from the terrain, and the camera from the map, so the pitch slider
@@ -74,8 +89,16 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExample do
   def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp assign_options(socket) do
-    %{exaggeration: exaggeration, pitch: pitch, enabled: enabled} = socket.assigns
-    form = to_form(%{"exaggeration" => exaggeration, "pitch" => pitch, "enabled" => enabled})
+    %{exaggeration: exaggeration, pitch: pitch, enabled: enabled, control: control} =
+      socket.assigns
+
+    form =
+      to_form(%{
+        "exaggeration" => exaggeration,
+        "pitch" => pitch,
+        "enabled" => enabled,
+        "control" => control
+      })
 
     assign(socket, :options, form)
   end
