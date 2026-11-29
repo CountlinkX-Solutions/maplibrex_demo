@@ -63,25 +63,10 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    # Statuses on the library's main branch (0.2.1, published on Hex),
-    # derived from its open issues.
+    # Statuses on MaplibreX 0.3.0, the release on Hex the demo runs, derived
+    # from the library's open issues. #14 and #11 are planned for 0.4.0.
     @limited %{
-      map: [21, 25, 26],
-      marker: [35, 36],
-      popup: [37, 22],
-      geojson_layer: [22],
-      raster_tile_source: [24],
-      navigation_control: [3],
-      scale_control: [3],
-      fullscreen_control: [3],
-      attribution_control: [3],
-      geolocate_control: [40],
-      terrain_control: [19],
-      control: [3],
-      control_group: [38, 39, 3],
-      zoom_range: [3],
-      deckgl_layer: [11, 10],
-      custom_layer: [34, 27]
+      deckgl_layer: [11]
     }
 
     test "records the statuses the library's open issues justify" do
@@ -105,6 +90,14 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
+    test "marks stable what 0.3.0 fixed and no open issue limits" do
+      for name <- ~w(map marker popup geojson_layer raster_tile_source navigation_control
+                     scale_control fullscreen_control geolocate_control attribution_control
+                     terrain_control control control_group zoom_range custom_layer)a do
+        assert %{status: :stable, issues: []} = Catalogue.fetch!(name)
+      end
+    end
+
     # 0.2.1 fixed the part of #28 about these two: their docs now list the
     # events their hooks send. The rest of #28 is about marker's docs.
     test "marks stable the image and video sources, whose events 0.2.1 documents" do
@@ -114,7 +107,10 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     end
 
     test "cites no issue the library has closed" do
-      closed = [2, 4, 5, 6, 7, 8, 9, 12, 15, 16, 17, 18, 20, 23, 41, 42, 46, 48, 49, 50]
+      closed =
+        [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] ++
+          [28, 29, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 56, 57, 58, 59] ++
+          [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91]
 
       for component <- Catalogue.components(), %{number: number} <- component.issues do
         refute number in closed, "#{component.name} cites closed issue ##{number}"
@@ -199,7 +195,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       layers = Enum.find(Catalogue.families(), &(&1.id == :layers))
 
       assert layers.count == 10
-      assert layers.statuses == %{stable: 9, limited: 1, planned: 0}
+      assert layers.statuses == %{stable: 10, limited: 0, planned: 0}
       assert Enum.map(layers.components, & &1.name) |> hd() == :geojson_layer
 
       assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 32

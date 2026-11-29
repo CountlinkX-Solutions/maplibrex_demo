@@ -245,13 +245,13 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
     end
 
     test "explains a limited status and links its issue", %{conn: conn} do
-      {:ok, view, _html} = live(conn, ~p"/components/popup")
+      {:ok, view, _html} = live(conn, ~p"/components/deckgl_layer")
 
       assert has_element?(view, ~s(#component-status[data-status="limited"]))
 
       assert has_element?(
                view,
-               ~s(#component-issues a[href="https://github.com/CountlinkX-Solutions/maplibrex/issues/22"])
+               ~s(#component-issues a[href="https://github.com/CountlinkX-Solutions/maplibrex/issues/11"])
              )
     end
 
@@ -323,9 +323,10 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
     test "groups the items by family", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/roadmap")
 
-      assert has_element?(view, "#roadmap-family-layers #roadmap-item-geojson_layer")
+      assert has_element?(view, "#roadmap-family-advanced #roadmap-item-deckgl_layer")
       assert has_element?(view, "#roadmap-family-three_d #roadmap-item-sky")
-      refute has_element?(view, "#roadmap-family-layers #roadmap-item-circle_layer")
+      # A family whose components are all stable has no group.
+      refute has_element?(view, "#roadmap-family-layers")
     end
 
     test "shows what the release published on Hex fixes, with its issues", %{conn: conn} do

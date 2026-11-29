@@ -60,11 +60,6 @@ defmodule MaplibrexDemoWeb.Catalogue do
   @doc "Every component, in catalogue order (family by family)."
   @spec components() :: [Component.t()]
   def components do
-    reactive_control = issue(3, gettext("Changing `position` after mount has no effect."))
-
-    reactive_custom_control =
-      issue(3, gettext("Changes to `position` or `class` after mount are not applied."))
-
     [
       # Map
       %Component{
@@ -76,22 +71,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           gettext(
             "A MapLibre GL JS map whose center, zoom, pitch, bearing and style follow the LiveView's assigns."
           ),
-        status: :limited,
-        issues: [
-          issue(21, gettext("The documented `debug={true}` does not turn on debug logging.")),
-          issue(
-            25,
-            gettext(
-              "Without `center`, `zoom` or `style`, the defaults configured for the library are not used."
-            )
-          ),
-          issue(
-            26,
-            gettext(
-              "Changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` or `attribution_control` after mount are not applied."
-            )
-          )
-        ]
+        status: :stable
       },
 
       # Markers & popups
@@ -104,19 +84,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           gettext(
             "A marker at a coordinate, with an optional popup and dragging that reports the new position."
           ),
-        status: :limited,
-        issues: [
-          issue(
-            35,
-            gettext("Its popup opens on top of the marker instead of above it.")
-          ),
-          issue(
-            36,
-            gettext(
-              "A popup cannot be added, removed or emptied after mount, only changed to another non-empty text."
-            )
-          )
-        ]
+        status: :stable
       },
       %Component{
         name: :popup,
@@ -124,21 +92,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.Popup,
         example: MaplibrexDemoWeb.Examples.PopupExample,
         summary: gettext("A popup with text or HTML content, placed at a coordinate."),
-        status: :limited,
-        issues: [
-          issue(
-            37,
-            gettext(
-              "Without an `anchor`, the default `\"auto\"` makes MapLibre throw at mount, and the popup then stops following its assigns."
-            )
-          ),
-          issue(
-            22,
-            gettext(
-              "The JS helpers `open/1`, `close/1`, `toggle/1` and `set_location/2` do nothing unless the server echoes them back."
-            )
-          )
-        ]
+        status: :stable
       },
 
       # Layers
@@ -151,15 +105,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           gettext(
             "Draws GeoJSON data as a fill, line, circle, symbol, heatmap or fill-extrusion layer, with optional clustering and feature events."
           ),
-        status: :limited,
-        issues: [
-          issue(
-            22,
-            gettext(
-              "The JS helpers such as `set_paint_property/3`, `set_data/2`, `show/1` and `hide/1` do nothing unless the server echoes them back."
-            )
-          )
-        ]
+        status: :stable
       },
       %Component{
         name: :circle_layer,
@@ -252,13 +198,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.RasterTileSource,
         example: MaplibrexDemoWeb.Examples.RasterTileSourceExample,
         summary: gettext("Adds raster image tiles for a raster layer to draw."),
-        status: :limited,
-        issues: [
-          issue(
-            24,
-            gettext("The documented `tms` attribute has no effect; `scheme=\"tms\"` works.")
-          )
-        ]
+        status: :stable
       },
       %Component{
         name: :raster_dem_source,
@@ -295,8 +235,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.NavigationControl,
         example: MaplibrexDemoWeb.Examples.NavigationControlExample,
         summary: gettext("Zoom buttons and a compass."),
-        status: :limited,
-        issues: [reactive_control]
+        status: :stable
       },
       %Component{
         name: :scale_control,
@@ -304,8 +243,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.ScaleControl,
         example: MaplibrexDemoWeb.Examples.ScaleControlExample,
         summary: gettext("A scale bar for the current zoom level."),
-        status: :limited,
-        issues: [reactive_control]
+        status: :stable
       },
       %Component{
         name: :fullscreen_control,
@@ -313,8 +251,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.FullscreenControl,
         example: MaplibrexDemoWeb.Examples.FullscreenControlExample,
         summary: gettext("A button that shows the map in full screen."),
-        status: :limited,
-        issues: [reactive_control]
+        status: :stable
       },
       %Component{
         name: :geolocate_control,
@@ -323,15 +260,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         example: MaplibrexDemoWeb.Examples.GeolocateControlExample,
         summary:
           gettext("A button that centres the map on the user's location, with optional tracking."),
-        status: :limited,
-        issues: [
-          issue(
-            40,
-            gettext(
-              "`show_user_heading` hides the location dot instead of showing the heading, the options are fixed at mount, and `geolocate:user_location_updated` reports the map's centre."
-            )
-          )
-        ]
+        status: :stable
       },
       %Component{
         name: :attribution_control,
@@ -339,23 +268,14 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.AttributionControl,
         example: MaplibrexDemoWeb.Examples.AttributionControlExample,
         summary: gettext("Shows the attribution of the map's sources."),
-        status: :limited,
-        issues: [reactive_control]
+        status: :stable
       },
       %Component{
         name: :terrain_control,
         family: :controls,
         module: Lib.TerrainControl,
         summary: gettext("A button that turns 3D terrain on and off."),
-        status: :limited,
-        issues: [
-          issue(
-            19,
-            gettext(
-              "With `enabled={true}` at mount it fails before the style has loaded, and removing it leaves terrain on."
-            )
-          )
-        ]
+        status: :stable
       },
       %Component{
         name: :control,
@@ -363,8 +283,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.Control,
         example: MaplibrexDemoWeb.Examples.ControlExample,
         summary: gettext("Places your own HEEx content in a corner of the map as a control."),
-        status: :limited,
-        issues: [reactive_custom_control]
+        status: :stable
       },
       %Component{
         name: :control_button,
@@ -381,17 +300,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.ControlGroup,
         example: MaplibrexDemoWeb.Examples.ControlGroupExample,
         summary: gettext("Groups several controls into one map control."),
-        status: :limited,
-        issues: [
-          issue(
-            38,
-            gettext(
-              "A `<.control_button>` placed inside it is added to the map as a separate control; plain buttons work."
-            )
-          ),
-          issue(39, gettext("`orientation=\"horizontal\"` has no effect.")),
-          reactive_custom_control
-        ]
+        status: :stable
       },
       %Component{
         name: :zoom_range,
@@ -399,15 +308,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.ZoomRange,
         example: MaplibrexDemoWeb.Examples.ZoomRangeExample,
         summary: gettext("Shows its content only between a minimum and a maximum zoom level."),
-        status: :limited,
-        issues: [
-          issue(
-            3,
-            gettext(
-              "After `min` or `max` changes, zooming still uses the range it was mounted with."
-            )
-          )
-        ]
+        status: :stable
       },
 
       # 3D
@@ -430,7 +331,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           issue(
             14,
             gettext(
-              "It adds a layer type that MapLibre does not have, so no sky appears. The fix changes its attributes."
+              "It adds a layer type that MapLibre does not have, so no sky appears. The fix, planned for 0.4.0, changes its attributes."
             )
           )
         ]
@@ -447,8 +348,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           ),
         status: :limited,
         issues: [
-          issue(11, gettext("Needs maplibre-gl 5; version 6 is not supported yet.")),
-          issue(10, gettext("`before_id` is accepted but has no effect."))
+          issue(11, gettext("Needs maplibre-gl 5; support for version 6 is planned for 0.4.0."))
         ]
       },
       %Component{
@@ -457,16 +357,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.CustomLayer,
         summary:
           gettext("A custom WebGL layer drawn with your own GLSL shaders or a built-in preset."),
-        status: :limited,
-        issues: [
-          issue(
-            34,
-            gettext(
-              "Changes to `uniforms` and its other attributes after mount never reach the browser."
-            )
-          ),
-          issue(27, gettext("After a change of map style it is drawn under the basemap."))
-        ]
+        status: :stable
       }
     ]
   end
