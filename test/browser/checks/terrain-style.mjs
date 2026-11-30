@@ -186,10 +186,13 @@ async function open(path, mapId, contextOptions = {}, {settleMap = true} = {}) {
     if (m.type() === "error") errors.push(`console: ${text}`)
     if (m.type() === "warning") warnings.push(`warning: ${text}`)
   })
-  page.on("pageerror", e => errors.push(`pageerror: ${e.message}`))
+  // With its stack: the message of an error MapLibre throws from its render
+  // loop does not name the caller (#94).
+  const thrown = e => `pageerror: ${e.message}${e.stack ? `\n${e.stack.split("\n").filter(l => /^\s+at /.test(l)).join("\n")}` : ""}`
+  page.on("pageerror", e => errors.push(thrown(e)))
   if (process.env.LIVE) {
     page.on("console", m => { if (["error", "warning"].includes(m.type()) && !BASEMAP_NOISE.some(re => re.test(m.text()))) console.log(`  !! ${m.type()}: ${m.text().split("\n")[0].slice(0, 200)}`) })
-    page.on("pageerror", e => console.log(`  !! pageerror: ${e.message}`))
+    page.on("pageerror", e => console.log(`  !! ${thrown(e)}`))
   }
   // Every event the page pushes to its LiveViews, with its payload.
   page.on("websocket", ws => ws.on("framesent", f => {
