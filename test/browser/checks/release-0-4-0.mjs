@@ -241,9 +241,13 @@ checks.sky = async () => {
   })
   await page.screenshot({path: `${outDir}sky-day.png`})
 
-  await step("sky: the night palette changes the sky in place, and the next frame shows it", async () => {
+  // MapLibre transitions the sky's colours, over the style's 300 ms by
+  // default: the first frames after setSky() still show the day's blue, so
+  // the frame is read once the transition is over, as in the steps around it.
+  await step("sky: the night palette changes the sky in place, and a frame drawn after its transition shows it", async () => {
     await page.click("#example-sky-palette-night")
     await until("the night sky set", async () => (await sky()) === "#0b1026")
+    await mapEval(page, mapId, "return window.__settled(map)")
     const px = await top()
     expect(near(px, NIGHT), `top centre ${json(px)}, not ${json(NIGHT)}`)
   })
