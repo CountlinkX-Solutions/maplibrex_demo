@@ -129,7 +129,8 @@ export const check = (ok, label, detail = "") => {
 }
 
 // Runs one step; a throw is its FAIL line. A Playwright timeout says what it
-// waited for in its call log, printed under it.
+// waited for in its call log, printed under it (its first 20 lines: a click's
+// is about 10).
 export async function step(label, fn) {
   if (process.env.LIVE) console.log(`  -> ${label}`)
   try {
@@ -138,7 +139,7 @@ export async function step(label, fn) {
   } catch (e) {
     const lines = String((e && e.message) || e).split("\n")
     fail(label, lines[0])
-    if (lines.some(l => l.includes("Call log"))) for (const l of lines.slice(1, 8)) console.log(`       ${l.trim()}`)
+    if (lines.some(l => l.includes("Call log"))) for (const l of lines.slice(1, 21)) console.log(`       ${l.trim()}`)
   }
 }
 
