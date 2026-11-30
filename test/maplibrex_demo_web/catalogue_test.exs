@@ -63,8 +63,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    # Statuses on MaplibreX 0.4.0, which the demo runs from the library's main
-    # branch until it is on Hex, derived from the library's open issues.
+    # Statuses on MaplibreX 0.4.0, the Hex release the demo runs, derived from
+    # the library's open issues.
     test "records the statuses the library's open issues justify" do
       for component <- Catalogue.components() do
         assert component.status == :stable, "#{component.name} is #{component.status}"

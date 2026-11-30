@@ -12,7 +12,7 @@ It runs locally; there is no public deployment.
 
 ## Coverage
 
-At the time of writing (MaplibreX 0.4.0, from the library's main branch), the
+At the time of writing (MaplibreX 0.4.0, the release published on Hex), the
 catalogue lists all 33 components of `MaplibreX.Components`:
 
 - 29 have an interactive example of their own.
@@ -63,7 +63,7 @@ library README's installation).
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
 | `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl` |
-| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.3.0 fixes |
+| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.4.0 fixes |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
 `/heatmap`, `/buildings`, `/particles`, `/deckgl`, `/tiles`, `/ogc`) redirect
@@ -101,8 +101,8 @@ no GRIB or NetCDF decoder) and writes the images with
 
 ## Which version of MaplibreX it runs
 
-The demo runs MaplibreX 0.3.0, the release published on Hex, and its statuses
-describe that release. `mix.exs` asks for `~> 0.3.0` and `mix.lock` holds the
+The demo runs MaplibreX 0.4.0, the release published on Hex, and its statuses
+describe that release. `mix.exs` asks for `~> 0.4.0` and `mix.lock` holds the
 version. To move to a later patch release, run without `MAPLIBREX_PATH`:
 
 ```bash
