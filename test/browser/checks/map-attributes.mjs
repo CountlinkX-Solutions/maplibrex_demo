@@ -1,4 +1,4 @@
-// Checks the unreleased MaplibreX 0.3.0 behaviour the demo shows, in a real
+// Checks the MaplibreX 0.3.0 behaviour the demo shows, in a real
 // browser, by reading the MapLibre map itself (camera, limits, handlers,
 // controls, popups, layer layout), not only the assigns:
 //   #56 the opening flight, #25/#26 map attributes after mount,
