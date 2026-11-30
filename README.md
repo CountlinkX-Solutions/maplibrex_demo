@@ -13,14 +13,14 @@ It runs locally; there is no public deployment.
 ## Coverage
 
 At the time of writing (MaplibreX 0.4.0, from the library's main branch), the
-catalogue lists all 32 components of `MaplibreX.Components`:
+catalogue lists all 33 components of `MaplibreX.Components`:
 
 - 29 have an interactive example of their own.
-- `deckgl_layer` runs in a scenario only.
+- `deckgl_layer` and `flow_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up
   with four points on a map.
-- Statuses: 32 stable, 0 limited, 0 planned.
+- Statuses: 33 stable, 0 limited, 0 planned.
 
 These numbers are computed from the catalogue, and the app shows the current
 ones on `/` and `/roadmap`; trust the app over this list.
@@ -29,7 +29,9 @@ ones on `/` and `/roadmap`; trust the app over this list.
 
 You need Elixir 1.15 or later, Node.js with npm, and network access: the
 basemaps, elevation tiles and imagery come from public services
-(OpenFreeMap, MapLibre's demo tiles, Mapterhorn, NASA GIBS).
+(OpenFreeMap, MapLibre's demo tiles, Mapterhorn, NASA GIBS). The wind and
+currents of the `flow` scenario are files of the demo (see
+[Wind and currents](#wind-and-currents)).
 
 ```bash
 git clone https://github.com/CountlinkX-Solutions/maplibrex_demo.git
@@ -60,12 +62,37 @@ library README's installation).
 | `/components` | Every component by family, with its status |
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
-| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `particles`, `deckgl` |
+| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl` |
 | `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.3.0 fixes |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
 `/heatmap`, `/buildings`, `/particles`, `/deckgl`, `/tiles`, `/ogc`) redirect
-permanently to the catalogue or the matching scenario.
+permanently to the catalogue or the matching scenario, and
+`/scenarios/particles`, the WebGL particles scenario that wind and ocean
+currents replaced, to `/scenarios/flow`.
+
+## Wind and currents
+
+The `flow` scenario draws two real fields with `<.flow_layer>`, kept in
+`priv/static/fields/` so that the demo runs offline and in CI:
+
+| File | Field | Source | Licence |
+| --- | --- | --- | --- |
+| `wind-10m.png` | Wind at 10 m, m/s, 1° | NOAA/NCEP Global Forecast System (GFS), dataset [`ncep_global`](https://pae-paha.pacioos.hawaii.edu/erddap/info/ncep_global/index.html) on the ERDDAP of PacIOOS | May be used and redistributed for free |
+| `currents.png` | Ocean surface geostrophic currents, m/s, 1°, daily | NOAA CoastWatch, satellite altimetry, near real time, dataset [`noaacwBLENDEDNRTcurrentsDaily`](https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDNRTcurrentsDaily/index.html) | May be used and redistributed for free; "Data courtesy of NOAA; Sentinel data courtesy of Copernicus Program; Generated using AVISO+ products" |
+
+`fields.json` holds, for each, the image's bounds and ranges, the time of
+the field, the request that produced it, the licence as the dataset states
+it, and the attribution the scenario shows on the map. To refresh them:
+
+```bash
+mix demo.fields          # the wind of today at 00:00 UTC, the latest currents
+mix demo.fields --wind-time 2026-11-30T00:00:00Z --currents-time 2026-11-28T00:00:00Z
+```
+
+The task asks each ERDDAP server for one subset as CSV (no account or key,
+no GRIB or NetCDF decoder) and writes the images with
+`MaplibrexDemo.Fields`. Commit the three files it writes.
 
 The interface is in English and Spanish. The language switch is in the top bar,
 or in the navigation drawer on narrow screens; the choice is kept in the

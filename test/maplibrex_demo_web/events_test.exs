@@ -152,7 +152,10 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "scenario-heatmap-map" => @map_error,
       "scenario-heatmap-layer" => []
     },
-    Scenarios.ParticlesScenario => %{"scenario-particles-map" => @map_error},
+    Scenarios.FlowScenario => %{
+      "scenario-flow-map" => @map_error,
+      "scenario-flow-layer" => ["flow:clicked", "flow:error"]
+    },
     Scenarios.TerrainScenario => %{
       "scenario-terrain-map" => @moved,
       "scenario-terrain-dem" => @source_error,

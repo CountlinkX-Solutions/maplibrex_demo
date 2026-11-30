@@ -50,7 +50,7 @@ defmodule MaplibrexDemoWeb.RoutingTest do
     {"/terrain", "/scenarios/terrain_3d"},
     {"/heatmap", "/scenarios/heatmap"},
     {"/buildings", "/scenarios/buildings"},
-    {"/particles", "/scenarios/particles"},
+    {"/particles", "/scenarios/flow"},
     {"/deckgl", "/scenarios/deckgl"},
     {"/tiles", "/components"},
     {"/ogc", "/components"}
@@ -63,6 +63,11 @@ defmodule MaplibrexDemoWeb.RoutingTest do
       assert redirected_to(conn, 301) == unquote(new)
       assert {:ok, _view, _html} = live(build_conn(), unquote(new))
     end
+  end
+
+  # The WebGL particles scenario became the wind and ocean currents one.
+  test "/scenarios/particles redirects permanently to /scenarios/flow", %{conn: conn} do
+    assert conn |> get("/scenarios/particles") |> redirected_to(301) == "/scenarios/flow"
   end
 
   test "no page needs a tile server any more, so none is configured" do

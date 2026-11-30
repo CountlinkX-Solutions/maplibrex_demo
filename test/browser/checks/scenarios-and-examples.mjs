@@ -405,32 +405,23 @@ checks.buildings = async () => {
   report(errors); await context.close()
 }
 
-checks.particles = async () => {
-  const mapId = "scenario-particles-map", layer = "scenario-particles-layer"
-  const {page, context, errors} = await open("/scenarios/particles", mapId)
-  const hookUniforms = () => page.evaluate(id => {
-    // The uniforms the layer draws with: since #34 the hook keeps them on
-    // its CustomLayer, where it kept a `currentConfig` before.
-    return window.__liveHook(id)._maplibrex_custom_layer.uniforms
-  }, layer)
-  await step("particles: the custom layer is on the map and animating", async () => {
-    const s = await mapEval(page, mapId, `return [map.getLayer("${layer}") && map.getLayer("${layer}").type, map.repaint]`)
-    expect(s[0] === "custom" && s[1] === true, JSON.stringify(s))
+checks.flow = async () => {
+  const mapId = "scenario-flow-map", layer = "scenario-flow-layer"
+  const {page, context, errors} = await open("/scenarios/flow", mapId)
+  const config = () => page.$eval(`#${layer}`, el => JSON.parse(el.dataset.config))
+  await step("flow: the flow layer is on the map, with the field's credit, and the legend under it", async () => {
+    const s = await mapEval(page, mapId, `const l = map.getLayer("${layer}")
+      const attrib = map.getContainer().querySelector(".maplibregl-ctrl-attrib-inner")
+      return [l && l.type, !!document.querySelector("#scenario-flow-legend-ramp"), attrib ? attrib.textContent : ""]`)
+    expect(s[0] === "custom" && s[1] && /NOAA\/NCEP GFS/.test(s[2]), JSON.stringify(s))
   })
-  await page.screenshot({path: `${outDir}particles-loaded.png`})
-  await step("particles: a preset reaches the layer's uniforms", async () => {
-    await page.click("#scenario-particles-preset-lava_flow")
+  await page.screenshot({path: `${outDir}flow-loaded.png`})
+  await step("flow: the currents button gives the layer the currents field and preset ramp", async () => {
+    await page.click("#scenario-flow-variable-currents")
     await wait(1000)
-    const u = await hookUniforms()
-    expect(JSON.stringify(u.u_color) === "[1,0.3,0.1]" && u.u_speed === 0.5, JSON.stringify(u))
+    const c = await config()
+    expect(c.field === "/fields/currents.png" && c.colorRamp[0][1] === "#253494", JSON.stringify([c.field, c.colorRamp[0]]))
   })
-  await step("particles: the direction slider points the flow east at 90", async () => {
-    await page.$eval("#scenario-particles-options input[name=direction]", el => { el.value = "90"; el.dispatchEvent(new Event("input", {bubbles: true})) })
-    await wait(1000)
-    const u = await hookUniforms()
-    expect(u.u_flow_direction[0] === 1 && Math.abs(u.u_flow_direction[1]) < 0.001, JSON.stringify(u.u_flow_direction))
-  })
-  await page.screenshot({path: `${outDir}particles-after.png`})
   report(errors); await context.close()
 }
 

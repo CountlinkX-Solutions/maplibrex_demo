@@ -39,7 +39,7 @@ defmodule MaplibrexDemoWeb.ShellTest do
     test "groups every component under its family", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components")
 
-      assert count(view, "#sidebar li[data-component]") == 32
+      assert count(view, "#sidebar li[data-component]") == 33
       assert count(view, "#sidebar-family-layers li[data-component]") == 10
     end
 

@@ -11,7 +11,7 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
     RasterTileSourceExample
   }
 
-  alias MaplibrexDemoWeb.Scenarios.{DeckglScenario, HeatmapScenario, ParticlesScenario}
+  alias MaplibrexDemoWeb.Scenarios.{DeckglScenario, FlowScenario, HeatmapScenario}
 
   # The basemap of every example and scenario follows the page's light or
   # dark theme. These keep one style in both themes: two examples whose
@@ -23,7 +23,7 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
     CustomLayerExample,
     DeckglScenario,
     HeatmapScenario,
-    ParticlesScenario
+    FlowScenario
   ]
 
   @openfreemap "https://tiles.openfreemap.org/styles/"
