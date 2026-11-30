@@ -2,9 +2,46 @@
 import {base, outDir, launchBrowser, check, finish} from "../support/harness.mjs"
 const browser = await launchBrowser()
 const page = await (await browser.newContext({viewport: {width: 1440, height: 900}})).newPage()
+// Every frame each map of the example draws, from the first: which map (the
+// replay mounts a new one), its zoom and projection. Recorded in the page:
+// the samples taken from here, 150 ms apart, can be held up for seconds
+// while SwiftShader draws (a CI runner got 2 during the opening flight).
+await page.addInitScript(() => {
+  window.__drawn = []
+  const seen = new WeakSet()
+  let mounts = 0
+  const poll = () => {
+    let map = null
+    try { map = window.__liveMap("example-map") } catch (_) {}
+    if (map && !seen.has(map)) {
+      seen.add(map)
+      const mount = ++mounts
+      map.on("render", () => {
+        let proj = null
+        try { proj = map.getProjection()?.type ?? null } catch (_) {}
+        window.__drawn.push({mount, zoom: map.getZoom(), proj})
+      })
+    }
+    requestAnimationFrame(poll)
+  }
+  requestAnimationFrame(poll)
+})
 const errors = []
 page.on("console", m => { if (m.type() === "error") errors.push(m.text()) })
 page.on("pageerror", e => errors.push(String(e)))
+const drawn = () => page.evaluate(() => window.__drawn)
+const midFlight = f => f.zoom > 2.3 && f.zoom < 10.5
+// Waits, up to `ms`, for the map to rest at zoom 11, and returns its state.
+async function landed(ms = 30000) {
+  const end = Date.now() + ms
+  let s = null
+  while (Date.now() < end) {
+    s = await state()
+    if (s && !s.moving && s.zoom === 11) break
+    await page.waitForTimeout(250)
+  }
+  return s
+}
 const state = () => page.evaluate(() => {
   const el = document.getElementById("example-map")
   if (window.__liveMapState(el) !== "ready") return null
@@ -25,24 +62,23 @@ while (Date.now() - t0 < 12000) {
   }
   await page.waitForTimeout(150)
 }
+const last = await landed()
 await page.screenshot({path: outDir + "landed.png"})
-const first = samples[0], last = samples[samples.length - 1]
-const flying = samples.filter(s => s.zoom > 2.3 && s.zoom < 10.5)
-const globeWhenFlying = flying.every(s => s.proj && s.proj.type === "globe")
+const first = samples[0]
+const flying = (await drawn()).filter(f => f.mount === 1 && midFlight(f))
 check(!!first && first.zoom < 2.2, "opens far out", JSON.stringify(first))
-check(flying.length > 3, "flies through intermediate zooms", `${flying.length} samples`)
-check(globeWhenFlying && flying.length > 0, "projection is globe during the whole flight")
-check(last.zoom === 11 && last.proj && last.proj.type === "globe", "lands at zoom 11 with the globe projection set", JSON.stringify(last))
+check(flying.length > 3, "flies through intermediate zooms", `${flying.length} frames drawn between zoom 2.3 and 10.5`)
+check(flying.length > 0 && flying.every(f => f.proj === "globe"), "projection is globe during the whole flight")
+check(!!last && last.zoom === 11 && last.proj && last.proj.type === "globe", "lands at zoom 11 with the globe projection set", JSON.stringify(last))
 check(shotFar, "far-out frame captured with the globe")
 // replay
 await page.click("#example-fly-replay")
 await page.waitForTimeout(600)
-const r = []
-const t1 = Date.now()
-while (Date.now() - t1 < 9000) { const s = await state(); if (s) r.push(s); await page.waitForTimeout(150) }
-const rf = r.filter(s => s.zoom > 2.3 && s.zoom < 10.5)
-check(rf.length > 3 && rf.every(s => s.proj && s.proj.type === "globe"), "replay flies again on the globe", `${rf.length} samples`)
-check(r[r.length - 1].zoom === 11, "replay lands", JSON.stringify(r[r.length - 1]))
+await page.waitForTimeout(9000)
+const back = await landed()
+const rf = (await drawn()).filter(f => f.mount > 1 && midFlight(f))
+check(rf.length > 3 && rf.every(f => f.proj === "globe"), "replay flies again on the globe", `${rf.length} frames drawn between zoom 2.3 and 10.5 by the new map`)
+check(!!back && back.zoom === 11, "replay lands", JSON.stringify(back))
 // theme switch keeps the globe
 const toggle = await page.$("[data-theme-toggle], #theme-toggle, [phx-click*='theme'], button[aria-label*='heme']")
 if (toggle) {
