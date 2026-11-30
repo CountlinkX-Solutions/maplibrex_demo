@@ -4,10 +4,18 @@ import "phoenix_html"
 import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
+import {getVersion, setWorkerUrl} from "maplibre-gl"
 import {MapHooks} from "maplibrex"
 import {initTheme, effectiveTheme, ExampleTheme} from "./theme"
 import {initShell} from "./shell"
 import {PageRail} from "./page_rail"
+
+// maplibre-gl 6 starts its worker from maplibre-gl-worker.mjs, which
+// `mix maplibrex.copy_worker` copies next to app.js. Left to itself, MapLibre
+// looks for it next to the file its own code is in, which esbuild's code
+// splitting can put in a chunk under chunks/. The `v` parameter keeps
+// browsers from using a worker cached from another release.
+setWorkerUrl(`/assets/js/maplibre-gl-worker.mjs?v=${getVersion()}`)
 
 let csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 let liveSocket = new LiveSocket("/live", Socket, {

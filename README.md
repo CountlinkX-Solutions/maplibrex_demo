@@ -44,10 +44,13 @@ Then open <http://localhost:4003> (set `PORT` to use another port).
 `assets/node_modules` (`maplibre-gl`, the `@deck.gl/*` packages and the
 MaplibreX package itself), and builds the assets.
 
-maplibre-gl is pinned to version 5 because `<.deckgl_layer>` needs it
-(library issue #11). MaplibreX supports version 6 for every other component;
-with esbuild, version 6 also needs its worker files served next to the bundle
-(step 4 of the library README's installation).
+The demo runs maplibre-gl 6, from 6.9.1, which `<.deckgl_layer>` needs on
+version 6 (library issue #11), and deck.gl 9.4 with `@deck.gl/maplibre`.
+maplibre-gl 6 starts its worker from a separate file, which esbuild does not
+copy: `mix maplibrex.copy_worker` copies it next to `app.js` in
+`mix assets.build`, `mix assets.deploy` and `mix phx.server`, and
+`assets/js/app.js` points MapLibre at it with `setWorkerUrl` (step 4 of the
+library README's installation).
 
 ## Pages
 

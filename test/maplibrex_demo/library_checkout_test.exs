@@ -49,6 +49,30 @@ defmodule MaplibrexDemo.LibraryCheckoutTest do
     end
   end
 
+  describe "the maplibre-gl 6 worker" do
+    # esbuild does not copy the worker that maplibre-gl 6 starts; every alias
+    # that builds app.js or starts the server copies it next to app.js, where
+    # assets/js/app.js points setWorkerUrl.
+    test "is copied by the asset aliases and before the server starts" do
+      aliases = project().project()[:aliases]
+
+      for name <- [:"assets.build", :"assets.deploy", :"phx.server"] do
+        assert "maplibrex.copy_worker" in aliases[name], "#{name} does not copy the worker"
+      end
+
+      assert Enum.find_index(aliases[:"phx.server"], &(&1 == "maplibrex.copy_worker")) <
+               Enum.find_index(aliases[:"phx.server"], &(&1 == "phx.server"))
+
+      assert Enum.find_index(aliases[:"assets.deploy"], &(&1 == "maplibrex.copy_worker")) <
+               Enum.find_index(aliases[:"assets.deploy"], &(&1 == "phx.digest"))
+    end
+
+    test "is where assets/js/app.js points MapLibre" do
+      app = File.read!(Path.expand("../../assets/js/app.js", __DIR__))
+      assert app =~ "setWorkerUrl(`/assets/js/maplibre-gl-worker.mjs?v=${getVersion()}`)"
+    end
+  end
+
   describe "maplibrex_checkout/0" do
     test "is the checkout Mix compiles the :maplibrex dependency from" do
       assert project().maplibrex_checkout() == Mix.Project.deps_paths()[:maplibrex]
