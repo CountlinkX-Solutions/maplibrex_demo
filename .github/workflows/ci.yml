@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces its run; runs on main all finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  precommit:
+    name: mix precommit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # The versions the demo is developed with; mix.exs needs Elixir ~> 1.15.
+      # The formatter's output differs between Elixir versions, so this is
+      # also the version the code is formatted with.
+      ELIXIR_VERSION: "1.16"
+      OTP_VERSION: "26"
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: ${{ env.ELIXIR_VERSION }}
+          otp-version: ${{ env.OTP_VERSION }}
+
+      - name: Cache deps and build
+        uses: actions/cache@v6
+        with:
+          path: |
+            deps
+            _build
+          key: ${{ runner.os }}-mix-test-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-${{ hashFiles('mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-mix-test-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-
+
+      - run: mix deps.get
+
+      # compile --warnings-as-errors, deps.unlock --unused, format, test.
+      - run: mix precommit
+
+      # `format` and `deps.unlock --unused` rewrite files instead of failing:
+      # whatever they changed was not committed.
+      - name: Check that precommit changed nothing
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::mix precommit changed the files above. Run it locally and commit the result."
+            exit 1
+          fi
+
+  browser:
+    name: Browser
+    uses: ./.github/workflows/browser-checks.yml
+    with:
+      demo-repository: ${{ github.repository }}

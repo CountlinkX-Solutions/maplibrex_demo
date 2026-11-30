@@ -1,0 +1,198 @@
+name: Browser checks
+
+# Runs the browser checks in test/browser/checks against the demo, one job
+# per check: each job builds the demo, starts it, runs its check in headless
+# Chromium and uploads the screenshots and logs when the check fails.
+#
+# ci.yml calls this for the demo's own pull requests and pushes. Another
+# repository, such as MaplibreX's, can call it to run the demo against a
+# MaplibreX ref instead of the Hex release:
+#
+#   jobs:
+#     demo:
+#       uses: CountlinkX-Solutions/maplibrex_demo/.github/workflows/browser-checks.yml@main
+#       with:
+#         maplibrex-repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+#         maplibrex-ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+on:
+  workflow_call:
+    inputs:
+      demo-repository:
+        description: The demo repository to check out
+        type: string
+        default: CountlinkX-Solutions/maplibrex_demo
+      demo-ref:
+        description: The demo ref to check out (empty for the triggering commit in the demo, its default branch elsewhere)
+        type: string
+        default: ""
+      maplibrex-repository:
+        description: The MaplibreX repository maplibrex-ref is in
+        type: string
+        default: CountlinkX-Solutions/maplibrex
+      maplibrex-ref:
+        description: A MaplibreX ref to build the demo against, with MAPLIBREX_PATH (empty for the Hex release in mix.lock)
+        type: string
+        default: ""
+      checks:
+        description: Space-separated check names (empty for all)
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      demo-repository:
+        description: The demo repository to check out
+        type: string
+        default: CountlinkX-Solutions/maplibrex_demo
+      demo-ref:
+        description: The demo ref to check out (empty for the one this runs on)
+        type: string
+        default: ""
+      maplibrex-repository:
+        description: The MaplibreX repository maplibrex-ref is in
+        type: string
+        default: CountlinkX-Solutions/maplibrex
+      maplibrex-ref:
+        description: A MaplibreX ref to build the demo against (empty for the Hex release in mix.lock)
+        type: string
+        default: ""
+      checks:
+        description: Space-separated check names (empty for all)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  # The versions the demo is developed with; mix.exs needs Elixir ~> 1.15.
+  ELIXIR_VERSION: "1.16"
+  OTP_VERSION: "26"
+  NODE_VERSION: "24"
+
+jobs:
+  plan:
+    name: List the checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      checks: ${{ steps.list.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.demo-repository }}
+          ref: ${{ inputs.demo-ref }}
+          sparse-checkout: test/browser/checks
+
+      - name: List the checks to run
+        id: list
+        env:
+          CHECKS: ${{ inputs.checks }}
+        run: |
+          available=$(find test/browser/checks -maxdepth 1 -name '*.mjs' -printf '%f\n' | sed 's/\.mjs$//' | sort)
+          selected=${CHECKS:-$available}
+          for name in $selected; do
+            if ! grep -qx -- "$name" <<< "$available"; then
+              echo "::error::no such check: $name (checks: ${available//$'\n'/ })"
+              exit 1
+            fi
+          done
+          # shellcheck disable=SC2086 # one check name per word
+          echo "checks=$(printf '%s\n' $selected | jq -R . | jq -s -c .)" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: ${{ matrix.check }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(needs.plan.outputs.checks) }}
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - name: Check out the demo
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.demo-repository }}
+          ref: ${{ inputs.demo-ref }}
+          path: demo
+
+      - name: Check out MaplibreX
+        if: inputs.maplibrex-ref != ''
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.maplibrex-repository }}
+          ref: ${{ inputs.maplibrex-ref }}
+          path: maplibrex
+
+      # Relative to demo/mix.exs. Set only here: an empty MAPLIBREX_PATH
+      # would still count as set.
+      - name: Build against the MaplibreX checkout
+        if: inputs.maplibrex-ref != ''
+        run: echo "MAPLIBREX_PATH=../maplibrex" >> "$GITHUB_ENV"
+
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: ${{ env.ELIXIR_VERSION }}
+          otp-version: ${{ env.OTP_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            demo/assets/package-lock.json
+            demo/test/browser/package-lock.json
+
+      # _build holds the esbuild and Tailwind binaries too.
+      - name: Cache deps and build
+        uses: actions/cache@v6
+        with:
+          path: |
+            demo/deps
+            demo/_build
+          key: ${{ runner.os }}-mix-dev-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-${{ inputs.maplibrex-ref != '' && 'path' || 'hex' }}-${{ hashFiles('demo/mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-mix-dev-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-${{ inputs.maplibrex-ref != '' && 'path' || 'hex' }}-
+
+      - name: Cache the browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('demo/test/browser/package-lock.json') }}
+
+      - run: mix deps.get
+
+      # The esbuild and Tailwind binaries, and the npm packages in assets/.
+      - run: mix assets.setup
+
+      - run: mix compile
+
+      - name: Install the browser checks
+        working-directory: demo/test/browser
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright-core install --with-deps chromium-headless-shell
+
+      # The checks run against the development server, as they do locally;
+      # its live reload needs inotify-tools to start.
+      - name: Install inotify-tools
+        run: sudo apt-get install -y --no-install-recommends inotify-tools
+
+      - name: Run ${{ matrix.check }}
+        working-directory: demo/test/browser
+        env:
+          CHECK: ${{ matrix.check }}
+        run: npm run serve -- "$CHECK"
+
+      - name: Upload the screenshots and logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-${{ matrix.check }}
+          path: demo/test/browser/output/
+          retention-days: 14
+          if-no-files-found: ignore
