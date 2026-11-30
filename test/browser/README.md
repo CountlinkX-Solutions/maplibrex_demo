@@ -127,6 +127,11 @@ const open = await page.evaluate(id => window.__liveHook(id)._maplibrex_popup.po
 `window.__liveMap(el)` and `window.__liveHook(el)` take the element or its id
 and throw, saying what is missing, instead of returning `undefined`.
 
+A step that tells motion from its absence should not count frames in a fixed
+time: a CI runner draws the 3D terrain at a frame every few seconds. Wait
+for what the behaviour produces (positions between start and end, frames
+after everything has loaded) with a long timeout, and fail on the timeout.
+
 ## In CI
 
 `.github/workflows/browser-checks.yml` runs one job per check: it builds the
