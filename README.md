@@ -122,6 +122,20 @@ mix precommit
 Run `mix precommit` without `MAPLIBREX_PATH`. It runs `mix deps.unlock --unused`,
 and with a path dependency that would drop MaplibreX from `mix.lock`.
 
+The browser checks in `test/browser/` drive the running demo in headless
+Chromium and read the MapLibre map itself. After `mix setup`:
+
+```bash
+cd test/browser
+npm ci && npm run install-browser
+npm run serve                     # starts the demo, runs every check, stops it
+npm run check -- theme            # one check, against the server on port 4003
+```
+
+`test/browser/README.md` lists the checks and the options. CI
+(`.github/workflows/ci.yml`) runs `mix precommit` and every browser check, one
+job each, on pull requests and pushes to `main`.
+
 ## How the catalogue stays in step with the library
 
 `MaplibrexDemoWeb.Catalogue` (`lib/maplibrex_demo_web/catalogue.ex`) is the one
