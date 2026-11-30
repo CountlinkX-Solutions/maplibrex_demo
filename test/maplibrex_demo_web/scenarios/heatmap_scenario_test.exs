@@ -24,6 +24,18 @@ defmodule MaplibrexDemoWeb.Scenarios.HeatmapScenarioTest do
     |> Jason.decode!()
   end
 
+  # The layer's GeoJSON, which MaplibreX renders in data-geojson, apart from
+  # data-config.
+  defp layer_data(view) do
+    view
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query(@layer)
+    |> LazyHTML.attribute("data-geojson")
+    |> hd()
+    |> Jason.decode!()
+  end
+
   defp set_options(view, options) do
     view
     |> element("#scenario-heatmap-options")
@@ -43,7 +55,7 @@ defmodule MaplibrexDemoWeb.Scenarios.HeatmapScenarioTest do
              ~s([phx-hook="NavigationControlHook"][data-config*="scenario-heatmap-map"])
            )
 
-    %{"source" => %{"data" => %{"features" => features}}} = layer_config(view)
+    %{"features" => features} = layer_data(view)
     assert length(features) == 500
     assert has_element?(view, "#assign-points", "500")
   end
@@ -55,10 +67,8 @@ defmodule MaplibrexDemoWeb.Scenarios.HeatmapScenarioTest do
   end
 
   test "generates the same sample points every time", %{conn: conn} do
-    first = conn |> mount_scenario() |> layer_config()
-    second = conn |> mount_scenario() |> layer_config()
-
-    assert first["source"]["data"] == second["source"]["data"]
+    assert conn |> mount_scenario() |> layer_data() ==
+             conn |> mount_scenario() |> layer_data()
   end
 
   test "the sliders set the radius, intensity and opacity paint", %{conn: conn} do
