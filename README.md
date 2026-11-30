@@ -15,8 +15,8 @@ It runs locally; there is no public deployment.
 At the time of writing (MaplibreX 0.4.0, from the library's main branch), the
 catalogue lists all 32 components of `MaplibreX.Components`:
 
-- 28 have an interactive example of their own.
-- `deckgl_layer` and `custom_layer` run in scenarios only.
+- 29 have an interactive example of their own.
+- `deckgl_layer` runs in a scenario only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up
   with four points on a map.

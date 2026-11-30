@@ -348,8 +348,11 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :custom_layer,
         family: :advanced,
         module: Lib.CustomLayer,
+        example: MaplibrexDemoWeb.Examples.CustomLayerExample,
         summary:
-          gettext("A custom WebGL layer drawn with your own GLSL shaders or a built-in preset."),
+          gettext(
+            "A custom WebGL layer drawn with your own GLSL shaders, whose uniforms follow the LiveView's assigns."
+          ),
         status: :stable
       }
     ]
