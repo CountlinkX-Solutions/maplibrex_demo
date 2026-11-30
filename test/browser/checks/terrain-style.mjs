@@ -21,7 +21,7 @@
 // the terrain map is flat during a basemap switch; `shots` also shows the
 // path the library took before #78 (map.setStyle with the terrain on, which
 // MapLibre rebuilds), called directly on the map.
-import {base, outDir, launchBrowser, step, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 import {writeFileSync} from "node:fs"
 
 const browser = await launchBrowser()
@@ -202,6 +202,7 @@ async function open(path, mapId, contextOptions = {}, {settleMap = true} = {}) {
   await page.addInitScript(socketHelpers)
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
+  await waitForMap(page, mapId)
   if (settleMap) await settle(page, mapId)
   return {page, context, errors, warnings, noise, sent}
 }
@@ -210,19 +211,14 @@ async function open(path, mapId, contextOptions = {}, {settleMap = true} = {}) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
 // Runs `body` with `hook`, the LiveView hook of element `id`, and `map`.
 const hookEval = (page, id, mapId, body, arg) =>
   page.evaluate(([id, mapId, body, arg]) => {
-    const owner = el => { let view; window.liveSocket.owner(el, v => { view = v }); return view.getHook(el) }
-    const map = owner(document.getElementById(mapId))._maplibrex.map
-    return new Function("hook", "map", "arg", body)(owner(document.getElementById(id)), map, arg)
+    return new Function("hook", "map", "arg", body)(window.__liveHook(id), window.__liveMap(mapId), arg)
   }, [id, mapId, body, arg])
 
 async function settle(page, mapId, timeout = 30000) {

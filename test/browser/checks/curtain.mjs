@@ -7,8 +7,7 @@ const snap = page => page.evaluate(() => {
   const c = el.querySelector(":scope > .maplibrex-curtain")
   let zoom = null, moving = null
   try {
-    let view; window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(el)
     zoom = +map.getZoom().toFixed(2); moving = map.isMoving()
   } catch (e) {}
   if (!c) return {curtain: false, zoom, moving}

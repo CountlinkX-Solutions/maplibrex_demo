@@ -2,7 +2,7 @@
 // changed (layer paint, source data, control presence, popup state), not
 // only the assigns.
 //   node test/browser/checks/layers-and-controls.mjs [check ...]
-import {base, outDir, launchBrowser, step, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -15,6 +15,7 @@ async function open(path, mapId, contextOptions = {}) {
   page.on("pageerror", e => errors.push(`pageerror: ${e.message}`))
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 20000})
+  await waitForMap(page, mapId)
   await wait(4000)
   return {page, context, errors}
 }
@@ -23,10 +24,7 @@ async function open(path, mapId, contextOptions = {}) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
@@ -67,10 +65,7 @@ checks.hillshade = async () => {
 // Runs `body` with `hook`, the LiveView hook of element `id`.
 const hookEval = (page, id, body, arg) =>
   page.evaluate(([id, body, arg]) => {
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", "arg", body)(view.getHook(el), arg)
+    return new Function("hook", "arg", body)(window.__liveHook(id), arg)
   }, [id, body, arg])
 
 checks.popup = async () => {

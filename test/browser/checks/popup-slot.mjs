@@ -7,7 +7,7 @@
 // Prints ok/FAIL lines, the console errors and warnings of each page, and
 // exits non-zero when a check fails. The server must run the library
 // checkout under test (MAPLIBREX_PATH), restarted after its Elixir changes.
-import {base, outDir, launchBrowser, step, fail, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, fail, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -67,6 +67,7 @@ async function popupPage(options) {
   const p = await open("/components/popup", options)
   await p.page.waitForSelector(`#${MAP} canvas`, {timeout: 20000})
   await p.page.waitForSelector(`#${MAP} .maplibregl-popup #${SLOT}`, {timeout: 20000})
+  await waitForMap(p.page, MAP)
   await wait(1500)
   return p
 }
@@ -74,10 +75,7 @@ async function popupPage(options) {
 // Runs `body` (a function body using `hook` and `arg`) with the LiveView hook of element `id`.
 const hookEval = (page, id, body, arg) =>
   page.evaluate(([id, body, arg]) => {
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", "arg", body)(view.getHook(el), arg)
+    return new Function("hook", "arg", body)(window.__liveHook(id), arg)
   }, [id, body, arg])
 
 const isOpen = page => hookEval(page, POPUP, "return hook._maplibrex_popup.popup.isOpen()")
@@ -375,6 +373,7 @@ checks.content = async () => {
     expect(left.slots === 0 && left.placeholders === 0, `on the marker page: ${json(left)}`)
     await page.click("#sidebar-item-popup")
     await page.waitForSelector(`#${MAP} .maplibregl-popup #${SLOT}`, {timeout: 20000})
+    await waitForMap(page, MAP)
     await wait(1500)
     await shownOnce(page)
     await like(page, 1)
@@ -385,6 +384,7 @@ checks.content = async () => {
     expect(!link.phx, `the language link is a LiveView link: ${json(link)}`)
     await Promise.all([page.waitForNavigation({waitUntil: "networkidle"}), page.click('a[href*="locale=es"]')])
     await page.waitForSelector(`#${MAP} .maplibregl-popup #${SLOT}`, {timeout: 20000})
+    await waitForMap(page, MAP)
     await wait(1000)
     await shownOnce(page)
     expect((await text(page, "#example-popup-like")) === "Me gusta", await text(page, "#example-popup-like"))

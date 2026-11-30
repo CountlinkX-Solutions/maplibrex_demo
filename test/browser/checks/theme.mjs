@@ -6,7 +6,7 @@
 //      controls stay on the map.
 // Pages listed in ONE_STYLE keep their style in both themes.
 //   node test/browser/checks/theme.mjs [path ...]
-import {base, launchBrowser, pass, fail, wait, finish} from "../support/harness.mjs"
+import {base, launchBrowser, pass, fail, wait, waitForMap, finish} from "../support/harness.mjs"
 
 const examples = ["map", "marker", "popup", "geojson_layer", "circle_layer", "line_layer", "fill_layer",
   "symbol_layer", "heatmap_layer", "fill_extrusion_layer", "background_layer", "raster_layer",
@@ -25,12 +25,15 @@ const paths = argPaths.length ? argPaths
 
 const browser = await launchBrowser()
 
-// The MapLibre map behind the page's MaplibreX map element, and what is on it.
-const snapshot = page => page.evaluate(() => {
-  const el = document.querySelector('[phx-hook="MapHook"]')
-  let view
-  window.liveSocket.owner(el, v => { view = v })
-  const map = view.getHook(el)._maplibrex.map
+// The MapLibre map behind the page's MaplibreX map element, and what is on it,
+// once the map can be read.
+const snapshot = async (page, mapId) => {
+  await waitForMap(page, mapId)
+  return read(page, mapId)
+}
+const read = (page, mapId) => page.evaluate(mapId => {
+  const el = document.getElementById(mapId)
+  const map = window.__liveMap(el)
   const style = map.getStyle()
   const own = id => /^(example|scenario)-/.test(id)
   const background = style.layers.find(l => l.type === "background" && !own(l.id))
@@ -47,15 +50,16 @@ const snapshot = page => page.evaluate(() => {
     controls: el.querySelectorAll(".maplibregl-ctrl").length,
     loaded: map.isStyleLoaded() === true
   }
-})
+}, mapId)
 
 const styleName = url => typeof url === "string" ? url.replace(/.*\/styles\//, "") : "inline"
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
-async function settle(page) {
+async function settle(page, mapId) {
+  await waitForMap(page, mapId)
   for (let i = 0; i < 40; i++) {
     await wait(500)
-    if ((await snapshot(page).catch(() => ({loaded: false}))).loaded) break
+    if ((await read(page, mapId).catch(() => ({loaded: false}))).loaded) break
   }
   await wait(2500)
 }
@@ -74,23 +78,24 @@ for (const path of paths) {
   try {
     await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
     await page.waitForSelector('[phx-hook="MapHook"] canvas', {timeout: 30000})
-    await settle(page)
+    const mapId = await page.$eval('[phx-hook="MapHook"]', el => el.id)
+    await settle(page, mapId)
 
-    const dark = await snapshot(page)
+    const dark = await snapshot(page, mapId)
     const lightRequests = styles.filter(u => LIGHT.test(u))
     if (!oneStyle && !DARK.test(dark.configStyle)) fail(path, `dark load: style ${dark.configStyle}`)
     if (!oneStyle && lightRequests.length) fail(path, `dark load requested a light style: ${lightRequests.join(" ")}`)
 
     await page.click('#theme-switch [data-theme-choice="light"]')
-    await settle(page)
-    const light = await snapshot(page)
+    await settle(page, mapId)
+    const light = await snapshot(page, mapId)
     if (oneStyle && !same(light.configStyle, dark.configStyle)) fail(path, "one-style page changed its style")
     if (!oneStyle && !LIGHT.test(light.configStyle)) fail(path, `after light: style ${light.configStyle}`)
     if (!oneStyle && light.background === dark.background) fail(path, `basemap background unchanged (${light.background})`)
 
     await page.click('#theme-switch [data-theme-choice="dark"]')
-    await settle(page)
-    const back = await snapshot(page)
+    await settle(page, mapId)
+    const back = await snapshot(page, mapId)
     if (!oneStyle && !DARK.test(back.configStyle)) fail(path, `back to dark: style ${back.configStyle}`)
     if (back.background !== dark.background) fail(path, `back to dark: background ${back.background} != ${dark.background}`)
 
