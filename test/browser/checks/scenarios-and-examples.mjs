@@ -340,7 +340,9 @@ checks.terrain3d = async () => {
     const nav = await page.$(`#${mapId} .maplibregl-ctrl-compass`)
     expect(s[0] === "scenario-terrain-dem" && s[1] === 1.5 && s[2] && s[3] && nav, JSON.stringify(s))
   })
-  await page.screenshot({path: `${outDir}terrain3d-loaded.png`})
+  // Like the one after the flight: SwiftShader can take over 30 s to give a
+  // frame of the 3D terrain on a CI runner. A screenshot is not a step.
+  await page.screenshot({path: `${outDir}terrain3d-loaded.png`, timeout: 90000}).catch(e => console.log("     screenshot skipped: " + String(e).slice(0, 60)))
   await step("terrain_3d: the exaggeration slider reaches the terrain", async () => {
     await page.$eval("#scenario-terrain-options input[name=exaggeration]", el => { el.value = "2.4"; el.dispatchEvent(new Event("input", {bubbles: true})) })
     await wait(1500)

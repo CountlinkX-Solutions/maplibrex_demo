@@ -39,8 +39,11 @@ for (const stream of [process.stdout, process.stderr]) {
 // on machines without a GPU (CI runners among them).
 export const SWIFTSHADER_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
-export const launchBrowser = (options = {}) =>
-  chromium.launch({...options, args: [...SWIFTSHADER_ARGS, ...(options.args || [])]})
+let launched = null
+export async function launchBrowser(options = {}) {
+  launched = await chromium.launch({...options, args: [...SWIFTSHADER_ARGS, ...(options.args || [])]})
+  return launched
+}
 
 export const wait = ms => new Promise(r => setTimeout(r, ms))
 export const expect = (cond, msg) => { if (!cond) throw new Error(msg) }
@@ -71,12 +74,22 @@ export async function step(label, fn) {
 
 // Runs the named checks of `checks` ({name: async () => ...}) in order: all of
 // them, or those given on the command line. One that throws outside a step is
-// a FAIL line, and the next one still runs.
+// a FAIL line, and the next one still runs, after the browser contexts the
+// failed one left open are closed: a page still drawing there would slow the
+// pages after it.
 export async function runChecks(checks, only = process.argv.slice(2)) {
   for (const unknown of only.filter(n => !(n in checks))) fail(`${unknown}: no such check`, `known: ${Object.keys(checks).join(", ")}`)
   for (const [checkName, fn] of Object.entries(checks)) {
     if (only.length && !only.includes(checkName)) continue
-    try { await fn() } catch (e) { fail(checkName, firstLine(e)) }
+    const before = new Set(launched ? launched.contexts() : [])
+    try {
+      await fn()
+    } catch (e) {
+      fail(checkName, firstLine(e))
+      for (const context of launched ? launched.contexts() : []) {
+        if (!before.has(context)) await context.close().catch(() => {})
+      }
+    }
   }
 }
 

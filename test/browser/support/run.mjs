@@ -79,7 +79,8 @@ async function startServer() {
   let tail = ""
   const watch = chunk => {
     log.write(chunk)
-    tail = (tail + chunk).slice(-4000)
+    // Without colours: Tailwind colours its output on CI runners.
+    tail = (tail + chunk).replace(/\x1b\[[0-9;]*m/g, "").slice(-4000)
     if (/build finished/.test(tail)) built.esbuild = true
     if (/Done in [\d.]+\s*m?s/.test(tail)) built.tailwind = true
   }
