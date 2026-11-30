@@ -25,21 +25,8 @@ jobs:
       ELIXIR_VERSION: "1.16"
       OTP_VERSION: "26"
       MIX_ENV: test
-      # 0.4.0: until MaplibreX 0.4.0 is on Hex, the demo follows the
-      # library's main: precommit compiles and tests it against main, as the
-      # browser job below builds it. At the release, remove this line and
-      # everything else marked "0.4.0" in this file.
-      MAPLIBREX_PATH: maplibrex-main
     steps:
       - uses: actions/checkout@v7
-
-      # 0.4.0: the library's main, which MAPLIBREX_PATH points at.
-      - name: Check out MaplibreX main
-        uses: actions/checkout@v7
-        with:
-          repository: CountlinkX-Solutions/maplibrex
-          ref: main
-          path: maplibrex-main
 
       - uses: erlef/setup-beam@v1
         with:
@@ -62,12 +49,10 @@ jobs:
       - run: mix precommit
 
       # `format` and `deps.unlock --unused` rewrite files instead of failing:
-      # whatever they changed was not committed. 0.4.0: mix.lock is left out
-      # while MAPLIBREX_PATH is set, because `deps.get` then locks the
-      # library's own dependencies anew.
+      # whatever they changed was not committed.
       - name: Check that precommit changed nothing
         run: |
-          if ! git diff --exit-code -- . ':(exclude)mix.lock'; then
+          if ! git diff --exit-code; then
             echo "::error::mix precommit changed the files above. Run it locally and commit the result."
             exit 1
           fi
@@ -77,5 +62,3 @@ jobs:
     uses: ./.github/workflows/browser-checks.yml
     with:
       demo-repository: ${{ github.repository }}
-      # 0.4.0: build against the library's main until 0.4.0 is on Hex.
-      maplibrex-ref: main
