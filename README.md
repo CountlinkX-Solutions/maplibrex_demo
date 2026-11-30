@@ -71,6 +71,11 @@ permanently to the catalogue or the matching scenario, and
 `/scenarios/particles`, the WebGL particles scenario that wind and ocean
 currents replaced, to `/scenarios/flow`.
 
+The interface is in English and Spanish. The language switch is in the top bar,
+or in the navigation drawer on narrow screens; the choice is kept in the
+session. Next to it, the theme switch chooses light, dark or the system's
+setting.
+
 ## Wind and currents
 
 The `flow` scenario draws two real fields with `<.flow_layer>`, kept in
@@ -93,11 +98,6 @@ mix demo.fields --wind-time 2026-11-30T00:00:00Z --currents-time 2026-11-28T00:0
 The task asks each ERDDAP server for one subset as CSV (no account or key,
 no GRIB or NetCDF decoder) and writes the images with
 `MaplibrexDemo.Fields`. Commit the three files it writes.
-
-The interface is in English and Spanish. The language switch is in the top bar,
-or in the navigation drawer on narrow screens; the choice is kept in the
-session. Next to it, the theme switch chooses light, dark or the system's
-setting.
 
 ## Which version of MaplibreX it runs
 
