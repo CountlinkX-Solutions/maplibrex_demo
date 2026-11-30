@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is published on Hex.",
+              "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
