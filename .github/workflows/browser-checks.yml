@@ -182,28 +182,14 @@ jobs:
       - name: Install inotify-tools
         run: sudo apt-get install -y --no-install-recommends inotify-tools
 
-      # small-fixes and terrain-style count animation frames: more than 10
-      # move events during a 1 s fit_bounds, at least 3 frames of the 3D
-      # terrain in 2 s. SwiftShader on a standard 4-vCPU runner draws slower
-      # than that: each failed such a step on its first two CI runs (PR #5),
-      # and both pass locally. Their failures are reported, with the
-      # artifact, but do not fail the job.
       - name: Run ${{ matrix.check }}
-        id: run
-        continue-on-error: ${{ contains(fromJSON('["small-fixes", "terrain-style"]'), matrix.check) }}
         working-directory: demo/test/browser
         env:
           CHECK: ${{ matrix.check }}
         run: npm run serve -- "$CHECK"
 
-      - name: Report an allowed failure
-        if: steps.run.outcome == 'failure' && steps.run.conclusion == 'success'
-        env:
-          CHECK: ${{ matrix.check }}
-        run: echo "::warning title=$CHECK failed::$CHECK is allowed to fail on standard runners (frame counts under SwiftShader); see its FAIL lines above and the browser-$CHECK artifact."
-
       - name: Upload the screenshots and logs
-        if: failure() || steps.run.outcome == 'failure'
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: browser-${{ matrix.check }}
