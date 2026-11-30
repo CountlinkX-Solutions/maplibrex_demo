@@ -12,13 +12,16 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     view
   end
 
+  # Each layer's config with its records, which MaplibreX renders in
+  # data-records, apart from data-config.
   defp deck_configs(view) do
-    view
-    |> render()
-    |> LazyHTML.from_fragment()
-    |> LazyHTML.query(@deck)
-    |> LazyHTML.attribute("data-config")
-    |> Enum.map(&Jason.decode!/1)
+    layers = view |> render() |> LazyHTML.from_fragment() |> LazyHTML.query(@deck)
+
+    Enum.zip_with(
+      LazyHTML.attribute(layers, "data-config"),
+      LazyHTML.attribute(layers, "data-records"),
+      fn config, records -> Map.put(Jason.decode!(config), "data", Jason.decode!(records)) end
+    )
   end
 
   test "draws the arc layer over its map at first", %{conn: conn} do

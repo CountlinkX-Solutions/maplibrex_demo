@@ -232,7 +232,7 @@ const findTarget = (page, mapId, id) => mapEval(page, mapId, `
   const {width, height, top} = map.getCanvas().getBoundingClientRect()
   const inside = (x, y) => x > 20 && y > 20 && x < width - 20 && y < height - 20 && top + y > 20 && top + y < window.innerHeight - 20
   if (arg === "${SCATTER}") {
-    for (const p of JSON.parse(document.getElementById(arg).dataset.config).data) {
+    for (const p of JSON.parse(document.getElementById(arg).dataset.records)) {
       const q = map.project(p.coordinates), x = Math.round(q.x), y = Math.round(q.y)
       if (inside(x, y) && solid(x, y)) return {x, y}
     }

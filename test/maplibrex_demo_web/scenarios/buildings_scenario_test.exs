@@ -22,6 +22,18 @@ defmodule MaplibrexDemoWeb.Scenarios.BuildingsScenarioTest do
     |> Jason.decode!()
   end
 
+  # The layer's GeoJSON, which MaplibreX renders in data-geojson, apart from
+  # data-config.
+  defp layer_data(view) do
+    view
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query(@layer)
+    |> LazyHTML.attribute("data-geojson")
+    |> hd()
+    |> Jason.decode!()
+  end
+
   defp paint(view), do: layer_config(view)["layer"]["paint"]
 
   defp set_options(view, options) do
@@ -45,7 +57,7 @@ defmodule MaplibrexDemoWeb.Scenarios.BuildingsScenarioTest do
              ~s([phx-hook="NavigationControlHook"][data-config*="scenario-buildings-map"])
            )
 
-    %{"source" => %{"data" => %{"features" => features}}} = layer_config(view)
+    %{"features" => features} = layer_data(view)
     assert length(features) == 225
     assert has_element?(view, "#assign-blocks", "225")
   end
@@ -57,10 +69,8 @@ defmodule MaplibrexDemoWeb.Scenarios.BuildingsScenarioTest do
   end
 
   test "generates the same blocks every time", %{conn: conn} do
-    first = conn |> mount_scenario() |> layer_config()
-    second = conn |> mount_scenario() |> layer_config()
-
-    assert first["source"]["data"] == second["source"]["data"]
+    assert conn |> mount_scenario() |> layer_data() ==
+             conn |> mount_scenario() |> layer_data()
   end
 
   test "a colour scheme button sets the colour expression", %{conn: conn} do
