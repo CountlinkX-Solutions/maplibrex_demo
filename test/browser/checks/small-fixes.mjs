@@ -609,14 +609,23 @@ checks.minzoom = async () => {
 
 // ---------------------------------------------------------------------------
 // #61: the camera commands under reduced motion. Each command is timed by
-// the map's movestart and moveend and its move events; its map:moved
-// pushes are counted.
+// the map's movestart and moveend; its move events are counted, with how
+// many of them put the camera (centre and zoom) somewhere between where it
+// started and where it ended; its map:moved pushes are counted.
 const record = (page, mapId) => mapEval(page, mapId, `
-  const r = {moves: 0, start: null, end: null, zooms: []}
+  const camera = () => [...map.getCenter().toArray(), map.getZoom()]
+  const apart = (a, b) => a.some((v, i) => Math.abs(v - b[i]) > 1e-6)
+  const r = {moves: 0, between: 0, start: null, end: null}
+  const from = camera(), seen = []
   window.__rec = r
-  const mv = () => { r.moves++; if (r.zooms.length < 400) r.zooms.push(map.getZoom()) }
+  const mv = () => { r.moves++; seen.push(camera()) }
   const ms = () => { if (r.start === null) r.start = performance.now() }
-  const me = () => { r.end = performance.now(); map.off("move", mv); map.off("movestart", ms); map.off("moveend", me) }
+  const me = () => {
+    r.end = performance.now()
+    const to = camera()
+    r.between = seen.filter(c => apart(c, from) && apart(c, to)).length
+    map.off("move", mv); map.off("movestart", ms); map.off("moveend", me)
+  }
   map.on("move", mv); map.on("movestart", ms); map.on("moveend", me)
   return true`)
 async function timed(p, mapId, label, action) {
@@ -627,7 +636,7 @@ async function timed(p, mapId, label, action) {
   await until(`${label}: moveend`, async () => (await p.page.evaluate(() => window.__rec.end)) !== null, 15000)
   await wait(1500)
   const r = await p.page.evaluate(() => window.__rec)
-  return {ms: Math.round(r.end - r.start), moves: r.moves, moved: count(p.sent, "map:moved", t0)}
+  return {ms: Math.round(r.end - r.start), moves: r.moves, between: r.between, moved: count(p.sent, "map:moved", t0)}
 }
 const dispatchOn = (page, mapId, event, detail) => page.evaluate(([mapId, event, detail]) => {
   document.getElementById(mapId).dispatchEvent(new CustomEvent(event, {detail, bubbles: true}))
@@ -669,8 +678,12 @@ checks.motion = async () => {
       else expect(between.length >= 5, json(samples.slice(0, 30)))
     })
     await settle(page, mapId)
-    const animates = (r, expected) => r.ms > expected * 0.6 && r.moves > 10
-    const jumps = r => r.ms < 100 && r.moves <= 2
+    // An animation takes its duration (MapLibre ends it on the first frame
+    // past it) and draws the camera on its way, at more than one place
+    // between start and end, however few frames the machine draws in that
+    // time; a jump ends at once, in one move event, and draws none between.
+    const animates = (r, expected) => r.ms > expected * 0.6 && r.between >= 2
+    const jumps = r => r.ms < 100 && r.moves <= 2 && r.between === 0
     const cases = [
       ["fly_to/4 JS command (the example's button, duration 2000)", 2000, false, async () => {
         await page.click("#example-place-nairobi")
@@ -697,7 +710,7 @@ checks.motion = async () => {
       await step(`motion (${tag}): ${label} ${shouldAnimate ? "animates" : "jumps"}, and pushes one map:moved`, async () => {
         const action = await prepare()
         const r = await timed(p, mapId, label, action)
-        note(`${r.ms} ms, ${r.moves} move events, ${r.moved} map:moved`)
+        note(`${r.ms} ms, ${r.moves} move events, ${r.between} of them between start and end, ${r.moved} map:moved`)
         expect(shouldAnimate ? animates(r, duration) : jumps(r), json(r))
         expect(r.moved === 1, `map:moved ${r.moved}`)
       })
