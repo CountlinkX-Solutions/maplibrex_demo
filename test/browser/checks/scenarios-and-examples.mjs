@@ -438,19 +438,31 @@ checks.deckgl = async () => {
   const mapId = "scenario-deckgl-map"
   const {page, context, errors} = await open("/scenarios/deckgl", mapId)
   await wait(4000)
-  const deckLayers = () => mapEval(page, mapId, `const c = map._controls.find(c => c._deck || c.__proto__.constructor.name.includes("Overlay")); const d = c && (c._deck || c.deck); return d ? d.props.layers.map(l => l.id) : map._controls.map(c => c.constructor.name)`)
+  // The map's deck.gl overlay (a MapLibreOverlay, one per map, a map
+  // control) and the ids of the layers it draws.
+  const deckLayers = () => mapEval(page, mapId, `const c = map._controls.find(c => c._deck); return c ? c._deck.props.layers.map(l => l.id) : map._controls.map(c => c.constructor.name)`)
+  const status = () => page.$eval("#assign-status", el => el.innerText.trim())
+  // Waits until the readout says every layer shown has loaded and the
+  // overlay draws exactly `ids`.
+  const drawn = async ids => {
+    const end = Date.now() + 30000
+    let now, st
+    for (;;) {
+      [now, st] = [await deckLayers(), await status()]
+      if (st === "loaded" && JSON.stringify(now) === JSON.stringify(ids)) return
+      if (Date.now() > end) throw new Error(`status ${st}, layers ${JSON.stringify(now)}, not ${JSON.stringify(ids)}`)
+      await wait(250)
+    }
+  }
   await step("deckgl: the arc layer loads and draws", async () => {
-    const status = await page.$eval("#assign-status", el => el.innerText.trim())
-    const ids = await deckLayers()
-    expect(status === "loaded" && JSON.stringify(ids).includes("scenario-deckgl-arcs"), `status ${status}, layers ${JSON.stringify(ids)}`)
+    await drawn(["scenario-deckgl-arcs"])
   })
   await page.screenshot({path: `${outDir}deckgl-arcs.png`})
-  await step("deckgl: switching to hexagons replaces the layer", async () => {
+  await step("deckgl: the hexagons join the arcs, then the arcs go: the hexagons are left", async () => {
     await page.click("#scenario-deckgl-layer-hexagons")
-    await wait(3000)
-    const ids = await deckLayers()
-    const status = await page.$eval("#assign-status", el => el.innerText.trim())
-    expect(status === "loaded" && JSON.stringify(ids).includes("hexagons") && !JSON.stringify(ids).includes("arcs"), `status ${status}, layers ${JSON.stringify(ids)}`)
+    await drawn(["scenario-deckgl-hexagons", "scenario-deckgl-arcs"])
+    await page.click("#scenario-deckgl-layer-arcs")
+    await drawn(["scenario-deckgl-hexagons"])
   })
   await page.screenshot({path: `${outDir}deckgl-hexagons.png`})
   await step("deckgl: a click on a hexagon comes back as deckgl:click", async () => {
