@@ -13,6 +13,7 @@
       bearing={-20}
       max_pitch={85}
       style={basemap(@theme)}
+      events={["map:moved", "map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -28,6 +29,7 @@
     map_id="example-terrain-map"
     source_id="example-terrain-dem"
     exaggeration={@exaggeration}
+    events={["terrain:enabled", "terrain:disabled", "terrain:error"]}
   />
 
   <%!-- A button that switches the terrain on and off. While it is on the
@@ -40,6 +42,7 @@
     terrain_source_id="example-terrain-dem"
     exaggeration={@exaggeration}
     enabled={@control_enabled}
+    events={["terrain_control:toggled", "terrain_control:error"]}
   />
 
   <div class="border-t border-line px-4 py-4">

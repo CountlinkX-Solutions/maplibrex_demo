@@ -5,6 +5,7 @@
       center={[16.3695, 48.2065]}
       zoom={15.5}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -14,6 +15,7 @@
     id="example-symbol-osm"
     map_id="example-symbol-map"
     url="https://tiles.openfreemap.org/planet"
+    events={["source:error"]}
   />
 
   <.symbol_layer
@@ -23,6 +25,7 @@
     source_layer="poi"
     layout={layout(@field, @size)}
     paint={%{"text-color" => @color, "text-halo-color" => halo(@theme), "text-halo-width" => 1.5}}
+    events={["layer:feature_clicked"]}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">

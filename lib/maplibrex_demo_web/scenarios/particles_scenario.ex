@@ -193,6 +193,8 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
     {:noreply, assign(socket, :basemap, basemap)}
   end
 
+  def handle_event("basemap", _params, socket), do: {:noreply, socket}
+
   def handle_event("before_id", %{"before_id" => value}, socket) do
     choose(socket, :before_id, if(value == "", do: nil, else: value), @before_ids)
   end
@@ -208,9 +210,6 @@ defmodule MaplibrexDemoWeb.Scenarios.ParticlesScenario do
   def handle_event("map:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, :map_error, message)}
   end
-
-  # The map's other events arrive too; this scenario does not use them.
-  def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
 
   # A choice of a set, from a button; any other value is ignored.
   defp choose(socket, key, value, choices) do

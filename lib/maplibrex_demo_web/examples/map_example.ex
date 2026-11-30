@@ -107,8 +107,9 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
     {:noreply, assign(socket, :mounted, false)}
   end
 
-  # Events from the map. MaplibreX debounces map:moved by 150 ms, so keeping
-  # the camera in the assigns does not flood the socket while panning.
+  # Events from the map, the ones its `events` attribute names. MaplibreX
+  # debounces map:moved by 150 ms, so keeping the camera in the assigns does
+  # not flood the socket while panning.
 
   def handle_event("map:moved", camera, socket) do
     %{"center" => center, "zoom" => zoom, "pitch" => pitch, "bearing" => bearing} = camera
@@ -126,9 +127,6 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
   def handle_event("map:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, :map_error, message)}
   end
-
-  # map:loaded and map:zoom_changed arrive too; this example does not use them.
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   @impl true
   def handle_info(:remount, socket), do: {:noreply, assign(socket, :mounted, true)}

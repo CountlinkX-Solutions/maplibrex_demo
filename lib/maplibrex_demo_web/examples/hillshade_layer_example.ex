@@ -71,11 +71,6 @@ defmodule MaplibrexDemoWeb.Examples.HillshadeLayerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The source's other events and the map's events arrive too; this example
-  # does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp looks, do: Map.keys(@looks)
   defp paint(look), do: @looks[look]
 end

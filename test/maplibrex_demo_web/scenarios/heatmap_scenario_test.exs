@@ -82,13 +82,4 @@ defmodule MaplibrexDemoWeb.Scenarios.HeatmapScenarioTest do
 
     assert has_element?(view, ~s(#scenario-heatmap-map-error[role="alert"]), "Failed to fetch")
   end
-
-  test "ignores the layer and map events it does not use", %{conn: conn} do
-    view = mount_scenario(conn)
-
-    render_hook(view, "layer:source_loaded", %{"layer_id" => "scenario-heatmap-layer"})
-    render_hook(view, "map:moved", %{"center" => [0, 0], "zoom" => 3})
-
-    assert has_element?(view, "#assign-radius", "25")
-  end
 end

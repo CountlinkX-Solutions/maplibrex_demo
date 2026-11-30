@@ -59,9 +59,6 @@ defmodule MaplibrexDemoWeb.Examples.AttributionControlExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The map's other events arrive too; this example does not use them.
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_options(socket) do
     %{enabled: enabled, compact: compact, custom: custom, map_attribution: map} = socket.assigns
 

@@ -73,6 +73,14 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       refute has_element?(view, "#event-source-loaded")
     end
 
+    # Since MaplibreX 0.4.0 a component pushes only the events its `events`
+    # attribute names (#45): the example's payloads are those of its list.
+    test "says the example receives only the events it asks for", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/marker?tab=events")
+
+      assert has_element?(view, "#events-intro", "events attribute")
+    end
+
     test "says when a component sends no events", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components/scale_control?tab=events")
 

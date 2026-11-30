@@ -94,9 +94,6 @@ defmodule MaplibrexDemoWeb.Examples.PopupExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The map's other events arrive too; this example does not use them.
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_open(socket, open) do
     assign(socket, open: open, options: to_form(%{"open" => open}))
   end

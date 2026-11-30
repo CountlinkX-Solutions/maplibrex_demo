@@ -4,7 +4,9 @@
           mounts; with reduced motion it opens there at once. projection:
           the flight starts from a globe, whatever the basemap declares.
           curtain: the map stays covered until its first render is complete,
-          and the flight starts when the curtain lifts.
+          and the flight starts when the curtain lifts. events: the map
+          pushes these events to the LiveView, which has a handle_event/3
+          clause for each, and no other; without it, it pushes none.
           Every other attribute follows its assign after mount. --%>
     <.map
       :if={@mounted}
@@ -20,6 +22,7 @@
       fly={%{from: %{zoom: 1.5}}}
       projection="globe"
       curtain
+      events={["map:moved", "map:clicked", "map:error"]}
       class="h-full w-full"
     >
       <%!-- Nested in <.map>: rendered right after the map element, so they

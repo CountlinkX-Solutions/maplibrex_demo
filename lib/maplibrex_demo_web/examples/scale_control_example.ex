@@ -62,8 +62,6 @@ defmodule MaplibrexDemoWeb.Examples.ScaleControlExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_options(socket) do
     form = to_form(%{"max_width" => socket.assigns.max_width, "zoom" => socket.assigns.zoom})
     assign(socket, :options, form)

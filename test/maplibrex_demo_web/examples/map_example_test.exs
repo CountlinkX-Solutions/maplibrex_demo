@@ -136,15 +136,6 @@ defmodule MaplibrexDemoWeb.Examples.MapExampleTest do
     refute has_element?(view, "#example-map-error")
   end
 
-  test "ignores the map events it does not use", %{conn: conn} do
-    view = mount_example(conn)
-
-    render_hook(view, "map:loaded", %{"mapId" => "example-map"})
-    render_hook(view, "map:zoom_changed", %{"zoom" => 3})
-
-    assert has_element?(view, "#example-map")
-  end
-
   test "shows the basemap attribution", %{conn: conn} do
     view = mount_example(conn)
 

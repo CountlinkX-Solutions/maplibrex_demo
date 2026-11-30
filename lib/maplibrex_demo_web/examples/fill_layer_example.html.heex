@@ -5,6 +5,7 @@
       center={[4.8952, 52.3702]}
       zoom={13}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -14,6 +15,7 @@
     id="example-fill-osm"
     map_id="example-fill-map"
     url="https://tiles.openfreemap.org/planet"
+    events={["source:error"]}
   />
 
   <.fill_layer
@@ -22,6 +24,7 @@
     source_id="example-fill-osm"
     source_layer="water"
     paint={paint(@color, @opacity, @outline, @theme)}
+    events={["layer:feature_clicked"]}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">

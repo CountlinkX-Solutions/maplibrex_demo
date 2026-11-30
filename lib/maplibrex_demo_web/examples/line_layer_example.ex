@@ -62,12 +62,6 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The layer's other events, the source's and the map's arrive too; this
-  # example does not use them.
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   # Without dashes the property is left out, and MaplibreX sets it back to
   # MapLibre's default: a solid line.
   defp paint(color, width, dashed) do

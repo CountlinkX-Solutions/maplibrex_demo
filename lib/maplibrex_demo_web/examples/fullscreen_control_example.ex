@@ -60,8 +60,6 @@ defmodule MaplibrexDemoWeb.Examples.FullscreenControlExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp positions, do: @positions
   defp containers, do: Enum.sort(@containers)
 end

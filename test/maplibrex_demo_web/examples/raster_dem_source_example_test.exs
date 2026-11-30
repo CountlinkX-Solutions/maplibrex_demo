@@ -84,11 +84,9 @@ defmodule MaplibrexDemoWeb.Examples.RasterDemSourceExampleTest do
     assert has_element?(view, "#example-dem-map-error", "Style failed")
   end
 
-  test "ignores the events it does not use", %{conn: conn} do
+  test "source:data without a tile leaves the status as it was", %{conn: conn} do
     view = mount_example(conn)
 
-    render_hook(view, "layer:added", %{"layer_id" => "example-dem-hillshade"})
-    render_hook(view, "map:loaded", %{})
     render_hook(view, "source:data", %{"source_id" => "example-dem", "data_type" => "metadata"})
 
     assert has_element?(view, "#assign-status", "waiting")

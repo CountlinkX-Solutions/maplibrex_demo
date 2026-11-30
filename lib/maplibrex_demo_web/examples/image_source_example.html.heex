@@ -9,6 +9,7 @@
       center={[-75.97, 42.19]}
       zoom={4.6}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -20,6 +21,7 @@
     map_id="example-image-map"
     url={frame_url(@frame)}
     coordinates={@corners}
+    events={["source:added", "source:error"]}
   />
 
   <.raster_layer
