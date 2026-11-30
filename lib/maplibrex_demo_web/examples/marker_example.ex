@@ -96,11 +96,6 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # marker:clicked, marker:drag_start, marker:dragging and the other map
-  # events arrive too; this example does not use them.
-  def handle_event("marker:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_options(socket) do
     %{scale: scale, draggable: draggable, popup_text: text} = socket.assigns
     form = to_form(%{"scale" => scale, "draggable" => draggable, "popup_text" => text})

@@ -9,6 +9,7 @@
       center={[15, 25]}
       zoom={1.3}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -24,6 +25,7 @@
     tiles={["https://demotiles.maplibre.org/tiles/{z}/{x}/{y}.pbf"]}
     max_zoom={6}
     attribution="Natural Earth, MapLibre demo tiles"
+    events={["source:added", "source:data", "source:removed", "source:error"]}
   />
 
   <.fill_layer

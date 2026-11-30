@@ -58,6 +58,9 @@ defmodule MaplibrexDemoWeb.Examples.RasterDemSourceExample do
      |> update(:data_events, &(&1 + 1))}
   end
 
+  # source:data without a tile: the source's metadata (its TileJSON) arriving.
+  def handle_event("source:data", _payload, socket), do: {:noreply, socket}
+
   def handle_event("source:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, status: "error", map_error: message)}
   end
@@ -65,12 +68,6 @@ defmodule MaplibrexDemoWeb.Examples.RasterDemSourceExample do
   def handle_event("map:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, :map_error, message)}
   end
-
-  # source:data without a tile (the TileJSON arriving), the hillshade layer's
-  # events and the map's events arrive too; this example does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp places do
     names = %{

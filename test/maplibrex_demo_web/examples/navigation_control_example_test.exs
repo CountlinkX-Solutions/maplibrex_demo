@@ -77,15 +77,6 @@ defmodule MaplibrexDemoWeb.Examples.NavigationControlExampleTest do
            )
   end
 
-  test "the full-screen button's events are taken", %{conn: conn} do
-    view = mount_example(conn)
-
-    render_hook(view, "fullscreen:entered", %{"mapId" => "example-navigation-map"})
-    render_hook(view, "fullscreen:exited", %{"mapId" => "example-navigation-map"})
-
-    assert has_element?(view, "#assign-position", "top-right")
-  end
-
   test "the options set show_zoom and visualize_pitch", %{conn: conn} do
     view = mount_example(conn)
 
@@ -107,7 +98,6 @@ defmodule MaplibrexDemoWeb.Examples.NavigationControlExampleTest do
     view = mount_example(conn)
 
     render_hook(view, "map:error", %{"error" => "Failed to fetch"})
-    render_hook(view, "map:moved", %{"center" => [0, 0], "zoom" => 3})
 
     assert has_element?(view, ~s(#example-navigation-map-error[role="alert"]), "Failed to fetch")
   end

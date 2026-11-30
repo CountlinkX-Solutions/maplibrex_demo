@@ -61,10 +61,6 @@ defmodule MaplibrexDemoWeb.Scenarios.BuildingsScenario do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The layer's other events and the map's arrive too; this scenario does
-  # not use them.
-  def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
-
   defp paint(scheme, height_scale, opacity) do
     %{
       "fill-extrusion-color" => color(scheme),

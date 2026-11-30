@@ -5,6 +5,7 @@
       center={[18.4232, -33.9188]}
       zoom={12}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -16,6 +17,7 @@
     map_id="example-fullscreen-map"
     position={@position}
     container_id={@container_id}
+    events={["fullscreen:entered", "fullscreen:exited"]}
   />
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[auto_1fr]">

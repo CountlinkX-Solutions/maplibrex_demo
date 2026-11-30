@@ -124,16 +124,6 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExampleTest do
     assert has_element?(view, ~s(#example-marker-map-error[role="alert"]), "Failed to fetch")
   end
 
-  test "ignores the events it does not use", %{conn: conn} do
-    view = mount_example(conn)
-
-    for event <- ~w(marker:clicked marker:drag_start marker:dragging map:loaded map:clicked) do
-      render_hook(view, event, %{"markerId" => "example-marker", "lngLat" => [0, 0]})
-    end
-
-    assert has_element?(view, "#assign-lng_lat", "-9.1393, 38.7223")
-  end
-
   test "shows the basemap attribution", %{conn: conn} do
     view = mount_example(conn)
 

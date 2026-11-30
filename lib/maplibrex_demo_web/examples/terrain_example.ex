@@ -83,11 +83,6 @@ defmodule MaplibrexDemoWeb.Examples.TerrainExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The source's events and the map's other events arrive too; this example
-  # does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_options(socket) do
     %{exaggeration: exaggeration, pitch: pitch, enabled: enabled, control: control} =
       socket.assigns

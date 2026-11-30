@@ -68,10 +68,6 @@ defmodule MaplibrexDemoWeb.Scenarios.HeatmapScenario do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The layer's events and the map's other events arrive too; this scenario
-  # does not use them.
-  def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
-
   # Heavier events weigh more, and radius and intensity grow with the zoom so
   # the density reads the same as the map zooms in.
   defp paint(radius, intensity, opacity) do

@@ -8,6 +8,7 @@
       zoom={3.3}
       pitch={40}
       style="https://tiles.openfreemap.org/styles/dark"
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -32,6 +33,7 @@
         "getWidth" => 2
       }
     }
+    events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
   />
 
   <.deckgl_layer
@@ -51,6 +53,7 @@
         "coverage" => 0.9
       }
     }
+    events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
   />
 
   <.deckgl_layer
@@ -69,6 +72,7 @@
         "radiusMaxPixels" => 12
       }
     }
+    events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">

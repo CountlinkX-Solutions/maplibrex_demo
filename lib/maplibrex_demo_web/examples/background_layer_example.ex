@@ -58,12 +58,6 @@ defmodule MaplibrexDemoWeb.Examples.BackgroundLayerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The layers', the source's and the map's events arrive too; this example
-  # does not use them.
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_opacity(socket, opacity) do
     assign(socket, opacity: opacity, options: to_form(%{"opacity" => opacity}))
   end

@@ -21,7 +21,7 @@ msgstr "Avanzado"
 msgid "Components"
 msgstr "Componentes"
 
-#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:49
+#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "High"
 msgstr "Alta"
@@ -31,7 +31,7 @@ msgstr "Alta"
 msgid "Layers"
 msgstr "Capas"
 
-#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:49
+#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Low"
 msgstr "Baja"
@@ -171,7 +171,7 @@ msgstr "Atributos"
 msgid "Browse the components"
 msgstr "Ver los componentes"
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:175
+#: lib/maplibrex_demo_web/examples/map_example.ex:173
 #, elixir-autogen, elixir-format
 msgid "Buenos Aires"
 msgstr "Buenos Aires"
@@ -339,7 +339,7 @@ msgstr "Componentes limitados y planificados"
 msgid "Loading the map"
 msgstr "Cargando el mapa"
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:174
+#: lib/maplibrex_demo_web/examples/map_example.ex:172
 #, elixir-autogen, elixir-format
 msgid "Madrid"
 msgstr "Madrid"
@@ -369,7 +369,7 @@ msgstr "Marcadores y popups"
 msgid "Meant to add an atmospheric sky to 3D views; it cannot render yet."
 msgstr "Pensado para añadir un cielo atmosférico a las vistas 3D; todavía no puede renderizarse."
 
-#: lib/maplibrex_demo_web/examples/map_example.ex:176
+#: lib/maplibrex_demo_web/examples/map_example.ex:174
 #, elixir-autogen, elixir-format
 msgid "Nairobi"
 msgstr "Nairobi"
@@ -519,11 +519,11 @@ msgstr "Requiere Elixir 1.15 o posterior y Phoenix LiveView 1.0 o posterior."
 msgid "Roadmap"
 msgstr "Hoja de ruta"
 
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:50
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:106
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:108
-#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:46
-#: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:73
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:52
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:109
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:110
+#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
+#: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "Run commands"
 msgstr "Ejecutar comandos"
@@ -559,28 +559,28 @@ msgstr "Secciones"
 msgid "See its attributes"
 msgstr "Ver sus atributos"
 
-#: lib/maplibrex_demo_web/examples/attribution_control_example.html.heex:39
-#: lib/maplibrex_demo_web/examples/background_layer_example.html.heex:43
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:41
-#: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:30
-#: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:28
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:25
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:25
-#: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:32
-#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:31
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:41
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:36
-#: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:41
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:71
-#: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:28
-#: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:51
-#: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:43
-#: lib/maplibrex_demo_web/examples/terrain_example.html.heex:47
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.html.heex:48
-#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:31
-#: lib/maplibrex_demo_web/scenarios/buildings_scenario.html.heex:42
-#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:25
-#: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:54
+#: lib/maplibrex_demo_web/examples/attribution_control_example.html.heex:40
+#: lib/maplibrex_demo_web/examples/background_layer_example.html.heex:45
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:44
+#: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:33
+#: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:31
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:27
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:33
+#: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:35
+#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:34
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:44
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:38
+#: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:42
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:73
+#: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:30
+#: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:52
+#: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:46
+#: lib/maplibrex_demo_web/examples/terrain_example.html.heex:50
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.html.heex:50
+#: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:32
+#: lib/maplibrex_demo_web/scenarios/buildings_scenario.html.heex:44
+#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:26
+#: lib/maplibrex_demo_web/scenarios/terrain_scenario.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Set assigns"
 msgstr "Cambiar assigns"
@@ -726,11 +726,6 @@ msgstr "Usar el tema oscuro"
 msgid "Use the light theme"
 msgstr "Usar el tema claro"
 
-#: lib/maplibrex_demo_web/live/component_live.ex:301
-#, elixir-autogen, elixir-format
-msgid "Use the preview; the last payload of each event the example receives appears here."
-msgstr "Usa la vista previa; aquí aparece el último payload de cada evento que recibe el ejemplo."
-
 #: lib/maplibrex_demo_web/components/layouts.ex:507
 #, elixir-autogen, elixir-format
 msgid "Use the system theme"
@@ -827,32 +822,32 @@ msgstr "Un escenario combina varios componentes en un mapa que funciona, junto c
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:68
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Add and remove markers"
 msgstr "Añadir y quitar marcadores"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:70
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Add at the centre"
 msgstr "Añadir en el centro"
 
-#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:77
+#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:74
 #, elixir-autogen, elixir-format
 msgid "Alps"
 msgstr "Alpes"
 
-#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:78
+#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:75
 #, elixir-autogen, elixir-format
 msgid "Andes"
 msgstr "Andes"
 
-#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:46
+#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Density"
 msgstr "Densidad"
 
-#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:92
+#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:88
 #, elixir-autogen, elixir-format
 msgid "Dolomites"
 msgstr "Dolomitas"
@@ -877,12 +872,12 @@ msgstr "Edificios extruidos"
 msgid "Hillshading and 3D terrain from a public elevation service, with the exaggeration set from the server and camera flights between mountain ranges."
 msgstr "Sombreado de relieve y terreno 3D de un servicio público de elevación, con la exageración fijada desde el servidor y vuelos de cámara entre cordilleras."
 
-#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:79
+#: lib/maplibrex_demo_web/examples/raster_dem_source_example.ex:76
 #, elixir-autogen, elixir-format
 msgid "Himalaya"
 msgstr "Himalaya"
 
-#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:90
+#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:86
 #, elixir-autogen, elixir-format
 msgid "Innsbruck"
 msgstr "Innsbruck"
@@ -892,7 +887,7 @@ msgstr "Innsbruck"
 msgid "It draws data generated for the demo, not real measurements."
 msgstr "Dibuja datos generados para la demo, no mediciones reales."
 
-#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:91
+#: lib/maplibrex_demo_web/scenarios/terrain_scenario.ex:87
 #, elixir-autogen, elixir-format
 msgid "Matterhorn"
 msgstr "Cervino"
@@ -907,7 +902,7 @@ msgstr "Abrir el escenario"
 msgid "Previous and next scenario"
 msgstr "Escenario anterior y siguiente"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:73
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Remove the last"
 msgstr "Quitar el último"
@@ -917,22 +912,22 @@ msgstr "Quitar el último"
 msgid "Running scenario"
 msgstr "Escenario en ejecución"
 
-#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:56
+#: lib/maplibrex_demo_web/scenarios/heatmap_scenario.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Sample data: 500 points generated around six seismic zones of the United States. They are not real earthquakes."
 msgstr "Datos de ejemplo: 500 puntos generados alrededor de seis zonas sísmicas de Estados Unidos. No son sismos reales."
 
-#: lib/maplibrex_demo_web/scenarios/buildings_scenario.html.heex:63
+#: lib/maplibrex_demo_web/scenarios/buildings_scenario.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Sample data: a synthetic grid of 225 blocks with generated heights and types, placed over lower Manhattan for scale. They are not the real buildings. Click one."
 msgstr "Datos de ejemplo: una cuadrícula sintética de 225 bloques con alturas y tipos generados, situada sobre el sur de Manhattan como referencia de escala. No son los edificios reales. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:89
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Sample data: connections between twenty US cities, and points generated for the demo. None of it is real. Click an arc, a hexagon or a point."
 msgstr "Datos de ejemplo: conexiones entre veinte ciudades de Estados Unidos y puntos generados para la demo. Nada de ello es real. Haz clic en un arco, un hexágono o un punto."
 
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:71
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr "Datos de ejemplo: doce puntos colocados en un anillo para este ejemplo. Haz clic en uno."
@@ -963,187 +958,187 @@ msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el m
 msgid "Fixed in %{version}"
 msgstr "Corregido en %{version}"
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:109
+#: lib/maplibrex_demo_web/examples/popup_example.ex:106
 #, elixir-autogen, elixir-format
 msgid "Colosseum"
 msgstr "Coliseo"
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:110
+#: lib/maplibrex_demo_web/examples/popup_example.ex:107
 #, elixir-autogen, elixir-format
 msgid "Pantheon"
 msgstr "Panteón"
 
-#: lib/maplibrex_demo_web/examples/popup_example.ex:111
+#: lib/maplibrex_demo_web/examples/popup_example.ex:108
 #, elixir-autogen, elixir-format
 msgid "Trevi Fountain"
 msgstr "Fontana de Trevi"
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:119
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:116
 #, elixir-autogen, elixir-format
 msgid "Finding your position took too long. Press the location button to try again."
 msgstr "Encontrar tu posición ha tardado demasiado. Pulsa el botón de ubicación para intentarlo de nuevo."
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:43
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Press the location button in the map's top-right corner. The browser asks for permission first; the position it shares arrives in this LiveView as an event."
 msgstr "Pulsa el botón de ubicación en la esquina superior derecha del mapa. El navegador pide permiso primero; la posición que comparte llega a este LiveView como un evento."
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:113
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:110
 #, elixir-autogen, elixir-format
 msgid "The browser could not find your position. Check that location services are on, then press the location button again."
 msgstr "El navegador no ha podido encontrar tu posición. Comprueba que los servicios de ubicación están activados y vuelve a pulsar el botón de ubicación."
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:107
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.ex:104
 #, elixir-autogen, elixir-format
 msgid "The browser denied access to your location. Allow location for this page in the browser's site settings, then press the location button again."
 msgstr "El navegador ha denegado el acceso a tu ubicación. Permite la ubicación para esta página en los ajustes del sitio del navegador y vuelve a pulsar el botón de ubicación."
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:57
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Your location is not available."
 msgstr "Tu ubicación no está disponible."
 
-#: lib/maplibrex_demo_web/examples/control_example.html.heex:19
+#: lib/maplibrex_demo_web/examples/control_example.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Basemap"
 msgstr "Mapa base"
 
-#: lib/maplibrex_demo_web/examples/control_example.html.heex:54
+#: lib/maplibrex_demo_web/examples/control_example.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Choose a basemap in the control on the map: the form's phx-change sets the assign."
 msgstr "Elige un mapa base en el control del mapa: el phx-change del formulario cambia el assign."
 
-#: lib/maplibrex_demo_web/examples/control_button_example.ex:50
+#: lib/maplibrex_demo_web/examples/control_button_example.ex:47
 #, elixir-autogen, elixir-format
 msgid "Flatten the map"
 msgstr "Aplanar el mapa"
 
-#: lib/maplibrex_demo_web/examples/control_button_example.html.heex:30
+#: lib/maplibrex_demo_web/examples/control_button_example.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Press the button in the map's top-left corner: each press reaches handle_event/3, which tilts or flattens the map."
 msgstr "Pulsa el botón de la esquina superior izquierda del mapa: cada pulsación llega a handle_event/3, que inclina o aplana el mapa."
 
-#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:64
+#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:61
 #, elixir-autogen, elixir-format
 msgid "Shown between zoom %{min} and %{max}"
 msgstr "Visible entre el zoom %{min} y el %{max}"
 
-#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:60
+#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:57
 #, elixir-autogen, elixir-format
 msgid "Shown from zoom %{min}"
 msgstr "Visible desde el zoom %{min}"
 
-#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:61
+#: lib/maplibrex_demo_web/examples/zoom_range_example.ex:58
 #, elixir-autogen, elixir-format
 msgid "Shown up to zoom %{max}"
 msgstr "Visible hasta el zoom %{max}"
 
-#: lib/maplibrex_demo_web/examples/control_button_example.ex:51
+#: lib/maplibrex_demo_web/examples/control_button_example.ex:48
 #, elixir-autogen, elixir-format
 msgid "Tilt the map"
 msgstr "Inclinar el mapa"
 
-#: lib/maplibrex_demo_web/examples/control_group_example.html.heex:50
+#: lib/maplibrex_demo_web/examples/control_group_example.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Use the three buttons in the map's top-left corner, or zoom the map yourself: map:moved keeps the zoom assign current."
 msgstr "Usa los tres botones de la esquina superior izquierda del mapa o haz zoom tú mismo: map:moved mantiene al día el assign zoom."
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:68
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:65
 #, elixir-autogen, elixir-format
 msgid "Zoom to street level"
 msgstr "Ver las calles"
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:67
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:64
 #, elixir-autogen, elixir-format
 msgid "Zoom to the city"
 msgstr "Ver la ciudad"
 
-#: lib/maplibrex_demo_web/examples/control_group_example.ex:66
+#: lib/maplibrex_demo_web/examples/control_group_example.ex:63
 #, elixir-autogen, elixir-format
 msgid "Zoom to the country"
 msgstr "Ver el país"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:93
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:90
 #, elixir-autogen, elixir-format
 msgid "Africa"
 msgstr "África"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:94
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:91
 #, elixir-autogen, elixir-format
 msgid "Asia"
 msgstr "Asia"
 
-#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:74
+#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:71
 #, elixir-autogen, elixir-format
 msgid "Blue Marble"
 msgstr "Blue Marble"
 
-#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:75
+#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:72
 #, elixir-autogen, elixir-format
 msgid "City lights, 2012"
 msgstr "Luces de las ciudades, 2012"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:95
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:92
 #, elixir-autogen, elixir-format
 msgid "Europe"
 msgstr "Europa"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:96
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:93
 #, elixir-autogen, elixir-format
 msgid "North America"
 msgstr "América del Norte"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:98
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:95
 #, elixir-autogen, elixir-format
 msgid "Oceania"
 msgstr "Oceanía"
 
-#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:97
+#: lib/maplibrex_demo_web/examples/vector_tile_source_example.ex:94
 #, elixir-autogen, elixir-format
 msgid "South America"
 msgstr "América del Sur"
 
-#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:50
+#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "Pausar"
 
-#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:50
+#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Play"
 msgstr "Reproducir"
 
-#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:71
+#: lib/maplibrex_demo_web/examples/image_source_example.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Sample data: radar images from the MapLibre GL JS documentation, placed where its examples place them. They are not current weather."
 msgstr "Datos de ejemplo: imágenes de radar de la documentación de MapLibre GL JS, colocadas donde las colocan sus ejemplos. No son el tiempo actual."
 
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:64
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "A point per country, from MapLibre's demo tiles. Click one."
 msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:58
+#: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Amsterdam's water from OpenStreetMap, in OpenFreeMap's tiles. Click the water."
 msgstr "El agua de Ámsterdam según OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en el agua."
 
-#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:55
+#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one."
 msgstr "Carreteras principales de OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en una."
 
-#: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:67
+#: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Points of interest in Vienna from OpenStreetMap, in OpenFreeMap's tiles. Click a label."
 msgstr "Puntos de interés de Viena según OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en una etiqueta."
 
-#: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:53
+#: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Buildings in Midtown Manhattan from OpenStreetMap, in OpenFreeMap's tiles, at the height recorded for each, times the scale. Click one."
 msgstr "Edificios de Midtown Manhattan según OpenStreetMap, en las teselas de OpenFreeMap, a la altura registrada para cada uno multiplicada por la escala. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/examples/heatmap_layer_example.html.heex:45
+#: lib/maplibrex_demo_web/examples/heatmap_layer_example.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Points of interest in central Paris from OpenStreetMap, in OpenFreeMap's tiles: shops, cafés, museums and the like."
 msgstr "Puntos de interés del centro de París según OpenStreetMap, en las teselas de OpenFreeMap: tiendas, cafés, museos y similares."
@@ -1279,44 +1274,44 @@ msgstr "Sin esa entrada, la compilación se detiene con `Could not resolve \"map
 msgid "maplibre-gl 6 starts its worker from separate files that esbuild does not copy into your build, and without them the map draws no tile data; maplibre-gl 5 needs none of this. MaplibreX's `mix maplibrex.copy_worker` copies them next to `app.js`: add it to the asset aliases in `mix.exs`, after esbuild:"
 msgstr "maplibre-gl 6 arranca su worker desde archivos aparte que esbuild no copia a tu compilación, y sin ellos el mapa no dibuja datos de las teselas; maplibre-gl 5 no necesita nada de esto. La tarea `mix maplibrex.copy_worker` de MaplibreX los copia junto a `app.js`: añádela a los alias de assets en `mix.exs`, después de esbuild:"
 
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:135
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Once per mount. With reduced motion, the map opens where it lands."
 msgstr "Una vez por montaje. Con movimiento reducido, el mapa se abre donde aterriza."
 
-#: lib/maplibrex_demo_web/examples/map_example.html.heex:132
+#: lib/maplibrex_demo_web/examples/map_example.html.heex:135
 #, elixir-autogen, elixir-format
 msgid "Replay the flight"
 msgstr "Repetir el vuelo"
 
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:34
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "1 like"
 msgid_plural "%{count} likes"
 msgstr[0] "1 me gusta"
 msgstr[1] "%{count} me gusta"
 
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:31
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Like"
 msgstr "Me gusta"
 
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:46
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Note"
 msgstr "Nota"
 
-#: lib/maplibrex_demo_web/examples/popup_example.html.heex:62
+#: lib/maplibrex_demo_web/examples/popup_example.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Guardar"
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:72
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "Press the button again to stop tracking it."
 msgstr "Pulsa el botón otra vez para dejar de seguirla."
 
-#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:70
+#: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "The browser shared its position."
 msgstr "El navegador ha compartido su posición."
@@ -1381,7 +1376,12 @@ msgstr "`before_id` en `<.deckgl_layer>` y `tms` en `<.raster_tile_source>` tien
 msgid "It adds a layer type that MapLibre does not have, so no sky appears. The fix, planned for 0.4.0, changes its attributes."
 msgstr "Añade un tipo de capa que MapLibre no tiene, así que no aparece ningún cielo. La corrección, prevista para la 0.4.0, cambia sus atributos."
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:94
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "deck.gl is loaded the first time a layer mounts. It draws with @deck.gl/maplibre, on this demo's maplibre-gl 6."
 msgstr "deck.gl se carga la primera vez que se monta una capa. Dibuja con @deck.gl/maplibre, sobre el maplibre-gl 6 de esta demo."
+
+#: lib/maplibrex_demo_web/live/component_live.ex:301
+#, elixir-autogen, elixir-format
+msgid "Use the preview; the last payload of each event the example receives appears here. A component sends only the events its events attribute names, so the example receives those its LiveView handles."
+msgstr "Usa la vista previa; aquí aparece el último payload de cada evento que recibe el ejemplo. Un componente envía solo los eventos que nombra su atributo events, así que el ejemplo recibe los que maneja su LiveView."

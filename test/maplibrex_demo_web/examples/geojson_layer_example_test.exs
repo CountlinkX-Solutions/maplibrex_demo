@@ -116,15 +116,4 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExampleTest do
 
     assert has_element?(view, ~s(#example-geojson-map-error[role="alert"]), "Failed to fetch")
   end
-
-  test "ignores the events it does not use", %{conn: conn} do
-    view = mount_example(conn)
-
-    for event <-
-          ~w(layer:feature_mouseenter layer:feature_mouseleave layer:source_loaded map:loaded) do
-      render_hook(view, event, %{"layer_id" => @layer})
-    end
-
-    assert has_element?(view, "#assign-selected", "—")
-  end
 end

@@ -60,6 +60,9 @@ defmodule MaplibrexDemoWeb.Examples.VectorTileSourceExample do
      |> update(:data_events, &(&1 + 1))}
   end
 
+  # source:data without a tile: the source's metadata (its TileJSON) arriving.
+  def handle_event("source:data", _payload, socket), do: {:noreply, socket}
+
   def handle_event("source:removed", _payload, socket) do
     {:noreply, assign(socket, :status, "removed")}
   end
@@ -68,12 +71,6 @@ defmodule MaplibrexDemoWeb.Examples.VectorTileSourceExample do
       when event in ["map:error", "source:error"] do
     {:noreply, assign(socket, :map_error, message)}
   end
-
-  # source:data without a tile, the layers' events and the map's events
-  # arrive too; this example does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   # The chosen continent in purple, the rest in a faint grey.
   defp fill_paint(continent) do

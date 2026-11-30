@@ -47,9 +47,6 @@ defmodule MaplibrexDemoWeb.Examples.ZoomRangeExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The map's other events arrive too; this example does not use them.
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp ranges, do: @ranges
 
   # The same test the zoom_range hook makes in the browser.

@@ -5,6 +5,7 @@
       center={@home}
       zoom={13}
       style={basemap(@theme)}
+      events={["map:moved", "map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -20,6 +21,7 @@
     scale={@scale}
     draggable={@draggable}
     popup_text={@popup_text}
+    events={["marker:drag_end"]}
   />
 
   <.marker

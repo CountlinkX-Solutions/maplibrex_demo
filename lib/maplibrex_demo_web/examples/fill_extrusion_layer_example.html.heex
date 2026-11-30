@@ -7,6 +7,7 @@
       pitch={55}
       bearing={-25}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -16,6 +17,7 @@
     id="example-extrusion-osm"
     map_id="example-extrusion-map"
     url="https://tiles.openfreemap.org/planet"
+    events={["source:error"]}
   />
 
   <.fill_extrusion_layer
@@ -24,6 +26,7 @@
     source_id="example-extrusion-osm"
     source_layer="building"
     paint={paint(@color, @scale)}
+    events={["layer:feature_clicked"]}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">

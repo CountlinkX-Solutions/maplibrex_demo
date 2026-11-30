@@ -9,6 +9,7 @@
       center={@center}
       zoom={10}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -19,6 +20,7 @@
     id="example-dem"
     map_id="example-dem-map"
     url="https://tiles.mapterhorn.com/tilejson.json"
+    events={["source:added", "source:data", "source:error"]}
   />
 
   <.hillshade_layer id="example-dem-hillshade" map_id="example-dem-map" source_id="example-dem" />

@@ -73,12 +73,6 @@ defmodule MaplibrexDemoWeb.Examples.ImageSourceExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The source's other events, the layer's and the map's arrive too; this
-  # example does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   @impl true
   def handle_info(:tick, %{assigns: %{playing: true}} = socket) do
     Process.send_after(self(), :tick, @tick_ms)

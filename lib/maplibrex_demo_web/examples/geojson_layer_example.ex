@@ -90,11 +90,6 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # layer:feature_mouseenter, layer:feature_mouseleave, layer:source_loaded
-  # and the map's events arrive too; this example does not use them.
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp paint(color, radius) do
     %{
       "circle-color" => color,

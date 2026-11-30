@@ -6,6 +6,7 @@
       center={@place.lng_lat}
       zoom={15}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -19,6 +20,7 @@
     lng_lat={@place.lng_lat}
     open={@open}
     anchor={@anchor}
+    events={["popup:opened", "popup:closed"]}
   >
     <p class="font-bold">{name(@place.id)}</p>
     <p class="font-mono">{lng_lat(@place.lng_lat)}</p>

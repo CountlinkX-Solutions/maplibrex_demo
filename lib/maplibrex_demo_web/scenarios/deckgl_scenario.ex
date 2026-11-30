@@ -103,10 +103,6 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # deckgl:hover, the drag events and the map's events arrive too; this
-  # scenario does not use them.
-  def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
-
   defp describe(%{"from_city" => from, "to_city" => to}), do: "#{from} → #{to}"
   defp describe(%{"count" => count}), do: "count: #{count}"
   defp describe(%{"value" => value}), do: "value: #{value}"

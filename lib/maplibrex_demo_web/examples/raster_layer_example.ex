@@ -40,12 +40,6 @@ defmodule MaplibrexDemoWeb.Examples.RasterLayerExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The layer's, the source's and the map's events arrive too; this example
-  # does not use them.
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
-
   defp assign_options(socket, opacity, saturation, hue) do
     form = to_form(%{"opacity" => opacity, "saturation" => saturation, "hue" => hue})
     assign(socket, opacity: opacity, saturation: saturation, hue: hue, options: form)

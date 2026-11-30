@@ -51,16 +51,13 @@ defmodule MaplibrexDemoWeb.Examples.RasterTileSourceExample do
      |> update(:data_events, &(&1 + 1))}
   end
 
+  # source:data without a tile: the source's metadata (its TileJSON) arriving.
+  def handle_event("source:data", _payload, socket), do: {:noreply, socket}
+
   def handle_event(event, %{"error" => message}, socket)
       when event in ["map:error", "source:error"] do
     {:noreply, assign(socket, :map_error, message)}
   end
-
-  # The source's other events, the layer's and the map's arrive too; this
-  # example does not use them.
-  def handle_event("source:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("layer:" <> _event, _payload, socket), do: {:noreply, socket}
-  def handle_event("map:" <> _event, _payload, socket), do: {:noreply, socket}
 
   defp tiles(imagery) do
     [

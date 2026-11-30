@@ -12,6 +12,7 @@
       zoom={1.5}
       max_zoom={8}
       style={blank_style()}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -24,6 +25,7 @@
     tile_size={256}
     max_zoom={8}
     attribution="Imagery: NASA EOSDIS GIBS"
+    events={["source:added", "source:data", "source:error"]}
   />
 
   <.raster_layer

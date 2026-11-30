@@ -101,13 +101,4 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert has_element?(view, ~s(#scenario-deckgl-map-error[role="alert"]), "map.transform")
     assert has_element?(view, "#assign-status", "error")
   end
-
-  test "ignores hover and the map's events", %{conn: conn} do
-    view = mount_scenario(conn)
-
-    render_hook(view, "deckgl:hover", %{"layerId" => "scenario-deckgl-arcs", "object" => %{}})
-    render_hook(view, "map:moved", %{"center" => [0, 0], "zoom" => 3})
-
-    assert has_element?(view, "#assign-selected", "—")
-  end
 end

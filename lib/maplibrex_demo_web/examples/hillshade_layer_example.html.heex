@@ -9,6 +9,7 @@
       center={[7.6586, 45.9763]}
       zoom={11}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -17,6 +18,7 @@
     id="example-hillshade-dem"
     map_id="example-hillshade-map"
     url="https://tiles.mapterhorn.com/tilejson.json"
+    events={["source:error"]}
   />
 
   <%!-- A new look is a new paint: the layer repaints in place. --%>
@@ -26,6 +28,7 @@
     map_id="example-hillshade-map"
     source_id="example-hillshade-dem"
     paint={paint(@look)}
+    events={["layer:added", "layer:removed"]}
   />
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[auto_1fr]">

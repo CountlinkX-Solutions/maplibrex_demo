@@ -81,10 +81,6 @@ defmodule MaplibrexDemoWeb.Scenarios.TerrainScenario do
     {:noreply, assign(socket, :map_error, message)}
   end
 
-  # The sources', layer's and terrain's other events, and the map's, arrive
-  # too; this scenario does not use them.
-  def handle_event(_library_event, _payload, socket), do: {:noreply, socket}
-
   defp flights do
     names = %{
       "innsbruck" => gettext("Innsbruck"),

@@ -5,6 +5,7 @@
       center={[2.3522, 48.8566]}
       zoom={11}
       style={basemap(@theme)}
+      events={["map:error"]}
       class="h-full w-full"
     />
   </.example_frame>
@@ -14,6 +15,7 @@
     id="example-line-osm"
     map_id="example-line-map"
     url="https://tiles.openfreemap.org/planet"
+    events={["source:error"]}
   />
 
   <%!-- The filter keeps the main roads of the "transportation" layer. --%>
@@ -25,6 +27,7 @@
     filter={["in", ["get", "class"], ["literal", ["motorway", "trunk", "primary"]]]}
     layout={%{"line-cap" => "round", "line-join" => "round"}}
     paint={paint(@color, @width, @dashed)}
+    events={["layer:feature_clicked"]}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">

@@ -293,13 +293,13 @@ defmodule MaplibrexDemoWeb.ComponentLive do
           )}
         </.empty_panel>
       <% {:ok, events} -> %>
-        <p class="max-w-measure text-body text-ink-muted">
+        <p id="events-intro" class="max-w-measure text-body text-ink-muted">
           {gettext(
             "The events this component sends to the LiveView, as the library documents them. Each arrives in handle_event/3."
           )}
           <span :if={@example?}>
             {gettext(
-              "Use the preview; the last payload of each event the example receives appears here."
+              "Use the preview; the last payload of each event the example receives appears here. A component sends only the events its events attribute names, so the example receives those its LiveView handles."
             )}
           </span>
         </p>
