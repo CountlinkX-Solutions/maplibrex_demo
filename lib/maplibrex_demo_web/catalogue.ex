@@ -513,7 +513,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         title: gettext("deck.gl layers"),
         summary:
           gettext(
-            "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, one at a time, with clicks coming back to the server."
+            "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, alone or together, with each click coming back to the server from the layer clicked."
           ),
         components: [:map, :deckgl_layer, :navigation_control],
         sample_data: true,

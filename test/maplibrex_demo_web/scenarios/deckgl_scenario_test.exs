@@ -38,18 +38,48 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert has_element?(view, "#assign-records", Integer.to_string(length(routes)))
   end
 
-  test "a layer button shows that layer alone, with :if", %{conn: conn} do
+  defp layer_types(view), do: Enum.map(deck_configs(view), & &1["layerType"])
+
+  test "a layer button adds its layer to those on the map, or takes it off", %{conn: conn} do
     view = mount_scenario(conn)
 
-    view |> element("#scenario-deckgl-layer-hexagons") |> render_click()
-    assert [%{"layerType" => "HexagonLayer", "data" => events}] = deck_configs(view)
-    assert length(events) == 800
-    assert has_element?(view, "#assign-records", "800")
-
     view |> element("#scenario-deckgl-layer-scatter") |> render_click()
-    assert [%{"layerType" => "ScatterplotLayer"}] = deck_configs(view)
+    assert layer_types(view) == ["ScatterplotLayer", "ArcLayer"]
     assert has_element?(view, ~s(#scenario-deckgl-layer-scatter[aria-pressed="true"]))
-    assert has_element?(view, "#assign-layer", "ScatterplotLayer")
+    assert has_element?(view, ~s(#scenario-deckgl-layer-arcs[aria-pressed="true"]))
+    assert has_element?(view, "#assign-layers", "ScatterplotLayer, ArcLayer")
+
+    view |> element("#scenario-deckgl-layer-arcs") |> render_click()
+    assert [%{"layerType" => "ScatterplotLayer", "data" => points}] = deck_configs(view)
+    assert length(points) == 500
+    assert has_element?(view, ~s(#scenario-deckgl-layer-arcs[aria-pressed="false"]))
+    assert has_element?(view, "#assign-records", "500")
+
+    view |> element("#scenario-deckgl-layer-hexagons") |> render_click()
+    assert layer_types(view) == ["HexagonLayer", "ScatterplotLayer"]
+    assert has_element?(view, "#assign-records", "1300")
+  end
+
+  # Layers drawn in the same place are drawn in the order of their components
+  # in the template, the later over the earlier.
+  test "draws the arcs over the hexagons and the scatterplot", %{conn: conn} do
+    view = mount_scenario(conn)
+
+    for layer <- ~w(hexagons scatter) do
+      view |> element("#scenario-deckgl-layer-#{layer}") |> render_click()
+    end
+
+    assert layer_types(view) == ["HexagonLayer", "ScatterplotLayer", "ArcLayer"]
+  end
+
+  test "with every layer taken off, none is drawn", %{conn: conn} do
+    view = mount_scenario(conn)
+
+    view |> element("#scenario-deckgl-layer-arcs") |> render_click()
+
+    assert deck_configs(view) == []
+    assert has_element?(view, "#assign-layers", "—")
+    assert has_element?(view, "#assign-records", "0")
   end
 
   test "an unknown layer is ignored", %{conn: conn} do
@@ -57,7 +87,7 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
 
     render_click(view, "layer", %{"layer" => "trips"})
 
-    assert has_element?(view, "#assign-layer", "ArcLayer")
+    assert has_element?(view, "#assign-layers", "ArcLayer")
   end
 
   test "generates the same sample data every time", %{conn: conn} do
@@ -72,7 +102,7 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert has_element?(view, "#scenario-deckgl-requirement", "maplibre-gl 6")
   end
 
-  test "deckgl:click describes the clicked object", %{conn: conn} do
+  test "deckgl:click describes the clicked object and names its layer", %{conn: conn} do
     view = mount_scenario(conn)
 
     render_hook(view, "deckgl:click", %{
@@ -82,6 +112,7 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     })
 
     assert has_element?(view, "#assign-selected", "Seattle → Denver")
+    assert has_element?(view, "#assign-clicked_layer", "scenario-deckgl-arcs")
 
     render_hook(view, "deckgl:click", %{
       "layerId" => "scenario-deckgl-hexagons",
@@ -91,11 +122,22 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert has_element?(view, "#assign-selected", "count: 12")
   end
 
-  test "deckgl:layer_loaded and deckgl:error report the layer's state", %{conn: conn} do
+  test "deckgl:layer_loaded and deckgl:error report the layers' state", %{conn: conn} do
     view = mount_scenario(conn)
 
     render_hook(view, "deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-arcs"})
     assert has_element?(view, "#assign-status", "loaded")
+
+    # A layer added later is loading until it reports, the others loaded.
+    view |> element("#scenario-deckgl-layer-scatter") |> render_click()
+    assert has_element?(view, "#assign-status", "loading")
+    render_hook(view, "deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-scatter"})
+    assert has_element?(view, "#assign-status", "loaded")
+
+    # Taken off and added again, a layer is loaded once more by a new component.
+    view |> element("#scenario-deckgl-layer-scatter") |> render_click()
+    view |> element("#scenario-deckgl-layer-scatter") |> render_click()
+    assert has_element?(view, "#assign-status", "loading")
 
     render_hook(view, "deckgl:error", %{"error" => "map.transform is undefined"})
     assert has_element?(view, ~s(#scenario-deckgl-map-error[role="alert"]), "map.transform")

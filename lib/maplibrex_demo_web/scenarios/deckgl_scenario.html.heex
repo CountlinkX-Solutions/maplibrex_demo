@@ -15,29 +15,12 @@
 
   <.navigation_control id="scenario-deckgl-navigation" map_id="scenario-deckgl-map" />
 
-  <%!-- Accessors such as getSourcePosition name a key of each record. --%>
+  <%!-- Each layer is on the map while its button is pressed. Layers drawn in
+        the same place are drawn in the order of their components here, the
+        later over the earlier: the arcs over the others. Accessors such as
+        getSourcePosition name a key of each record. --%>
   <.deckgl_layer
-    :if={@layer == "arcs"}
-    id="scenario-deckgl-arcs"
-    map_id="scenario-deckgl-map"
-    layer_type="ArcLayer"
-    data={@routes}
-    pickable
-    auto_highlight
-    props={
-      %{
-        "getSourcePosition" => "from",
-        "getTargetPosition" => "to",
-        "getSourceColor" => [255, 140, 0],
-        "getTargetColor" => [120, 200, 255],
-        "getWidth" => 2
-      }
-    }
-    events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
-  />
-
-  <.deckgl_layer
-    :if={@layer == "hexagons"}
+    :if={"hexagons" in @shown}
     id="scenario-deckgl-hexagons"
     map_id="scenario-deckgl-map"
     layer_type="HexagonLayer"
@@ -57,7 +40,7 @@
   />
 
   <.deckgl_layer
-    :if={@layer == "scatter"}
+    :if={"scatter" in @shown}
     id="scenario-deckgl-scatter"
     map_id="scenario-deckgl-map"
     layer_type="ScatterplotLayer"
@@ -75,13 +58,33 @@
     events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
   />
 
+  <.deckgl_layer
+    :if={"arcs" in @shown}
+    id="scenario-deckgl-arcs"
+    map_id="scenario-deckgl-map"
+    layer_type="ArcLayer"
+    data={@routes}
+    pickable
+    auto_highlight
+    props={
+      %{
+        "getSourcePosition" => "from",
+        "getTargetPosition" => "to",
+        "getSourceColor" => [255, 140, 0],
+        "getTargetColor" => [120, 200, 255],
+        "getWidth" => 2
+      }
+    }
+    events={["deckgl:layer_loaded", "deckgl:click", "deckgl:error"]}
+  />
+
   <div class="space-y-3 border-t border-line px-4 py-4">
     <.example_group id="scenario-deckgl-layers" label="layer_type" code>
       <.example_button
         :for={{layer, type} <- layers()}
         id={"scenario-deckgl-layer-#{layer}"}
         code
-        pressed={@layer == layer}
+        pressed={layer in @shown}
         phx-click="layer"
         phx-value-layer={layer}
       >
@@ -101,11 +104,13 @@
     </.example_note>
   </div>
 
-  <%!-- deckgl:layer_loaded sets status; deckgl:click sets selected. --%>
+  <%!-- deckgl:layer_loaded keeps status; deckgl:click sets selected and the
+        layer it came from. --%>
   <.example_readout values={[
-    layer: layer_type(@layer),
+    layers: layer_types(@shown),
     records: records(assigns),
-    status: @status,
-    selected: @selected || "—"
+    status: status(assigns),
+    selected: @selected || "—",
+    clicked_layer: @clicked_layer || "—"
   ]} />
 </div>

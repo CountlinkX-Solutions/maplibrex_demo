@@ -918,7 +918,7 @@ msgstr "Datos de ejemplo: 500 puntos generados alrededor de seis zonas sísmicas
 msgid "Sample data: a synthetic grid of 225 blocks with generated heights and types, placed over lower Manhattan for scale. They are not the real buildings. Click one."
 msgstr "Datos de ejemplo: una cuadrícula sintética de 225 bloques con alturas y tipos generados, situada sobre el sur de Manhattan como referencia de escala. No son los edificios reales. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:93
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "Sample data: connections between twenty US cities, and points generated for the demo. None of it is real. Click an arc, a hexagon or a point."
 msgstr "Datos de ejemplo: conexiones entre veinte ciudades de Estados Unidos y puntos generados para la demo. Nada de ello es real. Haz clic en un arco, un hexágono o un punto."
@@ -942,11 +942,6 @@ msgstr "La vista previa carga los datos del mapa de %{hosts}, así que necesita 
 #, elixir-autogen, elixir-format
 msgid "What it depends on"
 msgstr "De qué depende"
-
-#: lib/maplibrex_demo_web/catalogue.ex:515
-#, elixir-autogen, elixir-format
-msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, one at a time, with clicks coming back to the server."
-msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el mapa con datos de ejemplo, de una en una, con los clics de vuelta en el servidor."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:114
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:176
@@ -1367,7 +1362,7 @@ msgstr "`<.terrain_control enabled={true}>` funciona al montarse y desactiva su 
 msgid "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
 msgstr "`before_id` en `<.deckgl_layer>` y `tms` en `<.raster_tile_source>` tienen efecto."
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:98
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "deck.gl is loaded the first time a layer mounts. It draws with @deck.gl/maplibre, on this demo's maplibre-gl 6."
 msgstr "deck.gl se carga la primera vez que se monta una capa. Dibuja con @deck.gl/maplibre, sobre el maplibre-gl 6 de esta demo."
@@ -1391,3 +1386,8 @@ msgstr "Ninguno: todos los componentes funcionan como se documenta en la versió
 #, elixir-autogen, elixir-format
 msgid "The sky is drawn above the horizon only: lower the pitch below about 69 degrees and it goes out of view. The fog shows over the terrain."
 msgstr "El cielo se dibuja solo sobre el horizonte: baja la inclinación por debajo de unos 69 grados y deja de verse. La niebla se ve sobre el terreno."
+
+#: lib/maplibrex_demo_web/catalogue.ex:515
+#, elixir-autogen, elixir-format
+msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, alone or together, with each click coming back to the server from the layer clicked."
+msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el mapa con datos de ejemplo, solas o juntas, con cada clic de vuelta en el servidor desde la capa pulsada."
