@@ -149,15 +149,25 @@ defmodule MaplibrexDemo.MixProject do
         "esbuild.install --if-missing",
         &npm_install/1
       ],
-      "assets.build": [&link_maplibrex/1, "tailwind maplibrex_demo", "esbuild maplibrex_demo"],
+      # maplibre-gl 6 starts its worker from a file of its own, which esbuild
+      # does not copy: `maplibrex.copy_worker` copies it next to app.js, where
+      # setWorkerUrl in assets/js/app.js points MapLibre.
+      "assets.build": [
+        &link_maplibrex/1,
+        "tailwind maplibrex_demo",
+        "esbuild maplibrex_demo",
+        "maplibrex.copy_worker"
+      ],
       "assets.deploy": [
         &link_maplibrex/1,
         "tailwind maplibrex_demo --minify",
         "esbuild maplibrex_demo --minify",
+        "maplibrex.copy_worker",
         "phx.digest"
       ],
-      # The dev server's esbuild and Tailwind watchers read the same link.
-      "phx.server": [&link_maplibrex/1, "phx.server"],
+      # The dev server's esbuild and Tailwind watchers read the same link, and
+      # rebuild app.js on change but do not copy the worker: copy it first.
+      "phx.server": [&link_maplibrex/1, "maplibrex.copy_worker", "phx.server"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
     ]
   end

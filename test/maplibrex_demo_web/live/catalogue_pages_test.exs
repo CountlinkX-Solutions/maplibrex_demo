@@ -244,15 +244,12 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       refute has_element?(view, "#component-issues")
     end
 
-    test "explains a limited status and links its issue", %{conn: conn} do
+    test "shows deckgl_layer as stable, with no issue, now that it works on maplibre-gl 6",
+         %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components/deckgl_layer")
 
-      assert has_element?(view, ~s(#component-status[data-status="limited"]))
-
-      assert has_element?(
-               view,
-               ~s(#component-issues a[href="https://github.com/CountlinkX-Solutions/maplibrex/issues/11"])
-             )
+      assert has_element?(view, ~s(#component-status[data-status="stable"]))
+      refute has_element?(view, "#component-issues")
     end
 
     test "explains a planned status and links its issue", %{conn: conn} do
@@ -323,8 +320,8 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
     test "groups the items by family", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/roadmap")
 
-      assert has_element?(view, "#roadmap-family-advanced #roadmap-item-deckgl_layer")
       assert has_element?(view, "#roadmap-family-three_d #roadmap-item-sky")
+      refute has_element?(view, "#roadmap-family-advanced")
       # A family whose components are all stable has no group.
       refute has_element?(view, "#roadmap-family-layers")
     end

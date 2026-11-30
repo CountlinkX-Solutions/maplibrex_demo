@@ -63,22 +63,20 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    # Statuses on MaplibreX 0.3.0, the release on Hex the demo runs, derived
-    # from the library's open issues. #14 and #11 are planned for 0.4.0.
-    @limited %{
-      deckgl_layer: [11]
-    }
-
+    # Statuses on MaplibreX 0.4.0, which the demo runs from the library's main
+    # branch until it is on Hex, derived from the library's open issues.
     test "records the statuses the library's open issues justify" do
       assert %{status: :planned, issues: [%{number: 14}]} = Catalogue.fetch!(:sky)
 
-      for {name, numbers} <- @limited do
-        component = Catalogue.fetch!(name)
+      for component <- Catalogue.components() do
+        refute component.status == :limited, "#{component.name} is limited"
+      end
+    end
 
-        assert component.status == :limited, "#{name} is #{component.status}"
-
-        assert Enum.map(component.issues, & &1.number) == numbers,
-               "#{name} cites the wrong issues"
+    # #11: deck.gl draws with @deck.gl/maplibre, on maplibre-gl 5 and 6.
+    test "marks stable what 0.4.0 fixed and no open issue limits" do
+      for name <- [:deckgl_layer] do
+        assert %{status: :stable, issues: []} = Catalogue.fetch!(name)
       end
     end
 
@@ -110,7 +108,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       closed =
         [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] ++
           [28, 29, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 56, 57, 58, 59] ++
-          [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91]
+          [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91] ++
+          [11, 45, 94]
 
       for component <- Catalogue.components(), %{number: number} <- component.issues do
         refute number in closed, "#{component.name} cites closed issue ##{number}"

@@ -346,10 +346,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
           gettext(
             "Renders a deck.gl layer over the map; deck.gl is loaded the first time one mounts."
           ),
-        status: :limited,
-        issues: [
-          issue(11, gettext("Needs maplibre-gl 5; support for version 6 is planned for 0.4.0."))
-        ]
+        status: :stable
       },
       %Component{
         name: :custom_layer,
@@ -525,14 +522,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         components: [:map, :deckgl_layer, :navigation_control],
         sample_data: true,
         module: MaplibrexDemoWeb.Scenarios.DeckglScenario,
-        notes: [
-          issue(
-            11,
-            gettext(
-              "deck.gl needs maplibre-gl 5, which this demo pins; MaplibreX does not support it on maplibre-gl 6 yet."
-            )
-          )
-        ]
+        notes: []
       }
     ]
   end

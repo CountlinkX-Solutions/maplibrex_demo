@@ -4,8 +4,9 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   map by `<.deckgl_layer>`, one at a time, with a click on an object coming
   back as `deckgl:click`.
 
-  deck.gl is loaded the first time a layer mounts. It needs maplibre-gl 5
-  (library issue #11), which this demo pins in `assets/package.json`.
+  deck.gl is loaded the first time a layer mounts, and draws with
+  `MapLibreOverlay` from `@deck.gl/maplibre` (deck.gl 9.4), on the demo's
+  maplibre-gl 6 (library issue #11).
 
   The data is sample data generated with a fixed seed: connections between
   twenty US cities, events around four Californian centres and points
@@ -84,7 +85,7 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   end
 
   # Events from deck.gl: the layer has loaded, an object was clicked, or the
-  # layer failed (for example under maplibre-gl 6).
+  # layer failed (for example without @deck.gl/maplibre installed).
 
   def handle_event("deckgl:layer_loaded", _payload, socket) do
     {:noreply, assign(socket, :status, "loaded")}

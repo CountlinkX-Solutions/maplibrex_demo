@@ -5,7 +5,7 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/maplibrex_demo_web/catalogue.ex:391
+#: lib/maplibrex_demo_web/catalogue.ex:388
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Avanzado"
@@ -26,7 +26,7 @@ msgstr "Componentes"
 msgid "High"
 msgstr "Alta"
 
-#: lib/maplibrex_demo_web/catalogue.ex:387
+#: lib/maplibrex_demo_web/catalogue.ex:384
 #, elixir-autogen, elixir-format
 msgid "Layers"
 msgstr "Capas"
@@ -54,7 +54,7 @@ msgid_plural "%{count} components"
 msgstr[0] "1 componente"
 msgstr[1] "%{count} componentes"
 
-#: lib/maplibrex_demo_web/catalogue.ex:390
+#: lib/maplibrex_demo_web/catalogue.ex:387
 #, elixir-autogen, elixir-format
 msgid "3D"
 msgstr "3D"
@@ -79,7 +79,7 @@ msgstr "Un botón que muestra el mapa a pantalla completa."
 msgid "A button that turns 3D terrain on and off."
 msgstr "Un botón que activa y desactiva el terreno 3D."
 
-#: lib/maplibrex_demo_web/catalogue.ex:359
+#: lib/maplibrex_demo_web/catalogue.ex:356
 #, elixir-autogen, elixir-format
 msgid "A custom WebGL layer drawn with your own GLSL shaders or a built-in preset."
 msgstr "Una capa WebGL personalizada, dibujada con tus propios shaders GLSL o con un preset incluido."
@@ -207,7 +207,7 @@ msgstr "Componentes por familia"
 msgid "Connection lost"
 msgstr "Conexión perdida"
 
-#: lib/maplibrex_demo_web/catalogue.ex:389
+#: lib/maplibrex_demo_web/catalogue.ex:386
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr "Controles"
@@ -344,7 +344,7 @@ msgstr "Cargando el mapa"
 msgid "Madrid"
 msgstr "Madrid"
 
-#: lib/maplibrex_demo_web/catalogue.ex:385
+#: lib/maplibrex_demo_web/catalogue.ex:382
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr "Mapa"
@@ -359,7 +359,7 @@ msgstr "MapLibre GL JS como componentes declarativos de Phoenix LiveView. El map
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6, except deckgl_layer, which needs 5."
 msgstr "MaplibreX no incluye MapLibre GL JS; tu aplicación decide su versión. MaplibreX admite maplibre-gl 5 y 6, salvo deckgl_layer, que necesita la 5."
 
-#: lib/maplibrex_demo_web/catalogue.ex:386
+#: lib/maplibrex_demo_web/catalogue.ex:383
 #, elixir-autogen, elixir-format
 msgid "Markers & popups"
 msgstr "Marcadores y popups"
@@ -625,7 +625,7 @@ msgstr "Saltar al contenido"
 msgid "Slots"
 msgstr "Slots"
 
-#: lib/maplibrex_demo_web/catalogue.ex:388
+#: lib/maplibrex_demo_web/catalogue.ex:385
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr "Fuentes"
@@ -746,7 +746,7 @@ msgstr "Usa"
 msgid "Version of the MaplibreX library this demo runs"
 msgstr "Versión de la librería MaplibreX que ejecuta esta demo"
 
-#: lib/maplibrex_demo_web/catalogue.ex:508
+#: lib/maplibrex_demo_web/catalogue.ex:505
 #, elixir-autogen, elixir-format
 msgid "WebGL particles"
 msgstr "Partículas WebGL"
@@ -782,7 +782,7 @@ msgstr "Funciona, pero una incidencia abierta documenta una parte de su comporta
 msgid "Zoom buttons and a compass."
 msgstr "Botones de zoom y una brújula."
 
-#: lib/maplibrex_demo_web/catalogue.ex:520
+#: lib/maplibrex_demo_web/catalogue.ex:517
 #, elixir-autogen, elixir-format
 msgid "deck.gl layers"
 msgstr "Capas de deck.gl"
@@ -807,12 +807,12 @@ msgstr "ninguno"
 msgid "required"
 msgstr "obligatorio"
 
-#: lib/maplibrex_demo_web/catalogue.ex:510
+#: lib/maplibrex_demo_web/catalogue.ex:507
 #, elixir-autogen, elixir-format
 msgid "1,000 particles drawn by a custom WebGL layer with its own shaders, whose colour, speed, turbulence and direction are uniforms set from the server."
 msgstr "1.000 partículas dibujadas por una capa WebGL propia con sus propios shaders, cuyo color, velocidad, turbulencia y dirección son uniforms que fija el servidor."
 
-#: lib/maplibrex_demo_web/catalogue.ex:466
+#: lib/maplibrex_demo_web/catalogue.ex:463
 #, elixir-autogen, elixir-format
 msgid "3D terrain flight"
 msgstr "Vuelo sobre terreno 3D"
@@ -822,7 +822,7 @@ msgstr "Vuelo sobre terreno 3D"
 msgid "A scenario combines several components into one working map, with the code that produces it."
 msgstr "Un escenario combina varios componentes en un mapa que funciona, junto con el código que lo produce."
 
-#: lib/maplibrex_demo_web/catalogue.ex:498
+#: lib/maplibrex_demo_web/catalogue.ex:495
 #, elixir-autogen, elixir-format
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
@@ -862,17 +862,17 @@ msgstr "Dolomitas"
 msgid "Drag me to a new place."
 msgstr "Arrástrame a otro sitio."
 
-#: lib/maplibrex_demo_web/catalogue.ex:484
+#: lib/maplibrex_demo_web/catalogue.ex:481
 #, elixir-autogen, elixir-format
 msgid "Earthquake-style heatmap"
 msgstr "Mapa de calor de sismos simulados"
 
-#: lib/maplibrex_demo_web/catalogue.ex:496
+#: lib/maplibrex_demo_web/catalogue.ex:493
 #, elixir-autogen, elixir-format
 msgid "Extruded buildings"
 msgstr "Edificios extruidos"
 
-#: lib/maplibrex_demo_web/catalogue.ex:468
+#: lib/maplibrex_demo_web/catalogue.ex:465
 #, elixir-autogen, elixir-format
 msgid "Hillshading and 3D terrain from a public elevation service, with the exaggeration set from the server and camera flights between mountain ranges."
 msgstr "Sombreado de relieve y terreno 3D de un servicio público de elevación, con la exageración fijada desde el servidor y vuelos de cámara entre cordilleras."
@@ -937,7 +937,7 @@ msgstr "Datos de ejemplo: conexiones entre veinte ciudades de Estados Unidos y p
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr "Datos de ejemplo: doce puntos colocados en un anillo para este ejemplo. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/catalogue.ex:486
+#: lib/maplibrex_demo_web/catalogue.ex:483
 #, elixir-autogen, elixir-format
 msgid "Sample points around six seismic zones of the United States, drawn as a heatmap whose radius, intensity and opacity are set from the server."
 msgstr "Puntos de ejemplo alrededor de seis zonas sísmicas de Estados Unidos, dibujados como un mapa de calor cuyo radio, intensidad y opacidad fija el servidor."
@@ -952,20 +952,10 @@ msgstr "La vista previa carga los datos del mapa de %{hosts}, así que necesita 
 msgid "What it depends on"
 msgstr "De qué depende"
 
-#: lib/maplibrex_demo_web/catalogue.ex:522
+#: lib/maplibrex_demo_web/catalogue.ex:519
 #, elixir-autogen, elixir-format
 msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, one at a time, with clicks coming back to the server."
 msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el mapa con datos de ejemplo, de una en una, con los clics de vuelta en el servidor."
-
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:94
-#, elixir-autogen, elixir-format
-msgid "deck.gl is loaded the first time a layer mounts. It needs maplibre-gl 5, which this demo pins."
-msgstr "deck.gl se carga la primera vez que se monta una capa. Necesita maplibre-gl 5, la versión que fija esta demo."
-
-#: lib/maplibrex_demo_web/catalogue.ex:531
-#, elixir-autogen, elixir-format
-msgid "deck.gl needs maplibre-gl 5, which this demo pins; MaplibreX does not support it on maplibre-gl 6 yet."
-msgstr "deck.gl necesita maplibre-gl 5, la versión que fija esta demo; MaplibreX aún no lo admite con maplibre-gl 6."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:111
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:173
@@ -1331,7 +1321,7 @@ msgstr "Pulsa el botón otra vez para dejar de seguirla."
 msgid "The browser shared its position."
 msgstr "El navegador ha compartido su posición."
 
-#: lib/maplibrex_demo_web/catalogue.ex:597
+#: lib/maplibrex_demo_web/catalogue.ex:587
 #, elixir-autogen, elixir-format
 msgid "A marker's popup opens above the marker and can be added, removed or emptied after mount; a popup with the default `anchor` no longer makes MapLibre throw."
 msgstr "El popup de un marcador se abre sobre el marcador y se puede añadir, quitar o vaciar después del montaje; un popup con el `anchor` por defecto ya no hace que MapLibre lance un error."
@@ -1346,12 +1336,12 @@ msgstr "MaplibreX %{version} hace que los marcadores, los popups, los componente
 msgid "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is published on Hex."
 msgstr "MaplibreX %{version} hace que los marcadores, los popups, los componentes de control, custom_layer y los atributos del propio mapa sigan sus assigns después del montaje, como lo hacen las capas, las fuentes y el terreno desde la 0.2.0. Está publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:604
+#: lib/maplibrex_demo_web/catalogue.ex:594
 #, elixir-autogen, elixir-format
 msgid "The JS commands of `geojson_layer` and `popup` act in the browser instead of pushing an event to the LiveView."
 msgstr "Los comandos JS de `geojson_layer` y `popup` actúan en el navegador en lugar de enviar un evento al LiveView."
 
-#: lib/maplibrex_demo_web/catalogue.ex:611
+#: lib/maplibrex_demo_web/catalogue.ex:601
 #, elixir-autogen, elixir-format
 msgid "The control components and `zoom_range` follow their assigns after mount; a `<.control_button>` stays inside its `<.control_group>`, and `orientation=\"horizontal\"` lays the group out in a row."
 msgstr "Los componentes de control y `zoom_range` siguen sus assigns después del montaje; un `<.control_button>` se queda dentro de su `<.control_group>`, y `orientation=\"horizontal\"` dispone el grupo en una fila."
@@ -1361,7 +1351,7 @@ msgstr "Los componentes de control y `zoom_range` siguen sus assigns después de
 msgid "The demo itself runs MaplibreX %{hex}, the latest release on Hex."
 msgstr "La propia demo ejecuta MaplibreX %{hex}, la última versión publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:590
+#: lib/maplibrex_demo_web/catalogue.ex:580
 #, elixir-autogen, elixir-format
 msgid "The map uses the configured defaults, turns on debug logging with `debug={true}`, and applies changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` and `attribution_control` after mount."
 msgstr "El mapa usa los valores por defecto configurados, activa los registros de depuración con `debug={true}` y aplica los cambios en `bounds`, `max_bounds`, los límites de zoom e inclinación, `interactive` y `attribution_control` después del montaje."
@@ -1371,17 +1361,17 @@ msgstr "El mapa usa los valores por defecto configurados, activa los registros d
 msgid "What does not fully work yet in MaplibreX %{version}, the latest release on Hex, which this demo runs. Every status that is not stable links to the library issue that explains it."
 msgstr "Lo que aún no funciona del todo en MaplibreX %{version}, la última versión publicada en Hex, que es la que ejecuta esta demo. Cada estado que no es estable enlaza a la incidencia de la librería que lo explica."
 
-#: lib/maplibrex_demo_web/catalogue.ex:632
+#: lib/maplibrex_demo_web/catalogue.ex:622
 #, elixir-autogen, elixir-format
 msgid "`<.custom_layer>` follows changes to its uniforms and other attributes after mount, and goes back above the basemap after a change of map style."
 msgstr "`<.custom_layer>` sigue los cambios en sus uniforms y en sus demás atributos después del montaje, y vuelve a quedar sobre el mapa base tras un cambio de estilo del mapa."
 
-#: lib/maplibrex_demo_web/catalogue.ex:618
+#: lib/maplibrex_demo_web/catalogue.ex:608
 #, elixir-autogen, elixir-format
 msgid "`<.terrain_control enabled={true}>` works at mount and turns its terrain off when removed; `show_user_heading={false}` on `<.geolocate_control>` no longer hides the location dot, and `geolocate:user_location_updated` reports the user's position."
 msgstr "`<.terrain_control enabled={true}>` funciona al montarse y desactiva su terreno al quitarlo; `show_user_heading={false}` en `<.geolocate_control>` ya no oculta el punto de ubicación, y `geolocate:user_location_updated` informa de la posición del usuario."
 
-#: lib/maplibrex_demo_web/catalogue.ex:625
+#: lib/maplibrex_demo_web/catalogue.ex:615
 #, elixir-autogen, elixir-format
 msgid "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
 msgstr "`before_id` en `<.deckgl_layer>` y `tms` en `<.raster_tile_source>` tienen efecto."
@@ -1391,7 +1381,7 @@ msgstr "`before_id` en `<.deckgl_layer>` y `tms` en `<.raster_tile_source>` tien
 msgid "It adds a layer type that MapLibre does not have, so no sky appears. The fix, planned for 0.4.0, changes its attributes."
 msgstr "Añade un tipo de capa que MapLibre no tiene, así que no aparece ningún cielo. La corrección, prevista para la 0.4.0, cambia sus atributos."
 
-#: lib/maplibrex_demo_web/catalogue.ex:351
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:94
 #, elixir-autogen, elixir-format
-msgid "Needs maplibre-gl 5; support for version 6 is planned for 0.4.0."
-msgstr "Necesita maplibre-gl 5; el soporte de la versión 6 está previsto para la 0.4.0."
+msgid "deck.gl is loaded the first time a layer mounts. It draws with @deck.gl/maplibre, on this demo's maplibre-gl 6."
+msgstr "deck.gl se carga la primera vez que se monta una capa. Dibuja con @deck.gl/maplibre, sobre el maplibre-gl 6 de esta demo."

@@ -64,11 +64,12 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert deck_configs(mount_scenario(conn)) == deck_configs(mount_scenario(conn))
   end
 
-  test "labels its data as sample data and says it needs maplibre-gl 5", %{conn: conn} do
+  test "labels its data as sample data and says what deck.gl draws with", %{conn: conn} do
     view = mount_scenario(conn)
 
     assert has_element?(view, "#scenario-deckgl-sample-data")
-    assert has_element?(view, "#scenario-deckgl-requirement", "maplibre-gl 5")
+    assert has_element?(view, "#scenario-deckgl-requirement", "@deck.gl/maplibre")
+    assert has_element?(view, "#scenario-deckgl-requirement", "maplibre-gl 6")
   end
 
   test "deckgl:click describes the clicked object", %{conn: conn} do
