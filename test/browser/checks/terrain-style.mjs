@@ -1136,7 +1136,9 @@ checks.globe = async () => {
     note(`zoom ${c.zoom}; map:moved ${json(m)}; @zoom ${await text(page, "#assign-zoom")}`)
     expect(c.zoom === 11 && m.length >= 1 && m.at(-1).zoom === 11 && (await text(page, "#assign-zoom")) === "11", json({zoom: c.zoom, m}))
   })
-  await step("globe #74: max_zoom 6 at zoom 11 zooms out at once, with map:moved and map:zoom_changed", async () => {
+  // The map example names map:moved, map:clicked and map:error in its
+  // `events`: since MaplibreX 0.4.0 (#45) it pushes no map:zoom_changed.
+  await step("globe #74: max_zoom 6 at zoom 11 zooms out at once, with map:moved", async () => {
     const t0 = Date.now()
     await watchMoves(page)
     await slide(page, "#example-limits input[name=max_zoom]", 6)
@@ -1147,7 +1149,7 @@ checks.globe = async () => {
     const sent = p.sent.filter(s => s.t >= t0 && /^map:(moved|zoom_changed)$/.test(s.event)).map(s => `${s.event} ${json(s.value)}`)
     note(`max ${c.max}, zoom ${c.zoom}; in range ${into ? (into.t - r.config[0]).toFixed(1) : "-"} ms after the data-config changed, ${r.moves.length} move event(s); pushed ${json(sent)}; @zoom ${await text(page, "#assign-zoom")}`)
     expect(c.max === 6 && into && into.t - r.config[0] < 100 && r.moves.length <= 2, json({c, moves: r.moves.length}))
-    expect(sent.some(s => s.startsWith("map:moved")) && sent.some(s => s.startsWith("map:zoom_changed")), json(sent))
+    expect(sent.some(s => s.startsWith("map:moved")) && !sent.some(s => s.startsWith("map:zoom_changed")), json(sent))
   })
   // Back at Nairobi, zoom 11, max_zoom 22. The last move's map:moved (150 ms
   // after it ends) reaches the server first: otherwise the server still has
