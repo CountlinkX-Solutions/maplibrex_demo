@@ -924,7 +924,7 @@ msgstr ""
 msgid "Sample data: a synthetic grid of 225 blocks with generated heights and types, placed over lower Manhattan for scale. They are not the real buildings. Click one."
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:93
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "Sample data: connections between twenty US cities, and points generated for the demo. None of it is real. Click an arc, a hexagon or a point."
 msgstr ""
@@ -947,11 +947,6 @@ msgstr ""
 #: lib/maplibrex_demo_web/live/scenario_live.ex:75
 #, elixir-autogen, elixir-format
 msgid "What it depends on"
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:515
-#, elixir-autogen, elixir-format
-msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, one at a time, with clicks coming back to the server."
 msgstr ""
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:114
@@ -1373,7 +1368,7 @@ msgstr ""
 msgid "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:98
+#: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "deck.gl is loaded the first time a layer mounts. It draws with @deck.gl/maplibre, on this demo's maplibre-gl 6."
 msgstr ""
@@ -1396,4 +1391,9 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/sky_example.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "The sky is drawn above the horizon only: lower the pitch below about 69 degrees and it goes out of view. The fog shows over the terrain."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:515
+#, elixir-autogen, elixir-format
+msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, alone or together, with each click coming back to the server from the layer clicked."
 msgstr ""

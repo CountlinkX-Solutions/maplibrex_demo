@@ -1,8 +1,9 @@
 defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   @moduledoc """
   deck.gl layers: an arc, a hexagon and a scatterplot layer drawn over the
-  map by `<.deckgl_layer>`, one at a time, with a click on an object coming
-  back as `deckgl:click`.
+  map by `<.deckgl_layer>`, each turned on and off with `:if`, so that
+  several are drawn at once, the arcs over the others. A click on an object
+  comes back as `deckgl:click` from the component whose layer it is.
 
   deck.gl is loaded the first time a layer mounts, and draws with
   `MapLibreOverlay` from `@deck.gl/maplibre` (deck.gl 9.4), on the demo's
@@ -21,7 +22,9 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   # and reports each map event to the page.
   on_mount MaplibrexDemoWeb.Examples.Plumbing
 
-  @layers [{"arcs", "ArcLayer"}, {"hexagons", "HexagonLayer"}, {"scatter", "ScatterplotLayer"}]
+  # In the order of the components in the template, which is the order
+  # deck.gl draws them in: the arcs last, over the others.
+  @layers [{"hexagons", "HexagonLayer"}, {"scatter", "ScatterplotLayer"}, {"arcs", "ArcLayer"}]
 
   @cities [
     {"New York", [-74.0, 40.7]},
@@ -63,40 +66,51 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
 
     {:ok,
      assign(socket,
-       layer: "arcs",
+       shown: MapSet.new(["arcs"]),
+       loaded: MapSet.new(),
        routes: routes,
        events: events,
        points: points,
-       status: "loading",
+       error: false,
        selected: nil,
+       clicked_layer: nil,
        map_error: nil
      )}
   end
 
-  # Driven from the server: :if shows one layer at a time.
+  # Driven from the server: a button turns its layer on or off, with :if.
 
   @impl true
   def handle_event("layer", %{"layer" => layer}, socket) do
     if List.keymember?(@layers, layer, 0) do
-      {:noreply, assign(socket, layer: layer, status: "loading", selected: nil)}
+      %{shown: shown, loaded: loaded} = socket.assigns
+
+      # A layer turned on again is a new component, which reports again.
+      {shown, loaded} =
+        if layer in shown,
+          do: {MapSet.delete(shown, layer), MapSet.delete(loaded, layer)},
+          else: {MapSet.put(shown, layer), loaded}
+
+      {:noreply, assign(socket, shown: shown, loaded: loaded)}
     else
       {:noreply, socket}
     end
   end
 
-  # Events from deck.gl: the layer has loaded, an object was clicked, or the
-  # layer failed (for example without @deck.gl/maplibre installed).
+  # Events from deck.gl, each from the component of the layer concerned: it
+  # has loaded, an object of it was clicked, or it failed (for example
+  # without @deck.gl/maplibre installed).
 
-  def handle_event("deckgl:layer_loaded", _payload, socket) do
-    {:noreply, assign(socket, :status, "loaded")}
+  def handle_event("deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-" <> layer}, socket) do
+    {:noreply, update(socket, :loaded, &MapSet.put(&1, layer))}
   end
 
-  def handle_event("deckgl:click", %{"object" => object}, socket) do
-    {:noreply, assign(socket, :selected, describe(object))}
+  def handle_event("deckgl:click", %{"object" => object} = payload, socket) do
+    {:noreply, assign(socket, selected: describe(object), clicked_layer: payload["layerId"])}
   end
 
   def handle_event("deckgl:error", %{"error" => message}, socket) do
-    {:noreply, assign(socket, status: "error", map_error: message)}
+    {:noreply, assign(socket, error: true, map_error: message)}
   end
 
   def handle_event("map:error", %{"error" => message}, socket) do
@@ -109,11 +123,32 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   defp describe(_object), do: "—"
 
   defp layers, do: @layers
-  defp layer_type(layer), do: layer |> then(&List.keyfind(@layers, &1, 0)) |> elem(1)
 
-  defp records(%{layer: "arcs", routes: routes}), do: length(routes)
-  defp records(%{layer: "hexagons", events: events}), do: length(events)
-  defp records(%{layer: "scatter", points: points}), do: length(points)
+  # The layers on the map, in the order they are drawn.
+  defp layer_types(shown) do
+    case for({layer, type} <- @layers, layer in shown, do: type) do
+      [] -> "—"
+      types -> Enum.join(types, ", ")
+    end
+  end
+
+  defp records(%{shown: shown} = assigns) do
+    Enum.sum(for layer <- shown, do: length(data(layer, assigns)))
+  end
+
+  defp data("arcs", %{routes: routes}), do: routes
+  defp data("hexagons", %{events: events}), do: events
+  defp data("scatter", %{points: points}), do: points
+
+  defp status(%{error: true}), do: "error"
+
+  defp status(%{shown: shown, loaded: loaded}) do
+    cond do
+      MapSet.size(shown) == 0 -> "—"
+      MapSet.subset?(shown, loaded) -> "loaded"
+      true -> "loading"
+    end
+  end
 
   # Sample data, generated with a fixed seed: a quarter of the possible
   # connections between the cities above.
