@@ -1,0 +1,62 @@
+{
+  "wind": {
+    "name": "Wind at 10 m",
+    "file": "wind-10m.png",
+    "width": 360,
+    "height": 179,
+    "bounds": [
+      -179.5,
+      -89.5,
+      180.5,
+      89.5
+    ],
+    "u_range": [
+      -27.13,
+      26.13
+    ],
+    "v_range": [
+      -24.08,
+      22.03
+    ],
+    "units": "m/s",
+    "time": "2026-11-30T00:00:00Z",
+    "source": "NOAA/NCEP Global Forecast System (GFS), 10 m wind, 0.5° grid taken every 1°; republished by PacIOOS",
+    "attribution": "Wind: <a href=\"https://www.nco.ncep.noaa.gov/pmb/products/gfs/\">NOAA/NCEP GFS</a>, via <a href=\"https://www.pacioos.hawaii.edu\">PacIOOS</a>",
+    "license": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies. Neither the data Contributor, University of Hawaii, PacIOOS, NOAA, State of Hawaii nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+    "license_url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/ncep_global/index.html",
+    "dataset": "ncep_global",
+    "dataset_url": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.html",
+    "request": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.csv?ugrd10m%5B(2026-11-30T00:00:00Z)%5D%5B(89):2:(-89)%5D%5B(0):2:(359)%5D,vgrd10m%5B(2026-11-30T00:00:00Z)%5D%5B(89):2:(-89)%5D%5B(0):2:(359)%5D",
+    "retrieved": "2026-11-30T10:33:34Z"
+  },
+  "currents": {
+    "name": "Ocean surface currents",
+    "file": "currents.png",
+    "width": 360,
+    "height": 160,
+    "bounds": [
+      -179.875,
+      -79.875,
+      180.125,
+      80.125
+    ],
+    "u_range": [
+      -4.92,
+      4.74
+    ],
+    "v_range": [
+      -4.38,
+      4.67
+    ],
+    "units": "m/s",
+    "time": "2026-11-28T00:00:00Z",
+    "source": "NOAA NESDIS CoastWatch, sea surface geostrophic currents from satellite altimetry, near real time, daily, 0.25° grid taken every 1°",
+    "attribution": "Currents: data courtesy of <a href=\"https://coastwatch.noaa.gov\">NOAA CoastWatch</a>; Sentinel data courtesy of Copernicus Program; generated using AVISO+ products",
+    "license": "Data courtesy of NOAA; Sentinel data courtesy of Copernicus Program; Generated using AVISO+ products. The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies. Neither the data Contributor, ERD, NOAA, nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+    "license_url": "https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDNRTcurrentsDaily/index.html",
+    "dataset": "noaacwBLENDEDNRTcurrentsDaily",
+    "dataset_url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDNRTcurrentsDaily.html",
+    "request": "https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDNRTcurrentsDaily.csv?u_current%5B(2026-11-28T00:00:00Z)%5D%5B(-79.375):4:(79.625)%5D%5B(-179.375):4:(179.625)%5D,v_current%5B(2026-11-28T00:00:00Z)%5D%5B(-79.375):4:(79.625)%5D%5B(-179.375):4:(179.625)%5D",
+    "retrieved": "2026-11-30T10:33:35Z"
+  }
+}

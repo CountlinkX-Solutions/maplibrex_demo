@@ -59,6 +59,9 @@ defmodule MaplibrexDemo.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.5"},
+      # Only `mix demo.fields` makes HTTP requests, to download the flow
+      # scenario's fields: the app does not start Req.
+      {:req, "~> 0.7", runtime: false},
       maplibrex_dep()
     ]
   end

@@ -17,7 +17,7 @@ defmodule MaplibrexDemoWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts favicon.ico robots.txt)
+  def static_paths, do: ~w(assets fields fonts favicon.ico robots.txt)
 
   def router do
     quote do
