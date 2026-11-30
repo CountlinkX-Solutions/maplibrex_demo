@@ -9,7 +9,7 @@
 // test/browser/output/controls/, and exits non-zero when a check fails.
 // Steps marked (probe) drive a library hook directly, where no example
 // renders the case.
-import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, waitForIdle, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -138,9 +138,14 @@ async function theme(page, mapId, choice) {
   await settle(page, mapId)
 }
 
-// Away to another component page and back, by the sidebar's live links.
+// Away to another component page and back, by the sidebar's live links. The
+// click waits for the map to be idle first: the terrain example under
+// SwiftShader can take seconds a frame while the tiles of a new basemap come
+// in, holding the page's main thread, and a click waits for it (it timed out
+// so on a CI runner, after the theme switch before it).
 async function awayAndBack(page, mapId) {
   const name = new URL(page.url()).pathname.split("/").pop()
+  await waitForIdle(page, mapId)
   await page.click("#sidebar-item-map", {timeout: 15000})
   await page.waitForSelector("#example-map canvas", {timeout: 30000})
   await waitForMap(page, "example-map")
@@ -650,7 +655,13 @@ checks.control = async () => {
 }
 
 // ---------------------------------------------------------------------------
-const bg = (page, selector) => page.$eval(selector, el => getComputedStyle(el).backgroundColor)
+// The element's background once its transitions are over: buttons fade their
+// background over 0.2 s, and a busy page's animation clock can be far behind
+// the wall clock (a CI runner read 99 % of the fade 500 ms after it started).
+const bg = (page, selector) => page.$eval(selector, async el => {
+  await Promise.all(el.getAnimations().map(a => a.finished.catch(() => null)))
+  return getComputedStyle(el).backgroundColor
+})
 
 checks.control_button = async () => {
   const mapId = "example-control-button-map", button = "#example-control-button-tilt-button"
@@ -726,7 +737,7 @@ checks.control_button = async () => {
       document.documentElement.style.removeProperty("--maplibrex-control-active-background")
       return n
     })
-    // Buttons fade their background over 0.2 s: read it once the fade is over.
+    // bg reads the background once the fade is over.
     await page.evaluate(sel => document.querySelector(sel).classList.add("maplibregl-ctrl-active"), button)
     await wait(500)
     const active = await bg(page, button)

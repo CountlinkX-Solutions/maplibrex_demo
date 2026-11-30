@@ -126,6 +126,8 @@ const open = await page.evaluate(id => window.__liveHook(id)._maplibrex_popup.po
 
 `window.__liveMap(el)` and `window.__liveHook(el)` take the element or its id
 and throw, saying what is missing, instead of returning `undefined`.
+`waitForIdle(page, id)` waits until the map has nothing left to load or draw,
+before a click on a page that a slow frame would hold up.
 
 A step that tells motion from its absence should not count frames in a fixed
 time: a CI runner draws the 3D terrain at a frame every few seconds. Wait
