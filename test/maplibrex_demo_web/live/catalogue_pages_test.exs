@@ -252,11 +252,12 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       refute has_element?(view, "#component-issues")
     end
 
-    test "explains a planned status and links its issue", %{conn: conn} do
+    test "shows sky as stable, with no issue, now that it sets MapLibre's sky",
+         %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components/sky")
 
-      assert has_element?(view, ~s(#component-status[data-status="planned"]))
-      assert has_element?(view, ~s(#component-issues a[href$="/issues/14"]))
+      assert has_element?(view, ~s(#component-status[data-status="stable"]))
+      refute has_element?(view, "#component-issues")
     end
 
     test "links the previous and next components", %{conn: conn} do
@@ -317,13 +318,12 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       end
     end
 
-    test "groups the items by family", %{conn: conn} do
+    test "says so when no component is limited or planned", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/roadmap")
 
-      assert has_element?(view, "#roadmap-family-three_d #roadmap-item-sky")
-      refute has_element?(view, "#roadmap-family-advanced")
+      assert has_element?(view, "#roadmap-none")
       # A family whose components are all stable has no group.
-      refute has_element?(view, "#roadmap-family-layers")
+      refute has_element?(view, "[id^=roadmap-family-]")
     end
 
     test "shows what the release published on Hex fixes, with its issues", %{conn: conn} do

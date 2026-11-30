@@ -12,15 +12,15 @@ It runs locally; there is no public deployment.
 
 ## Coverage
 
-At the time of writing (MaplibreX 0.3.0, the release on Hex), the catalogue
-lists all 32 components of `MaplibreX.Components`:
+At the time of writing (MaplibreX 0.4.0, from the library's main branch), the
+catalogue lists all 32 components of `MaplibreX.Components`:
 
-- 27 have an interactive example of their own.
+- 28 have an interactive example of their own.
 - `deckgl_layer` and `custom_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
-- `sky` (planned, #14) and `video_source` (no openly licensed video lines up
-  with four points on a map) have no running example.
-- Statuses: 30 stable, 1 limited, 1 planned.
+- `video_source` has no running example: no openly licensed video lines up
+  with four points on a map.
+- Statuses: 32 stable, 0 limited, 0 planned.
 
 These numbers are computed from the catalogue, and the app shows the current
 ones on `/` and `/roadmap`; trust the app over this list.

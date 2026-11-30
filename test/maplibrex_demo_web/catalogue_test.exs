@@ -66,16 +66,15 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     # Statuses on MaplibreX 0.4.0, which the demo runs from the library's main
     # branch until it is on Hex, derived from the library's open issues.
     test "records the statuses the library's open issues justify" do
-      assert %{status: :planned, issues: [%{number: 14}]} = Catalogue.fetch!(:sky)
-
       for component <- Catalogue.components() do
-        refute component.status == :limited, "#{component.name} is limited"
+        assert component.status == :stable, "#{component.name} is #{component.status}"
       end
     end
 
     # #11: deck.gl draws with @deck.gl/maplibre, on maplibre-gl 5 and 6.
+    # #14: the sky is MapLibre's, set with map.setSky().
     test "marks stable what 0.4.0 fixed and no open issue limits" do
-      for name <- [:deckgl_layer] do
+      for name <- [:deckgl_layer, :sky] do
         assert %{status: :stable, issues: []} = Catalogue.fetch!(name)
       end
     end
@@ -109,7 +108,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
         [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] ++
           [28, 29, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 56, 57, 58, 59] ++
           [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91] ++
-          [11, 45, 94]
+          [11, 14, 45, 94]
 
       for component <- Catalogue.components(), %{number: number} <- component.issues do
         refute number in closed, "#{component.name} cites closed issue ##{number}"
@@ -216,7 +215,6 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       counts = Catalogue.status_counts()
 
       assert counts.stable + counts.limited + counts.planned == 32
-      assert counts.planned >= 1
     end
   end
 

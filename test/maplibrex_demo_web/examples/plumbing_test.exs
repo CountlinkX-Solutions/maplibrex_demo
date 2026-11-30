@@ -46,7 +46,7 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
   end
 
   test "there is an example or scenario for every theme check" do
-    assert length(modules()) == 32
+    assert length(modules()) == 33
     assert Enum.all?(@one_style, &(&1 in modules()))
   end
 
