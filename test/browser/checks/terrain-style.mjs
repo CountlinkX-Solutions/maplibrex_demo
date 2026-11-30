@@ -269,6 +269,34 @@ async function passive(page, mapId, kind, gap = 300) {
 // How many frames the map draws by itself in `span` ms.
 const renders = (page, mapId, span = 1000) => mapEval(page, mapId, `let n = 0; const f = () => n++; map.on("render", f)
   return new Promise(r => setTimeout(() => { map.off("render", f); r(n) }, arg))`, span)
+// Whether the map draws on its own, as continuous repaint makes it: once it
+// has nothing left to load and is not moving (a frame drawn with
+// map.loaded()), `n` more frames come, the last `span` ms or more after that
+// frame. Without continuous repaint a loaded map draws only while symbols
+// fade in or a paint transition runs (300 ms in MapLibre), then goes idle,
+// so it cannot pass, on a fast machine or a slow one. Waits up to `timeout`
+// ms: SwiftShader can take seconds a frame for the 3D terrain on a runner.
+const drawsOnItsOwn = (page, mapId, {n = 3, span = 1000, timeout = 90000} = {}) => mapEval(page, mapId, `
+  const {n, span, timeout} = arg
+  return new Promise(resolve => {
+    const t0 = performance.now()
+    let from = null
+    const after = []
+    const done = ok => {
+      clearTimeout(timer)
+      map.off("render", onRender)
+      resolve({ok, frames: after.length, span: from !== null && after.length ? Math.round(after.at(-1) - from) : null,
+        loadedAt: from === null ? null : Math.round(from - t0), waited: Math.round(performance.now() - t0)})
+    }
+    const onRender = () => {
+      const t = performance.now()
+      if (from === null) { if (map.loaded() && !map.isMoving()) from = t; return }
+      after.push(t)
+      if (after.length >= n && t - from >= span) done(true)
+    }
+    const timer = setTimeout(() => done(false), timeout)
+    map.on("render", onRender)
+  })`, {n, span, timeout})
 const order = (page, mapId) => mapEval(page, mapId, "return map.getLayersOrder()")
 
 // Which style the map has: its name, or (OpenFreeMap's styles have none) the
@@ -638,16 +666,17 @@ checks.own_repaint = async () => {
     await step(`own repaint #78: map.repaint = true set by the page, theme switch to ${choice} with terrain on: nothing thrown or warned; repaint off during the change, true after, frames drawn again`, async () => {
       const s = await switchTheme(p, choice)
       const repaint = await mapEval(page, MAP_T, "return map.repaint")
-      const drawing = await renders(page, MAP_T, 2000)
-      note(`rebuilt ${s.rebuilt}; repaint changes ${json(s.repaint)}, now ${repaint}; ${drawing} frames drawn in the next 2 s; setTerrain ${json(s.setTerrain)}`)
+      const drawing = await drawsOnItsOwn(page, MAP_T)
+      note(`rebuilt ${s.rebuilt}; repaint changes ${json(s.repaint)}, now ${repaint}; drawn on its own: ${json(drawing)} (ms from the check); setTerrain ${json(s.setTerrain)}`)
       expect(s.errors.length === 0 && quiet(s).length === 0, json([...s.errors, ...s.warnings]))
       expect(!s.rebuilt, "rebuilt")
       expect(s.repaint.length === 2 && s.repaint[0].startsWith("false") && s.repaint[1].startsWith("true"), json(s.repaint))
-      // Drawn on its own, as it draws none with repaint false (`still`). The
-      // rate is lower after a switch: SwiftShader draws this map far slower
-      // once it has had the dark basemap with terrain, by the library's path
-      // and by map.setStyle alike (see the report).
-      expect(repaint === true && drawing >= 3, `repaint ${repaint}, ${drawing} frames`)
+      // Drawn on its own, as it draws none with repaint false (`still`): frames
+      // keep coming once everything has loaded. However slowly: SwiftShader
+      // draws this map far slower once it has had the dark basemap with
+      // terrain, by the library's path and by map.setStyle alike (see the
+      // report), seconds a frame on a CI runner.
+      expect(repaint === true && drawing.ok, `repaint ${repaint}, drawn on its own ${json(drawing)}`)
     })
   }
   await mapEval(page, MAP_T, "map.repaint = false; return true")
@@ -1048,7 +1077,7 @@ async function rest(page, what, test, timeout = 30000) {
 }
 const moved = (p, t0) => p.sent.filter(s => s.event === "map:moved" && s.t >= t0).map(s => s.value)
 // Records on the page's clock when the map element's data-config changes,
-// and every move of the map since (zoom, whether it moves).
+// and every move of the map since (its zoom and centre).
 const watchMoves = page => mapEval(page, MAP_G, `
   const r = window.__moves = {config: [], moves: [], starts: [], ends: []}
   const el = map.getContainer()
@@ -1057,7 +1086,7 @@ const watchMoves = page => mapEval(page, MAP_G, `
   window.__movesObserver.observe(el, {attributes: true, attributeFilter: ["data-config"]})
   if (!window.__movesListening) {
     window.__movesListening = true
-    map.on("move", () => window.__moves.moves.push({t: performance.now(), zoom: map.getZoom()}))
+    map.on("move", () => window.__moves.moves.push({t: performance.now(), zoom: map.getZoom(), center: map.getCenter().toArray()}))
     map.on("movestart", () => window.__moves.starts.push(performance.now()))
     map.on("moveend", () => window.__moves.ends.push(performance.now()))
   }
@@ -1120,9 +1149,15 @@ checks.globe = async () => {
       const r = await moves(page)
       const change = r.config[0]
       const movingAfter = r.moves.filter(m => m.t > change).length
+      // Cut at the change, the flight would end there, short of 2000 ms, and
+      // draw nothing more on the way: it goes on to its own end, with the
+      // camera still on its way (not yet where it lands) in frames after the
+      // change.
+      const landed = m => near(m.zoom, c.zoom, 1e-6) && near(m.center[0], c.center[0], 1e-6) && near(m.center[1], c.center[1], 1e-6)
+      const onTheWay = r.moves.filter(m => m.t > change && !landed(m)).length
       const span = r.ends.at(-1) - r.starts[0]
-      note(`flight ${ms(span)} ms; data-config changed ${ms(change - r.starts[0])} ms into it, ${movingAfter} move events after; landed ${json(c)}`)
-      expect(movingAfter > 5 && span > 1800, json({span, movingAfter}))
+      note(`flight ${ms(span)} ms; data-config changed ${ms(change - r.starts[0])} ms into it, ${movingAfter} move events after, ${onTheWay} of them on the way; landed ${json(c)}`)
+      expect(onTheWay >= 2 && span > 1800, json({span, movingAfter, onTheWay}))
       expect(atPlace(c, MADRID), `centre ${json(c.center)}`)
       expect(max === 6 ? c.zoom <= 6.0001 : near(c.zoom, 11, 1e-6), `zoom ${c.zoom}, max ${c.max}`)
     })
