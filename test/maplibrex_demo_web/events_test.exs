@@ -113,6 +113,10 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-raster-tiles-layer" => []
     },
     Examples.ScaleControlExample => %{"example-scale-map" => @moved},
+    Examples.SkyExample => %{
+      "example-sky-map" => @moved,
+      "sky-example-sky-map" => ["sky:enabled", "sky:disabled"]
+    },
     Examples.SymbolLayerExample => %{
       "example-symbol-map" => @map_error,
       "example-symbol-osm" => @source_error,

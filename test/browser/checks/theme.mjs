@@ -2,8 +2,8 @@
 //   1. loaded in the system's dark scheme, the map starts on a dark basemap and
 //      no light style is ever requested (no flash of the light basemap);
 //   2. the theme switch's "light" moves it to a light basemap, and "dark" back,
-//      while the example's own layers, sources, terrain, markers, popups and
-//      controls stay on the map.
+//      while the example's own layers, sources, terrain, sky, markers, popups
+//      and controls stay on the map.
 // Pages listed in ONE_STYLE keep their style in both themes.
 //   node test/browser/checks/theme.mjs [path ...]
 import {base, launchBrowser, pass, fail, wait, waitForMap, finish} from "../support/harness.mjs"
@@ -12,7 +12,7 @@ const examples = ["map", "marker", "popup", "geojson_layer", "circle_layer", "li
   "symbol_layer", "heatmap_layer", "fill_extrusion_layer", "background_layer", "raster_layer",
   "hillshade_layer", "vector_tile_source", "raster_tile_source", "raster_dem_source", "image_source",
   "navigation_control", "scale_control", "attribution_control", "fullscreen_control",
-  "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain"]
+  "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain", "sky"]
 const scenarios = ["terrain_3d", "heatmap", "buildings", "particles", "deckgl"]
 const ONE_STYLE = ["/components/background_layer", "/components/raster_tile_source",
   "/scenarios/heatmap", "/scenarios/particles", "/scenarios/deckgl"]
@@ -45,6 +45,8 @@ const read = (page, mapId) => page.evaluate(mapId => {
     layers: style.layers.filter(l => own(l.id)).map(l => l.id).sort(),
     sources: Object.keys(style.sources).filter(own).sort(),
     terrain: map.getTerrain() ? map.getTerrain().source : null,
+    // The sky is a property of the style: <.sky> sets it again after a change.
+    sky: map.getSky() ? map.getSky()["sky-color"] || null : null,
     markers: el.querySelectorAll(".maplibregl-marker").length,
     popups: el.querySelectorAll(".maplibregl-popup").length,
     controls: el.querySelectorAll(".maplibregl-ctrl").length,
@@ -99,14 +101,14 @@ for (const path of paths) {
     if (!oneStyle && !DARK.test(back.configStyle)) fail(path, `back to dark: style ${back.configStyle}`)
     if (back.background !== dark.background) fail(path, `back to dark: background ${back.background} != ${dark.background}`)
 
-    for (const key of ["layers", "sources", "terrain", "markers", "popups", "controls"]) {
+    for (const key of ["layers", "sources", "terrain", "sky", "markers", "popups", "controls"]) {
       if (!same(dark[key], light[key]) || !same(dark[key], back[key])) {
         fail(path, `${key} changed: ${JSON.stringify(dark[key])} -> ${JSON.stringify(light[key])} -> ${JSON.stringify(back[key])}`)
       }
     }
 
     pass(`${path}: ${styleName(dark.configStyle)} (${dark.background}) -> ${styleName(light.configStyle)} (${light.background}) -> ${styleName(back.configStyle)}; ` +
-      `${dark.layers.length} layers, ${dark.sources.length} sources, terrain ${dark.terrain}, ${dark.markers} markers, ${dark.popups} popups, ${dark.controls} controls` +
+      `${dark.layers.length} layers, ${dark.sources.length} sources, terrain ${dark.terrain}, sky ${dark.sky}, ${dark.markers} markers, ${dark.popups} popups, ${dark.controls} controls` +
       (errors.length ? `; errors: ${errors.join(" | ")}` : ""))
   } catch (e) {
     fail(path, e.message.split("\n")[0])

@@ -72,6 +72,9 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         <h2 id="roadmap-components-heading" class="text-heading font-black">
           {gettext("Limited and planned components")}
         </h2>
+        <p :if={@families == []} id="roadmap-none" class="mt-2 max-w-measure text-body text-ink-muted">
+          {gettext("None: every component works as documented in the version this demo runs.")}
+        </p>
 
         <section
           :for={family <- @families}

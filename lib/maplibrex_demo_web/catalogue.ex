@@ -325,16 +325,12 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :sky,
         family: :three_d,
         module: Lib.Sky,
-        summary: gettext("Meant to add an atmospheric sky to 3D views; it cannot render yet."),
-        status: :planned,
-        issues: [
-          issue(
-            14,
-            gettext(
-              "It adds a layer type that MapLibre does not have, so no sky appears. The fix, planned for 0.4.0, changes its attributes."
-            )
-          )
-        ]
+        example: MaplibrexDemoWeb.Examples.SkyExample,
+        summary:
+          gettext(
+            "MapLibre's sky above the horizon of a pitched map, with fog over 3D terrain and an atmosphere around a globe."
+          ),
+        status: :stable
       },
 
       # Advanced
@@ -686,8 +682,6 @@ defmodule MaplibrexDemoWeb.Catalogue do
   @doc "The URL of the library's open issue list."
   @spec issues_url() :: String.t()
   def issues_url, do: @issues_url
-
-  defp issue(number, note), do: %{number: number, note: note}
 
   defp count_statuses(components) do
     base = %{stable: 0, limited: 0, planned: 0}

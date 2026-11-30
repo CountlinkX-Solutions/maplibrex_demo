@@ -5,7 +5,7 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/maplibrex_demo_web/catalogue.ex:388
+#: lib/maplibrex_demo_web/catalogue.ex:384
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Avanzado"
@@ -26,7 +26,7 @@ msgstr "Componentes"
 msgid "High"
 msgstr "Alta"
 
-#: lib/maplibrex_demo_web/catalogue.ex:384
+#: lib/maplibrex_demo_web/catalogue.ex:380
 #, elixir-autogen, elixir-format
 msgid "Layers"
 msgstr "Capas"
@@ -54,7 +54,7 @@ msgid_plural "%{count} components"
 msgstr[0] "1 componente"
 msgstr[1] "%{count} componentes"
 
-#: lib/maplibrex_demo_web/catalogue.ex:387
+#: lib/maplibrex_demo_web/catalogue.ex:383
 #, elixir-autogen, elixir-format
 msgid "3D"
 msgstr "3D"
@@ -79,7 +79,7 @@ msgstr "Un botón que muestra el mapa a pantalla completa."
 msgid "A button that turns 3D terrain on and off."
 msgstr "Un botón que activa y desactiva el terreno 3D."
 
-#: lib/maplibrex_demo_web/catalogue.ex:356
+#: lib/maplibrex_demo_web/catalogue.ex:352
 #, elixir-autogen, elixir-format
 msgid "A custom WebGL layer drawn with your own GLSL shaders or a built-in preset."
 msgstr "Una capa WebGL personalizada, dibujada con tus propios shaders GLSL o con un preset incluido."
@@ -145,7 +145,7 @@ msgstr "Añade teselas vectoriales, desde una URL TileJSON o una plantilla de te
 msgid "All families"
 msgstr "Todas las familias"
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:151
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:154
 #, elixir-autogen, elixir-format
 msgid "All open issues of the library"
 msgstr "Todas las incidencias abiertas de la librería"
@@ -176,7 +176,7 @@ msgstr "Ver los componentes"
 msgid "Buenos Aires"
 msgstr "Buenos Aires"
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:217
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:220
 #, elixir-autogen, elixir-format
 msgid "Cannot be used yet; its issue tracks the fix."
 msgstr "Aún no se puede usar; su incidencia sigue la corrección."
@@ -207,7 +207,7 @@ msgstr "Componentes por familia"
 msgid "Connection lost"
 msgstr "Conexión perdida"
 
-#: lib/maplibrex_demo_web/catalogue.ex:386
+#: lib/maplibrex_demo_web/catalogue.ex:382
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr "Controles"
@@ -329,7 +329,7 @@ msgid "Limited"
 msgstr "Limitado"
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:73
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:164
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:167
 #, elixir-autogen, elixir-format
 msgid "Limited and planned components"
 msgstr "Componentes limitados y planificados"
@@ -344,7 +344,7 @@ msgstr "Cargando el mapa"
 msgid "Madrid"
 msgstr "Madrid"
 
-#: lib/maplibrex_demo_web/catalogue.ex:382
+#: lib/maplibrex_demo_web/catalogue.ex:378
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr "Mapa"
@@ -359,15 +359,10 @@ msgstr "MapLibre GL JS como componentes declarativos de Phoenix LiveView. El map
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6, except deckgl_layer, which needs 5."
 msgstr "MaplibreX no incluye MapLibre GL JS; tu aplicación decide su versión. MaplibreX admite maplibre-gl 5 y 6, salvo deckgl_layer, que necesita la 5."
 
-#: lib/maplibrex_demo_web/catalogue.ex:383
+#: lib/maplibrex_demo_web/catalogue.ex:379
 #, elixir-autogen, elixir-format
 msgid "Markers & popups"
 msgstr "Marcadores y popups"
-
-#: lib/maplibrex_demo_web/catalogue.ex:328
-#, elixir-autogen, elixir-format
-msgid "Meant to add an atmospheric sky to 3D views; it cannot render yet."
-msgstr "Pensado para añadir un cielo atmosférico a las vistas 3D; todavía no puede renderizarse."
 
 #: lib/maplibrex_demo_web/examples/map_example.ex:174
 #, elixir-autogen, elixir-format
@@ -495,7 +490,7 @@ msgstr "Registra los hooks"
 msgid "Renders 3D terrain from a raster DEM source, with adjustable exaggeration."
 msgstr "Renderiza terreno 3D a partir de una fuente DEM ráster, con exageración ajustable."
 
-#: lib/maplibrex_demo_web/catalogue.ex:346
+#: lib/maplibrex_demo_web/catalogue.ex:342
 #, elixir-autogen, elixir-format
 msgid "Renders a deck.gl layer over the map; deck.gl is loaded the first time one mounts."
 msgstr "Renderiza una capa de deck.gl sobre el mapa; deck.gl se carga la primera vez que se monta una."
@@ -574,6 +569,7 @@ msgstr "Ver sus atributos"
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:73
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:30
 #: lib/maplibrex_demo_web/examples/scale_control_example.html.heex:52
+#: lib/maplibrex_demo_web/examples/sky_example.html.heex:55
 #: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:46
 #: lib/maplibrex_demo_web/examples/terrain_example.html.heex:50
 #: lib/maplibrex_demo_web/examples/vector_tile_source_example.html.heex:50
@@ -625,7 +621,7 @@ msgstr "Saltar al contenido"
 msgid "Slots"
 msgstr "Slots"
 
-#: lib/maplibrex_demo_web/catalogue.ex:385
+#: lib/maplibrex_demo_web/catalogue.ex:381
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr "Fuentes"
@@ -636,7 +632,7 @@ msgid "Stable"
 msgstr "Estable"
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:52
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:163
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:166
 #, elixir-autogen, elixir-format
 msgid "Statuses"
 msgstr "Estados"
@@ -741,7 +737,7 @@ msgstr "Usa"
 msgid "Version of the MaplibreX library this demo runs"
 msgstr "Versión de la librería MaplibreX que ejecuta esta demo"
 
-#: lib/maplibrex_demo_web/catalogue.ex:505
+#: lib/maplibrex_demo_web/catalogue.ex:501
 #, elixir-autogen, elixir-format
 msgid "WebGL particles"
 msgstr "Partículas WebGL"
@@ -762,12 +758,12 @@ msgstr "Por qué está limitado"
 msgid "Why it is planned"
 msgstr "Por qué está planificado"
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:212
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Works as documented."
 msgstr "Funciona como está documentado."
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:215
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Works, but an open issue documents a part of its behaviour that does not."
 msgstr "Funciona, pero una incidencia abierta documenta una parte de su comportamiento que no."
@@ -777,7 +773,7 @@ msgstr "Funciona, pero una incidencia abierta documenta una parte de su comporta
 msgid "Zoom buttons and a compass."
 msgstr "Botones de zoom y una brújula."
 
-#: lib/maplibrex_demo_web/catalogue.ex:517
+#: lib/maplibrex_demo_web/catalogue.ex:513
 #, elixir-autogen, elixir-format
 msgid "deck.gl layers"
 msgstr "Capas de deck.gl"
@@ -802,12 +798,12 @@ msgstr "ninguno"
 msgid "required"
 msgstr "obligatorio"
 
-#: lib/maplibrex_demo_web/catalogue.ex:507
+#: lib/maplibrex_demo_web/catalogue.ex:503
 #, elixir-autogen, elixir-format
 msgid "1,000 particles drawn by a custom WebGL layer with its own shaders, whose colour, speed, turbulence and direction are uniforms set from the server."
 msgstr "1.000 partículas dibujadas por una capa WebGL propia con sus propios shaders, cuyo color, velocidad, turbulencia y dirección son uniforms que fija el servidor."
 
-#: lib/maplibrex_demo_web/catalogue.ex:463
+#: lib/maplibrex_demo_web/catalogue.ex:459
 #, elixir-autogen, elixir-format
 msgid "3D terrain flight"
 msgstr "Vuelo sobre terreno 3D"
@@ -817,7 +813,7 @@ msgstr "Vuelo sobre terreno 3D"
 msgid "A scenario combines several components into one working map, with the code that produces it."
 msgstr "Un escenario combina varios componentes en un mapa que funciona, junto con el código que lo produce."
 
-#: lib/maplibrex_demo_web/catalogue.ex:495
+#: lib/maplibrex_demo_web/catalogue.ex:491
 #, elixir-autogen, elixir-format
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
@@ -857,17 +853,17 @@ msgstr "Dolomitas"
 msgid "Drag me to a new place."
 msgstr "Arrástrame a otro sitio."
 
-#: lib/maplibrex_demo_web/catalogue.ex:481
+#: lib/maplibrex_demo_web/catalogue.ex:477
 #, elixir-autogen, elixir-format
 msgid "Earthquake-style heatmap"
 msgstr "Mapa de calor de sismos simulados"
 
-#: lib/maplibrex_demo_web/catalogue.ex:493
+#: lib/maplibrex_demo_web/catalogue.ex:489
 #, elixir-autogen, elixir-format
 msgid "Extruded buildings"
 msgstr "Edificios extruidos"
 
-#: lib/maplibrex_demo_web/catalogue.ex:465
+#: lib/maplibrex_demo_web/catalogue.ex:461
 #, elixir-autogen, elixir-format
 msgid "Hillshading and 3D terrain from a public elevation service, with the exaggeration set from the server and camera flights between mountain ranges."
 msgstr "Sombreado de relieve y terreno 3D de un servicio público de elevación, con la exageración fijada desde el servidor y vuelos de cámara entre cordilleras."
@@ -932,7 +928,7 @@ msgstr "Datos de ejemplo: conexiones entre veinte ciudades de Estados Unidos y p
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr "Datos de ejemplo: doce puntos colocados en un anillo para este ejemplo. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/catalogue.ex:483
+#: lib/maplibrex_demo_web/catalogue.ex:479
 #, elixir-autogen, elixir-format
 msgid "Sample points around six seismic zones of the United States, drawn as a heatmap whose radius, intensity and opacity are set from the server."
 msgstr "Puntos de ejemplo alrededor de seis zonas sísmicas de Estados Unidos, dibujados como un mapa de calor cuyo radio, intensidad y opacidad fija el servidor."
@@ -947,13 +943,13 @@ msgstr "La vista previa carga los datos del mapa de %{hosts}, así que necesita 
 msgid "What it depends on"
 msgstr "De qué depende"
 
-#: lib/maplibrex_demo_web/catalogue.ex:519
+#: lib/maplibrex_demo_web/catalogue.ex:515
 #, elixir-autogen, elixir-format
 msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, one at a time, with clicks coming back to the server."
 msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el mapa con datos de ejemplo, de una en una, con los clics de vuelta en el servidor."
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:111
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:173
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:114
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Fixed in %{version}"
 msgstr "Corregido en %{version}"
@@ -1199,7 +1195,7 @@ msgstr "La demo usa la rama main de la librería; MaplibreX %{hex}, la última v
 msgid "the roadmap"
 msgstr "la hoja de ruta"
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:197
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:200
 #, elixir-autogen, elixir-format
 msgid "What does not fully work yet in MaplibreX %{version}, which this demo runs from the library's main branch. The latest release on Hex is %{hex}; the fixes it lacks are listed at the end. Every status that is not stable links to the library issue that explains it."
 msgstr "Lo que aún no funciona del todo en MaplibreX %{version}, que esta demo ejecuta desde la rama main de la librería. La última versión publicada en Hex es la %{hex}; las correcciones que le faltan aparecen al final. Cada estado que no es estable enlaza a la incidencia de la librería que lo explica."
@@ -1316,27 +1312,27 @@ msgstr "Pulsa el botón otra vez para dejar de seguirla."
 msgid "The browser shared its position."
 msgstr "El navegador ha compartido su posición."
 
-#: lib/maplibrex_demo_web/catalogue.ex:587
+#: lib/maplibrex_demo_web/catalogue.ex:583
 #, elixir-autogen, elixir-format
 msgid "A marker's popup opens above the marker and can be added, removed or emptied after mount; a popup with the default `anchor` no longer makes MapLibre throw."
 msgstr "El popup de un marcador se abre sobre el marcador y se puede añadir, quitar o vaciar después del montaje; un popup con el `anchor` por defecto ya no hace que MapLibre lance un error."
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:119
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
 msgid "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is merged on the library's main branch but not yet published on Hex."
 msgstr "MaplibreX %{version} hace que los marcadores, los popups, los componentes de control, custom_layer y los atributos del propio mapa sigan sus assigns después del montaje, como lo hacen las capas, las fuentes y el terreno desde la 0.2.0. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:124
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
 msgid "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is published on Hex."
 msgstr "MaplibreX %{version} hace que los marcadores, los popups, los componentes de control, custom_layer y los atributos del propio mapa sigan sus assigns después del montaje, como lo hacen las capas, las fuentes y el terreno desde la 0.2.0. Está publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:594
+#: lib/maplibrex_demo_web/catalogue.ex:590
 #, elixir-autogen, elixir-format
 msgid "The JS commands of `geojson_layer` and `popup` act in the browser instead of pushing an event to the LiveView."
 msgstr "Los comandos JS de `geojson_layer` y `popup` actúan en el navegador en lugar de enviar un evento al LiveView."
 
-#: lib/maplibrex_demo_web/catalogue.ex:601
+#: lib/maplibrex_demo_web/catalogue.ex:597
 #, elixir-autogen, elixir-format
 msgid "The control components and `zoom_range` follow their assigns after mount; a `<.control_button>` stays inside its `<.control_group>`, and `orientation=\"horizontal\"` lays the group out in a row."
 msgstr "Los componentes de control y `zoom_range` siguen sus assigns después del montaje; un `<.control_button>` se queda dentro de su `<.control_group>`, y `orientation=\"horizontal\"` dispone el grupo en una fila."
@@ -1346,35 +1342,30 @@ msgstr "Los componentes de control y `zoom_range` siguen sus assigns después de
 msgid "The demo itself runs MaplibreX %{hex}, the latest release on Hex."
 msgstr "La propia demo ejecuta MaplibreX %{hex}, la última versión publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:580
+#: lib/maplibrex_demo_web/catalogue.ex:576
 #, elixir-autogen, elixir-format
 msgid "The map uses the configured defaults, turns on debug logging with `debug={true}`, and applies changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` and `attribution_control` after mount."
 msgstr "El mapa usa los valores por defecto configurados, activa los registros de depuración con `debug={true}` y aplica los cambios en `bounds`, `max_bounds`, los límites de zoom e inclinación, `interactive` y `attribution_control` después del montaje."
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:203
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:206
 #, elixir-autogen, elixir-format
 msgid "What does not fully work yet in MaplibreX %{version}, the latest release on Hex, which this demo runs. Every status that is not stable links to the library issue that explains it."
 msgstr "Lo que aún no funciona del todo en MaplibreX %{version}, la última versión publicada en Hex, que es la que ejecuta esta demo. Cada estado que no es estable enlaza a la incidencia de la librería que lo explica."
 
-#: lib/maplibrex_demo_web/catalogue.ex:622
+#: lib/maplibrex_demo_web/catalogue.ex:618
 #, elixir-autogen, elixir-format
 msgid "`<.custom_layer>` follows changes to its uniforms and other attributes after mount, and goes back above the basemap after a change of map style."
 msgstr "`<.custom_layer>` sigue los cambios en sus uniforms y en sus demás atributos después del montaje, y vuelve a quedar sobre el mapa base tras un cambio de estilo del mapa."
 
-#: lib/maplibrex_demo_web/catalogue.ex:608
+#: lib/maplibrex_demo_web/catalogue.ex:604
 #, elixir-autogen, elixir-format
 msgid "`<.terrain_control enabled={true}>` works at mount and turns its terrain off when removed; `show_user_heading={false}` on `<.geolocate_control>` no longer hides the location dot, and `geolocate:user_location_updated` reports the user's position."
 msgstr "`<.terrain_control enabled={true}>` funciona al montarse y desactiva su terreno al quitarlo; `show_user_heading={false}` en `<.geolocate_control>` ya no oculta el punto de ubicación, y `geolocate:user_location_updated` informa de la posición del usuario."
 
-#: lib/maplibrex_demo_web/catalogue.ex:615
+#: lib/maplibrex_demo_web/catalogue.ex:611
 #, elixir-autogen, elixir-format
 msgid "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
 msgstr "`before_id` en `<.deckgl_layer>` y `tms` en `<.raster_tile_source>` tienen efecto."
-
-#: lib/maplibrex_demo_web/catalogue.ex:333
-#, elixir-autogen, elixir-format
-msgid "It adds a layer type that MapLibre does not have, so no sky appears. The fix, planned for 0.4.0, changes its attributes."
-msgstr "Añade un tipo de capa que MapLibre no tiene, así que no aparece ningún cielo. La corrección, prevista para la 0.4.0, cambia sus atributos."
 
 #: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:98
 #, elixir-autogen, elixir-format
@@ -1385,3 +1376,18 @@ msgstr "deck.gl se carga la primera vez que se monta una capa. Dibuja con @deck.
 #, elixir-autogen, elixir-format
 msgid "Use the preview; the last payload of each event the example receives appears here. A component sends only the events its events attribute names, so the example receives those its LiveView handles."
 msgstr "Usa la vista previa; aquí aparece el último payload de cada evento que recibe el ejemplo. Un componente envía solo los eventos que nombra su atributo events, así que el ejemplo recibe los que maneja su LiveView."
+
+#: lib/maplibrex_demo_web/catalogue.ex:330
+#, elixir-autogen, elixir-format
+msgid "MapLibre's sky above the horizon of a pitched map, with fog over 3D terrain and an atmosphere around a globe."
+msgstr "El cielo de MapLibre sobre el horizonte de un mapa inclinado, con niebla sobre el terreno 3D y una atmósfera alrededor de un globo."
+
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:76
+#, elixir-autogen, elixir-format
+msgid "None: every component works as documented in the version this demo runs."
+msgstr "Ninguno: todos los componentes funcionan como se documenta en la versión que ejecuta esta demo."
+
+#: lib/maplibrex_demo_web/examples/sky_example.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "The sky is drawn above the horizon only: lower the pitch below about 69 degrees and it goes out of view. The fog shows over the terrain."
+msgstr "El cielo se dibuja solo sobre el horizonte: baja la inclinación por debajo de unos 69 grados y deja de verse. La niebla se ve sobre el terreno."

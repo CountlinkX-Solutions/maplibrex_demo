@@ -53,7 +53,7 @@ defmodule MaplibrexDemoWeb.ShellTest do
     test "marks only the components that are not stable", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components")
 
-      assert has_element?(view, ~s(#sidebar-item-sky [data-status-mark="planned"]))
+      refute has_element?(view, "#sidebar-item-sky [data-status-mark]")
       refute has_element?(view, "#sidebar-item-deckgl_layer [data-status-mark]")
       refute has_element?(view, "#sidebar-item-circle_layer [data-status-mark]")
     end
