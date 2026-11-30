@@ -54,7 +54,7 @@ defmodule MaplibrexDemoWeb.ShellTest do
       {:ok, view, _html} = live(conn, ~p"/components")
 
       assert has_element?(view, ~s(#sidebar-item-sky [data-status-mark="planned"]))
-      assert has_element?(view, ~s(#sidebar-item-deckgl_layer [data-status-mark="limited"]))
+      refute has_element?(view, "#sidebar-item-deckgl_layer [data-status-mark]")
       refute has_element?(view, "#sidebar-item-circle_layer [data-status-mark]")
     end
 
