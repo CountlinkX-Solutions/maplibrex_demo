@@ -399,12 +399,15 @@ checks.content = async () => {
 
 // A probe popup with no position, mounted by the library's own PopupHook on
 // the example's map: the example always has a lng_lat, so #65 cannot be
-// shown through it. The probe's pushEvent records what it would push.
+// shown through it. The probe's pushEvent records what it would push. Its
+// config names the events, as the component renders them for
+// `events={["popup:opened", "popup:closed"]}`: since MaplibreX 0.4.0 (#45) a
+// hook pushes only the events its config names.
 const mountProbe = (page, id, config) => page.evaluate(([id, config]) => {
   const el = document.createElement("div")
   el.id = id
   el.style.display = "none"
-  el.dataset.config = JSON.stringify({id, mapId: "example-popup-map", maxWidth: "240px", closeButton: true, closeOnClick: false, closeOnMove: false, anchor: "auto", ...config})
+  el.dataset.config = JSON.stringify({id, mapId: "example-popup-map", maxWidth: "240px", closeButton: true, closeOnClick: false, closeOnMove: false, anchor: "auto", events: ["popup:opened", "popup:closed"], ...config})
   el.innerHTML = `<div id="${id}-content" data-popup-content style="display: contents;"><p>Probe ${id}</p></div>`
   document.body.appendChild(el)
   const ctx = {el, pushed: [], pushEvent(event) { this.pushed.push(event); return Promise.resolve() }, handleEvent() {}}
