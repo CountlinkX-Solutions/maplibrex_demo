@@ -830,7 +830,11 @@ checks.shots = async () => {
       note(showPhases(phases(tl, t0, name0)))
       for (const line of frameStory(tl, t0)) note(`  ${line}`)
       note(`${cast.files.length} screenshots kept of ${cast.all}: ${cast.files.join(" ")}`)
-      expect(cast.files.length > 2, "no screenshots")
+      // The screencast sends a frame when the picture changes: how many come
+      // depends on the machine and the maplibre-gl release (6 finishes the
+      // switch in fewer frames than 5). The frames themselves are told above,
+      // and the flat and terrain parts check what they show.
+      expect(cast.files.length > 0, "no screenshots")
     })
     report("terrain example, screenshots", p)
     await context.close()
@@ -846,7 +850,9 @@ checks.shots = async () => {
     let t0
     const cast = await screencast(page, context, "before", async () => {
       t0 = await page.evaluate(() => performance.now())
-      await mapEval(page, MAP_T, `map.setStyle("https://tiles.openfreemap.org/styles/dark"); return true`)
+      // diff: false, as maplibre-gl 5 rebuilt a style with terrain on; 6
+      // diffs it in.
+      await mapEval(page, MAP_T, `map.setStyle("https://tiles.openfreemap.org/styles/dark", {diff: false}); return true`)
     })
     await until("terrain back", async () => (await terrainOf(page)) === DEM && (await mapEval(page, MAP_T, "return map.isStyleLoaded()")), 30000)
     const tl = await timeline(page, n0)
@@ -856,7 +862,7 @@ checks.shots = async () => {
       for (const line of frameStory(tl, t0)) note(`  ${line}`)
       note(`${cast.files.length} screenshots kept of ${cast.all}: ${cast.files.join(" ")}`)
       note(`console: ${json([...p.errors, ...p.warnings].map(l => l.slice(0, 160)))}`)
-      expect(cast.files.length > 2, "no screenshots")
+      expect(cast.files.length > 0, "no screenshots")
     })
     await context.close()
   }
@@ -923,7 +929,8 @@ checks.removal = async () => {
     expect(logged.length === 0 && disabledCount(r) === 1 && (await status()) === "disabled", json({logged, pushes: r.pushes}))
   })
   // MapLibre refuses setTerrain only until a rebuilt style has loaded, one
-  // animation frame after map.setStyle(object) returns: the reply that
+  // animation frame after map.setStyle(object) returns (with diff: false:
+  // maplibre-gl 5 could not diff a style with terrain on, 6 can): the reply that
   // removes <.terrain> is held, and delivered in the task that calls
   // map.setStyle, right after it. That task is MapLibre's "idle" event, with
   // no frame pending: with one pending, MapLibre draws the rebuilt style
@@ -944,7 +951,7 @@ checks.removal = async () => {
       return new Promise(resolve => {
         map.once("idle", () => {
           window.__styleBefore = map.style
-          map.setStyle(window.__json)
+          map.setStyle(window.__json, {diff: false})
           const out = {rebuilt: map.style !== window.__styleBefore, loading: !map.style._loaded}
           window.__lastHold.release("manual")
           resolve(out)
