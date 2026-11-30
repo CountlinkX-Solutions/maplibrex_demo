@@ -120,23 +120,6 @@ export async function waitForMap(page, id, {timeout = 60000} = {}) {
   }
 }
 
-// Waits until map `id` has nothing left to load or draw: MapLibre's idle
-// event, after one more frame asked for. A page drawing the 3D terrain under
-// SwiftShader can keep its main thread busy for seconds a frame while tiles
-// come in, and clicks and scrolls wait for it. Returns false after `timeout`
-// ms (a map that repaints continuously never goes idle).
-export async function waitForIdle(page, id, {timeout = 60000} = {}) {
-  await waitForMap(page, id, {timeout})
-  return page.evaluate(([id, timeout]) => new Promise(resolve => {
-    const map = window.__liveMap(id)
-    const done = idle => { clearTimeout(timer); map.off("idle", onIdle); resolve(idle) }
-    const onIdle = () => done(true)
-    const timer = setTimeout(() => done(false), timeout)
-    map.once("idle", onIdle)
-    map.triggerRepaint()
-  }), [id, timeout])
-}
-
 let passed = 0, failures = 0
 export const pass = label => { passed++; console.log(`ok   ${label}`) }
 export const fail = (label, detail = "") => { failures++; console.log(`FAIL ${label}${detail ? `: ${detail}` : ""}`) }
