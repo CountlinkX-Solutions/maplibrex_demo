@@ -296,8 +296,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert {:ok, _version} = Version.parse(Catalogue.hex_release())
     end
 
-    test "the Hex release is 0.3.0, the one the demo depends on" do
-      assert Catalogue.hex_release() == "0.3.0"
+    test "the Hex release is 0.4.0, the one the demo depends on" do
+      assert Catalogue.hex_release() == "0.4.0"
     end
 
     test "a version ahead of the Hex release is unreleased" do
