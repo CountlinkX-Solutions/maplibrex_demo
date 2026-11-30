@@ -8,7 +8,6 @@
 //   #60 a terrain removed during a style change is quiet, and pushes
 //       terrain:disabled once
 //   #81 animated custom layers share map.repaint
-//   #80 a preset draws with its default uniforms
 //   #74 a globe keeps its zoom on a new centre, and follows new zoom limits
 //   node test/browser/checks/terrain-style.mjs [check ...]
 //   BASE_URL=http://localhost:4010 node test/browser/checks/terrain-style.mjs   (another server)
@@ -602,6 +601,24 @@ const mountProbe = (page, mapId, cfg) => page.evaluate(([mapId, cfg]) => {
 const destroyProbe = (page, id) => page.evaluate(id => { window.liveSocket.hooks.CustomLayerHook.destroyed.call(window.__probes[id]); delete window.__probes[id]; return true }, id)
 const probeLayer = (page, id) => page.evaluate(id => window.__probes[id]._maplibrex_custom_layer.layer, id)
 const MAGENTA = {u_color: [1, 0, 1], u_opacity: 1.0, u_point_size: 6.0}
+// Shaders of the probe's own (the layer has no presets since MaplibreX 0.4.0,
+// #87): points that stay where MaplibreX puts them, in u_color at u_opacity.
+const STILL_SHADERS = {
+  vertexShader: `attribute vec2 a_position;
+uniform mat4 u_matrix;
+uniform float u_point_size;
+void main() {
+  gl_Position = u_matrix * vec4(a_position, 0.0, 1.0);
+  gl_PointSize = u_point_size;
+}`,
+  fragmentShader: `precision mediump float;
+uniform vec3 u_color;
+uniform float u_opacity;
+void main() {
+  float alpha = 1.0 - smoothstep(0.3, 0.5, length(gl_PointCoord - vec2(0.5)));
+  gl_FragColor = vec4(u_color, alpha * u_opacity);
+}`
+}
 
 // The animated probe layer (u_time) over the terrain example, zoomed out so
 // that its particles, spread over the world, are in view.
@@ -612,7 +629,7 @@ checks.animated = async () => {
   await mapEval(page, MAP_T, "map.jumpTo({zoom: 2, pitch: 0, bearing: 0}); return true")
   await settle(page, MAP_T)
   await instrument(page, MAP_T)
-  await mountProbe(page, MAP_T, {id: "probe-anim", preset: "ocean_currents", uniforms: {...MAGENTA, u_time: 0}})
+  await mountProbe(page, MAP_T, {id: "probe-anim", ...STILL_SHADERS, uniforms: {...MAGENTA, u_time: 0}})
   await until("probe on the map", async () => (await order(page, MAP_T)).includes("probe-anim"))
   await wait(800)
   // The layer object and its WebGL program, to tell a layer moved back into
@@ -975,10 +992,10 @@ checks.removal = async () => {
 }
 
 // ---------------------------------------------------------------------------
-// #81 and #80 on the particles scenario: its own layer is animated (custom
+// #81 on the custom_layer example: its own layer is animated (custom
 // shaders that read u_time), on a dark basemap, without terrain.
-const MAP_P = "scenario-particles-map", LAYER_P = "scenario-particles-layer"
-// The scenario layer's shaders and uniforms, coloured `color`, for a probe that animates like it.
+const MAP_P = "example-custom-layer-map", LAYER_P = "example-custom-layer"
+// The example layer's shaders and uniforms, coloured `color`, for a probe that animates like it.
 const animatedLike = (page, id, color) => page.$eval(`#${LAYER_P}`, (el, [id, color]) => {
   const c = JSON.parse(el.dataset.config)
   return {id, vertexShader: c.vertexShader, fragmentShader: c.fragmentShader, uniforms: {...c.uniforms, u_color: color, u_opacity: 1.0, u_point_size: 6.0}}
@@ -986,11 +1003,11 @@ const animatedLike = (page, id, color) => page.$eval(`#${LAYER_P}`, (el, [id, co
 const repaintOf = page => mapEval(page, MAP_P, "return map.repaint")
 
 checks.layers = async () => {
-  const p = await open("/scenarios/particles", MAP_P)
+  const p = await open("/components/custom_layer", MAP_P)
   const {page} = p
   const A = await animatedLike(page, "probe-a", [1, 0, 1]), B = await animatedLike(page, "probe-b", [0.3, 0.85, 0.45])
   const own = (body) => hookEval(page, LAYER_P, MAP_P, body)
-  await step("layers #81: the scenario's layer and an animated probe on one map: both drawn and moving", async () => {
+  await step("layers #81: the example's layer and an animated probe on one map: both drawn and moving", async () => {
     await mountProbe(page, MAP_P, A)
     await until("probe on the map", async () => (await order(page, MAP_P)).includes("probe-a"))
     await wait(800)
@@ -998,7 +1015,7 @@ checks.layers = async () => {
     note(`blue ${json(blue)}; magenta ${json(magenta)}; repaint ${await repaintOf(page)}`)
     expect(blue.drawing && blue.moved > 50 && magenta.moved > 50, json({blue, magenta}))
   })
-  await step("layers #81: removing the probe keeps the scenario's layer moving (frames drawn on their own, pixels differ)", async () => {
+  await step("layers #81: removing the probe keeps the example's layer moving (frames drawn on their own, pixels differ)", async () => {
     await destroyProbe(page, "probe-a")
     await wait(800)
     const n = await renders(page, MAP_P)
@@ -1006,7 +1023,7 @@ checks.layers = async () => {
     note(`${n} frames in a second; blue ${json(blue)}; repaint ${await repaintOf(page)}; probe on the map ${(await order(page, MAP_P)).includes("probe-a")}`)
     expect(n > 3 && blue.drawing && blue.moved > 50 && (await repaintOf(page)) === true, json({n, blue}))
   })
-  await step("layers #81: with the probe back, removing the scenario's own layer keeps the probe moving", async () => {
+  await step("layers #81: with the probe back, removing the example's own layer keeps the probe moving", async () => {
     await mountProbe(page, MAP_P, A)
     await until("probe on the map", async () => (await order(page, MAP_P)).includes("probe-a"))
     await own("hook.destroyed(); return true")
@@ -1044,53 +1061,7 @@ checks.layers = async () => {
     expect(repaint === true && n > 3, json({repaint, n}))
     await mapEval(page, MAP_P, "map.repaint = false; return true")
   })
-  report("particles scenario, two animated layers", p)
-  await p.context.close()
-}
-
-checks.presets = async () => {
-  const p = await open("/scenarios/particles", MAP_P)
-  const {page} = p
-  await hookEval(page, LAYER_P, MAP_P, "hook.destroyed(); return true")
-  await wait(1000)
-  await capture(page, MAP_P, "base")
-  const drawnBy = async (cfg, label) => {
-    await mountProbe(page, MAP_P, {id: "probe-preset", ...cfg})
-    await until("probe on the map", async () => (await order(page, MAP_P)).includes("probe-preset"))
-    await wait(800)
-    await capture(page, MAP_P, "with")
-    const d = await page.evaluate(() => window.__diff("base", "with"))
-    await page.screenshot({path: `${outDir}preset-${label}.png`})
-    await destroyProbe(page, "probe-preset")
-    await wait(600)
-    await drop(page, "with")
-    note(`${label}: config ${json(cfg)}; ${d.count} pixels differ from the map without it, mean colour ${json(d.mean)}`)
-    return d
-  }
-  let ocean
-  await step("presets #80: ocean_currents with no uniforms draws its particles in its default ocean blue", async () => {
-    ocean = await drawnBy({preset: "ocean_currents", uniforms: {}}, "ocean-default")
-    const [r, g, b] = ocean.mean || [0, 0, 0]
-    expect(ocean.count > 1000 && b > g && g > r && b - r > 80, json(ocean))
-  })
-  await step("presets #80: wind_flow with no uniforms draws light grey particles", async () => {
-    const d = await drawnBy({preset: "wind_flow", uniforms: {}}, "wind-default")
-    const [r, g, b] = d.mean || [0, 0, 0]
-    expect(d.count > 500 && Math.max(r, g, b) - Math.min(r, g, b) < 25 && r > 70, json(d))
-  })
-  await step("presets #80: ocean_currents with u_color alone: magenta, the default size and opacity kept", async () => {
-    const d = await drawnBy({preset: "ocean_currents", uniforms: {u_color: [1, 0, 1]}}, "ocean-color")
-    const [r, g, b] = d.mean || [0, 0, 0]
-    expect(r > 150 && b > 150 && g < 90, `mean ${json(d.mean)}`)
-    expect(d.count > ocean.count * 0.7 && d.count < ocean.count * 1.3, `${d.count} pixels against ${ocean.count} with the defaults`)
-  })
-  await step("presets #80: ocean_currents with u_point_size 8 alone: larger particles, still ocean blue", async () => {
-    const d = await drawnBy({preset: "ocean_currents", uniforms: {u_point_size: 8}}, "ocean-size")
-    const [r, g, b] = d.mean || [0, 0, 0]
-    expect(d.count > ocean.count * 2.5 && b > g && g > r, json({count: d.count, default: ocean.count, mean: d.mean}))
-  })
-  await drop(page, "base")
-  report("particles scenario, presets", p)
+  report("custom_layer example, two animated layers", p)
   await p.context.close()
 }
 
@@ -1248,9 +1219,9 @@ checks.globe = async () => {
 
 // ---------------------------------------------------------------------------
 // A style change without terrain (#78's pause of continuous repaint): the
-// particles scenario's animated layer, basemap fiord then dark.
+// custom_layer example's animated layer, basemap fiord then dark.
 checks.plain = async () => {
-  const p = await open("/scenarios/particles", MAP_P)
+  const p = await open("/components/custom_layer", MAP_P)
   const {page} = p
   await instrument(page, MAP_P)
   for (const [name, marker] of [["fiord", "park"], ["dark", "landcover_glacier"]]) {
@@ -1260,7 +1231,7 @@ checks.plain = async () => {
       const name0 = await sheetName(page, MAP_P)
       const fps0 = await renders(page, MAP_P)
       const t0 = await page.evaluate(() => performance.now())
-      await page.click(`#scenario-particles-basemap-${name}`)
+      await page.click(`#example-custom-layer-basemap-${name}`)
       await until(`basemap ${name}`, async () => (await order(page, MAP_P)).includes(marker), 30000)
       await settle(page, MAP_P)
       const tl = await timeline(page, n0)
@@ -1282,7 +1253,7 @@ checks.plain = async () => {
       expect(fps1 > 3 && blue.drawing && blue.moved > 50, json({fps1, blue}))
     })
   }
-  report("particles scenario, basemap switches", p)
+  report("custom_layer example, basemap switches", p)
   await p.context.close()
 }
 

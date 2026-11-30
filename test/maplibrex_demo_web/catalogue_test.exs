@@ -36,10 +36,10 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "components/0" do
-    test "holds 32 components with unique names" do
+    test "holds 33 components with unique names" do
       names = Enum.map(Catalogue.components(), & &1.name)
 
-      assert length(names) == 32
+      assert length(names) == 33
       assert names == Enum.uniq(names)
     end
 
@@ -73,8 +73,9 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
 
     # #11: deck.gl draws with @deck.gl/maplibre, on maplibre-gl 5 and 6.
     # #14: the sky is MapLibre's, set with map.setSky().
-    test "marks stable what 0.4.0 fixed and no open issue limits" do
-      for name <- [:deckgl_layer, :sky] do
+    # #86: <.flow_layer> is new in 0.4.0.
+    test "marks stable what 0.4.0 fixed or added and no open issue limits" do
+      for name <- [:deckgl_layer, :sky, :flow_layer] do
         assert %{status: :stable, issues: []} = Catalogue.fetch!(name)
       end
     end
@@ -196,7 +197,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert layers.statuses == %{stable: 10, limited: 0, planned: 0}
       assert Enum.map(layers.components, & &1.name) |> hd() == :geojson_layer
 
-      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 32
+      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 33
     end
   end
 
@@ -214,7 +215,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     test "adds up to the size of the catalogue" do
       counts = Catalogue.status_counts()
 
-      assert counts.stable + counts.limited + counts.planned == 32
+      assert counts.stable + counts.limited + counts.planned == 33
     end
   end
 
@@ -229,7 +230,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     end
 
     test "returns everything for a blank query" do
-      assert length(Catalogue.search("  ")) == 32
+      assert length(Catalogue.search("  ")) == 33
     end
 
     test "returns nothing when no name matches" do
@@ -241,7 +242,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     test "returns the previous and next component in catalogue order" do
       assert {nil, %Component{name: :marker}} = Catalogue.neighbours(:map)
       assert {%Component{name: :map}, %Component{name: :popup}} = Catalogue.neighbours(:marker)
-      assert {%Component{name: :deckgl_layer}, nil} = Catalogue.neighbours(:custom_layer)
+      assert {%Component{name: :flow_layer}, nil} = Catalogue.neighbours(:custom_layer)
     end
   end
 
@@ -264,7 +265,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
 
     test "every scenario of the old pages is rebuilt" do
       assert Enum.map(Catalogue.scenarios(), & &1.id) ==
-               [:terrain_3d, :heatmap, :buildings, :particles, :deckgl]
+               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl]
 
       for scenario <- Catalogue.scenarios() do
         assert scenario.module, "#{scenario.id} has no page"

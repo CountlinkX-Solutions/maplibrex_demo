@@ -1,0 +1,148 @@
+<div id="flow-scenario">
+  <.example_frame error={@map_error} error_id="scenario-flow-map-error" tall>
+    <%!-- Dark in both themes: the colour ramps are drawn for a dark ground. --%>
+    <.map
+      id="scenario-flow-map"
+      center={[-35, 30]}
+      zoom={1.8}
+      style="https://tiles.openfreemap.org/styles/dark"
+      events={["map:error"]}
+      class="h-full w-full"
+    />
+  </.example_frame>
+
+  <%!-- The field is an image: red is u, green is v, over u_range and
+        v_range, and bounds are its outer edges. A new field, with its
+        bounds and ranges, replaces the one drawn once it has loaded. The
+        preset sets what is not given: here the colour ramp and the size of
+        the particles. --%>
+  <.flow_layer
+    id="scenario-flow-layer"
+    map_id="scenario-flow-map"
+    field={@field.url}
+    bounds={@field.bounds}
+    u_range={@field.u_range}
+    v_range={@field.v_range}
+    preset={@preset}
+    particles={@particles}
+    speed_factor={@speed_factor}
+    trail={@trail}
+    opacity={@opacity}
+    events={["flow:clicked", "flow:error"]}
+  />
+
+  <%!-- Credit for the field drawn, next to the basemap's. --%>
+  <.attribution_control
+    id="scenario-flow-attribution"
+    map_id="scenario-flow-map"
+    compact={false}
+    custom_attribution={@field.attribution}
+  />
+
+  <.navigation_control id="scenario-flow-navigation" map_id="scenario-flow-map" />
+
+  <div class="space-y-4 border-t border-line px-4 py-4">
+    <div class="grid gap-x-8 gap-y-4 lg:grid-cols-[auto_1fr]">
+      <.example_group id="scenario-flow-variables" label={gettext("Field")}>
+        <.example_button
+          :for={variable <- variables()}
+          id={"scenario-flow-variable-#{variable}"}
+          pressed={@variable == variable}
+          phx-click="variable"
+          phx-value-variable={variable}
+        >
+          {variable_name(variable)}
+        </.example_button>
+      </.example_group>
+
+      <%!-- The preset's colour ramp, its stops evenly spaced. The bar and
+            the speeds under it share a column, so that each speed sits
+            under its colour. --%>
+      <div id="scenario-flow-legend" class="max-w-sm min-w-48">
+        <p class="mb-2 text-label font-bold text-ink-subtle">{gettext("Speed")}</p>
+        <div class="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1">
+          <div
+            id="scenario-flow-legend-ramp"
+            class="h-2.5 rounded-full ring-1 ring-line"
+            style={gradient(ramp(@preset))}
+          />
+          <span></span>
+          <%= for unit <- ["m/s", "kn"] do %>
+            <div
+              id={"scenario-flow-legend-#{if unit == "kn", do: "kn", else: "ms"}"}
+              class="relative h-4 font-mono text-label text-ink-muted tabular-nums"
+            >
+              <span
+                :for={{speed, _color, at} <- ticks(ramp(@preset))}
+                class="absolute top-0 whitespace-nowrap"
+                style={tick_style(at)}
+              >
+                {tick(speed, unit)}
+              </span>
+            </div>
+            <span class="font-mono text-label text-ink-subtle">{unit}</span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <.form
+      for={@options}
+      id="scenario-flow-options"
+      phx-change="options"
+      class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      <.example_range
+        field={@options[:particles]}
+        label="particles"
+        min="1000"
+        max="30000"
+        step="1000"
+      />
+      <%!-- Pixels a second per m/s: currents need ten times as many. --%>
+      <.example_range
+        field={@options[:speed_factor]}
+        label="speed_factor"
+        min="0"
+        max={if @variable == "currents", do: "120", else: "12"}
+        step={if @variable == "currents", do: "5", else: "0.5"}
+      />
+      <.example_range field={@options[:trail]} label="trail" min="0" max="0.99" step="0.01" />
+      <.example_range field={@options[:opacity]} label="opacity" min="0" max="1" step="0.05" />
+    </.form>
+
+    <p
+      :if={@field_error}
+      id="scenario-flow-field-error"
+      role="alert"
+      class="flex items-start gap-1.5 text-label text-danger"
+    >
+      <.icon name="hero-exclamation-circle-micro" class="mt-px size-3.5 shrink-0" />
+      <span>{gettext("The field could not be loaded: %{error}", error: @field_error)}</span>
+    </p>
+
+    <.example_note id="scenario-flow-source" icon="hero-clock-micro">
+      <span class="font-bold">{variable_name(@variable)}.</span>
+      {source(@variable, @field.time)}
+      <.link href={@field.dataset_url} class="underline">{gettext("Dataset")}</.link>, <.link
+        href={@field.license_url}
+        class="underline"
+      >{gettext("licence")}</.link>.
+    </.example_note>
+    <.example_note id="scenario-flow-click-hint" icon="hero-cursor-arrow-rays-micro">
+      {gettext(
+        "Click the map for the flow there. towards is the direction the flow goes to, in degrees clockwise from north, as the particles move; a wind is named by the direction it comes from, the opposite one."
+      )}
+    </.example_note>
+  </div>
+
+  <%!-- flow:clicked sets clicked: the flow at that point. --%>
+  <.example_readout values={[
+    variable: @variable,
+    preset: @preset,
+    point: point(@clicked),
+    speed: speed(@clicked, @variable),
+    towards: towards(@clicked),
+    from: from(@clicked, @variable)
+  ]} />
+</div>

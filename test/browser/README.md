@@ -69,19 +69,19 @@ node checks/theme.mjs /components/marker /scenarios/heatmap
 
 | Check | What it covers | Parts |
 | --- | --- | --- |
-| `scenarios-and-examples` | The examples of the second batch and the five scenarios | marker, geojson, controls, dem, terrain, terrain3d, heatmap, buildings, particles, deckgl |
+| `scenarios-and-examples` | The examples of the second batch and the five scenarios | marker, geojson, controls, dem, terrain, terrain3d, heatmap, buildings, flow, deckgl |
 | `layers-and-controls` | The layer, source and control examples of the third batch, and the marker popup issues | hillshade, popup, attribution, geolocate, control, control_button, control_group, zoom_range, vector, raster, image, circle, line, fill, symbol, heatmap, extrusion, background, raster_layer, nested, marker_issues |
 | `map-attributes` | The opening flight (#56), map attributes after mount (#25, #26), marker popups (#35, #36), the popup's default anchor (#37), the JS helpers (#22) | fly, fly_replay_race, no_fly, map_assigns, marker, popup, geojson |
 | `popup-slot` | A popup shows its slot's own elements (#66), one without a position stays closed (#65), the library's keyframes leave `animate-spin` alone (#72) | content, no_position, spin |
 | `controls` | The map controls (#3, #19, #38, #39, #40, #58) and the terrain control | navigation, scale, fullscreen, geolocate, attribution, control, control_button, control_group, zoom_range, terrain |
 | `custom-layer` | `<.custom_layer>`, on its example, follows its attributes (#34), keeps its place after a style change (#27), with terrain on (#78, #81) | example, removal, terrain |
 | `small-fixes` | before_id (#10), debug (#21), tms (#24), minimum zoom (#59), reduced motion (#61), geolocate defaults (#76), fractional zoom_range (#77) | deckgl, debug, tms, minzoom, motion, geolocate, zoomrange |
-| `terrain-style` | Style changes with terrain on (#78), terrain removal (#60), shared repaint (#81), presets (#80), the globe (#74) | terrain, animated, own_repaint, control, flat, shots, removal, layers, presets, globe, plain |
+| `terrain-style` | Style changes with terrain on (#78), terrain removal (#60), shared repaint (#81), the globe (#74). The custom layer's presets (#80) went to `<.flow_layer>` in 0.4.0, and their part with them | terrain, animated, own_repaint, control, flat, shots, removal, layers, globe, plain |
 | `theme` | The basemap follows the page's theme on every example and scenario, without a flash of the other basemap, keeping the example's layers, terrain and sky | one per page |
 | `globe` | The map example opens on the globe, flies on it, lands, and keeps it through replay and a basemap switch | |
 | `curtain` | The map example's curtain covers the first paint, lifts after the first idle, and the flight starts after it | |
 | `map-recreate` | A map element re-created under the same id gets back the components that outlive it (#82) | |
-| `release-0-4-0` | What MaplibreX 0.4.0 changes: a component pushes only the events it names (#45), the sky is drawn (#14), deck.gl layers draw together and each click comes back from its own layer's component (#11) | events, sky, deckgl |
+| `release-0-4-0` | What MaplibreX 0.4.0 changes: a component pushes only the events it names (#45), the sky is drawn (#14), deck.gl layers draw together and each click comes back from its own layer's component (#11), the flow layer draws wind and currents, switches field without being rebuilt, draws nothing where currents have no data and pushes the flow of the image at a click (#86) | events, sky, deckgl, flow |
 
 Before they were tracked here they were hand-run scripts named `d2`, `d3`,
 `v030`, `popup66`, `controls`, `customlayer`, `smallfixes`, `terrainstyle`,

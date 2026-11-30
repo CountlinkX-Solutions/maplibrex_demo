@@ -17,6 +17,10 @@ defmodule MaplibrexDemoWeb.Router do
 
     get "/locale", LocaleController, :set
 
+    # The WebGL particles scenario became the wind and ocean currents one.
+    # Before /scenarios/:id, which would otherwise take it.
+    get "/scenarios/particles", RedirectController, :show, assigns: %{to: "/scenarios/flow"}
+
     live_session :catalogue,
       on_mount: [{MaplibrexDemoWeb.LocaleHook, :set_locale}, MaplibrexDemoWeb.CatalogueNav] do
       live "/", OverviewLive
@@ -35,7 +39,7 @@ defmodule MaplibrexDemoWeb.Router do
     get "/terrain", RedirectController, :show, assigns: %{to: "/scenarios/terrain_3d"}
     get "/heatmap", RedirectController, :show, assigns: %{to: "/scenarios/heatmap"}
     get "/buildings", RedirectController, :show, assigns: %{to: "/scenarios/buildings"}
-    get "/particles", RedirectController, :show, assigns: %{to: "/scenarios/particles"}
+    get "/particles", RedirectController, :show, assigns: %{to: "/scenarios/flow"}
     get "/deckgl", RedirectController, :show, assigns: %{to: "/scenarios/deckgl"}
     get "/tiles", RedirectController, :show, assigns: %{to: "/components"}
     get "/ogc", RedirectController, :show, assigns: %{to: "/components"}

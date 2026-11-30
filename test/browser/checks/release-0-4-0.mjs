@@ -1,8 +1,9 @@
 // What MaplibreX 0.4.0 changes, seen in the browser: a component pushes only
 // the events its `events` attribute names (#45), <.sky> sets MapLibre's sky
-// (#14), and several <.deckgl_layer> draw on one map, each picked object
-// pushed by the component whose layer it is (#11).
-//   node test/browser/checks/release-0-4-0.mjs [events] [sky] [deckgl]
+// (#14), several <.deckgl_layer> draw on one map, each picked object pushed
+// by the component whose layer it is (#11), and <.flow_layer> moves
+// particles along a real field and reports the flow at a clicked point (#86).
+//   node test/browser/checks/release-0-4-0.mjs [events] [sky] [deckgl] [flow]
 import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
@@ -18,7 +19,7 @@ const pageHelpers = () => {
     send(data) {
       try {
         const [, , , kind, payload] = JSON.parse(data)
-        if (kind === "event" && payload && payload.event) window.__pushed.push({t: performance.now(), event: payload.event})
+        if (kind === "event" && payload && payload.event) window.__pushed.push({t: performance.now(), event: payload.event, value: payload.value})
       } catch (_) {}
       return super.send(data)
     }
@@ -37,6 +38,66 @@ const pageHelpers = () => {
     })
     map.triggerRepaint()
   })
+  // The whole drawing buffer, read right after MapLibre has drawn a frame.
+  window.__grab = map => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("no frame drawn in 30 s")), 30000)
+    map.once("render", () => {
+      clearTimeout(timer)
+      const gl = map.painter.context.gl
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight
+      const bound = gl.getParameter(gl.FRAMEBUFFER_BINDING)
+      if (bound) gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      const px = new Uint8Array(w * h * 4)
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px)
+      if (bound) gl.bindFramebuffer(gl.FRAMEBUFFER, bound)
+      resolve({px, w, h})
+    })
+    map.triggerRepaint()
+  })
+  // How many pixels of the next frame differ from `window.__base` (a frame
+  // of the same camera without the layer drawn), over the canvas and inside
+  // each box {x, y, r} (CSS pixels from the map's top left).
+  window.__differ = async (map, boxes = []) => {
+    const {px, w, h} = await window.__grab(map)
+    const base = window.__base
+    const ratio = w / map.getCanvas().clientWidth
+    let all = 0
+    const inBoxes = boxes.map(() => 0)
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4
+        const d = Math.abs(px[i] - base[i]) + Math.abs(px[i + 1] - base[i + 1]) + Math.abs(px[i + 2] - base[i + 2])
+        if (d <= 60) continue
+        all++
+        // readPixels counts rows from the bottom.
+        const cx = x / ratio, cy = (h - 1 - y) / ratio
+        boxes.forEach((b, k) => { if (Math.abs(cx - b.x) <= b.r && Math.abs(cy - b.y) <= b.r) inBoxes[k]++ })
+      }
+    }
+    return {all, boxes: inBoxes}
+  }
+  // The flow a field image holds at [lng, lat], read from its pixels and
+  // interpolated between pixel centres as the flow layer documents it; null
+  // next to a pixel without data.
+  window.__fieldAt = async ({url, bounds, uRange, vRange}, [lng, lat]) => {
+    const bitmap = await createImageBitmap(await (await fetch(url)).blob(), {premultiplyAlpha: "none", colorSpaceConversion: "none"})
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
+    const context = canvas.getContext("2d")
+    context.drawImage(bitmap, 0, 0)
+    const {data, width, height} = context.getImageData(0, 0, bitmap.width, bitmap.height)
+    const [west, south, east, north] = bounds
+    const fx = (((lng - west) % 360 + 360) % 360) / (east - west) * width - 0.5
+    const fy = Math.min(Math.max((north - lat) / (north - south) * height - 0.5, 0), height - 1)
+    const x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0
+    const at = (x, y) => {
+      const i = ((Math.min(y, height - 1) * width) + ((x % width) + width) % width) * 4
+      return data[i + 3] < 128 ? null : [uRange[0] + (uRange[1] - uRange[0]) * data[i] / 255, vRange[0] + (vRange[1] - vRange[0]) * data[i + 1] / 255]
+    }
+    const corners = [at(x0, y0), at(x0 + 1, y0), at(x0, y0 + 1), at(x0 + 1, y0 + 1)]
+    if (corners.includes(null)) return null
+    const mix = k => (corners[0][k] * (1 - tx) + corners[1][k] * tx) * (1 - ty) + (corners[2][k] * (1 - tx) + corners[3][k] * tx) * ty
+    return {u: mix(0), v: mix(1)}
+  }
   // Resolves once the map has stopped moving, after the timers its last
   // move started (MaplibreX sends map:moved 150 ms after a move ends): a
   // timer set later fires after them.
@@ -285,6 +346,136 @@ checks.deckgl = async () => {
       expect(object.test(selected) && json(pushed) === json(["deckgl:click"]), json({selected, pushed}))
     })
   }
+  report(errors)
+  await context.close()
+}
+
+// ---------------------------------------------------------------------------
+// #86: <.flow_layer> on the wind and ocean currents scenario. Particles are
+// told from the basemap by comparing each frame with one of the same camera
+// drawn at opacity 0; the flow at a click is compared with the field image's
+// own pixels.
+const FLOW_MAP = "scenario-flow-map", FLOW = "scenario-flow-layer"
+// Inland points, far from any coast: currents have no data there.
+const LAND = [[12, 23], [22, 15], [-98, 40], [-105, 45], [-110, 55], [-52, -8], [65, 48]]
+
+checks.flow = async () => {
+  const {page, context, errors} = await open("/scenarios/flow", FLOW_MAP)
+  const layer = () => page.evaluate(id => {
+    const l = window.__liveHook(id)._maplibrex_flow_layer
+    return {shown: l.shown ? l.shown.url : null, loading: l.loading || null}
+  }, FLOW)
+  const field = () => config(page, FLOW).then(c => ({url: c.field, bounds: c.bounds, uRange: c.uRange, vRange: c.vRange}))
+  const differ = (boxes = []) => mapEval(page, FLOW_MAP, "return window.__differ(map, arg)", boxes)
+  const opacity = async value => {
+    await slide(page, "#scenario-flow-options input[name=opacity]", value)
+    await until(`opacity ${value}`, async () => (await config(page, FLOW)).opacity === value)
+  }
+  // The point of the map where [lng, lat] is drawn, in page and map pixels.
+  const at = async lngLat => {
+    const p = await mapEval(page, FLOW_MAP, "const p = map.project(arg); return [p.x, p.y]", lngLat)
+    const box = await page.$eval(`#${FLOW_MAP}`, el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height] })
+    return {page: [box[0] + p[0], box[1] + p[1]], map: p, inside: p[0] > 30 && p[1] > 30 && p[0] < box[2] - 30 && p[1] < box[3] - 30}
+  }
+  const clickAt = async lngLat => {
+    const t0 = await now(page)
+    const {page: [x, y]} = await at(lngLat)
+    await page.mouse.click(x, y)
+    return t0
+  }
+  const clicked = (t0, timeout = 15000) => until("flow:clicked pushed", async () =>
+    (await page.evaluate(t0 => window.__pushed.some(p => p.t >= t0 && p.event === "flow:clicked"), t0)), timeout)
+    .then(() => page.evaluate(t0 => window.__pushed.find(p => p.t >= t0 && p.event === "flow:clicked").value, t0))
+  // A pushed flow agrees with itself and with the image's pixels where it was clicked.
+  const agrees = async (pushed, tolerance) => {
+    const expected = await page.evaluate(([f, p]) => window.__fieldAt(f, p), [await field(), pushed.lngLat])
+    const towards = (Math.atan2(pushed.u, pushed.v) * 180 / Math.PI + 360) % 360
+    console.log(`     pushed ${json(pushed)}; the image there: ${json(expected)}`)
+    expect(expected, "no data in the image where it was clicked")
+    expect(Math.abs(pushed.u - expected.u) <= tolerance && Math.abs(pushed.v - expected.v) <= tolerance, "u or v differ from the image")
+    expect(Math.abs(pushed.speed - Math.hypot(pushed.u, pushed.v)) < 0.01, "speed is not sqrt(u² + v²)")
+    expect(pushed.direction === null || Math.abs(((pushed.direction - towards + 540) % 360) - 180) < 0.5, `direction ${pushed.direction}, not ${towards}`)
+  }
+
+  await step("flow: the wind field loads and the layer draws it on the map", async () => {
+    await until("wind field shown", async () => (await layer()).shown === "/fields/wind-10m.png", 60000)
+    const type = await mapEval(page, FLOW_MAP, `return map.getLayer("${FLOW}") && map.getLayer("${FLOW}").type`)
+    expect(type === "custom", `layer ${type}`)
+  })
+  let wind
+  await step("flow: particles are drawn: frames differ from the same view at opacity 0, in thousands of pixels", async () => {
+    await opacity(0)
+    await mapEval(page, FLOW_MAP, "return window.__grab(map).then(() => window.__grab(map)).then(f => { window.__base = f.px; return true })")
+    await opacity(0.9)
+    let last
+    await until("particles drawn", async () => (last = await differ()).all > 1000, 90000)
+    wind = last.all
+    console.log(`     ${wind} pixels differ from the frame at opacity 0`)
+  })
+  await page.screenshot({path: `${outDir}flow-wind.png`})
+  await step("flow: a click on the North Atlantic pushes the wind of the image there; the readout gives it with where it comes from", async () => {
+    const t0 = await clickAt([-30, 40])
+    const pushed = await clicked(t0)
+    await agrees(pushed, 0.25)
+    expect(pushed.speed < 40, `speed ${pushed.speed}`)
+    await until("readout", async () => (await text(page, "#assign-speed")).includes("m/s"))
+    const from = await text(page, "#assign-from"), towards = await text(page, "#assign-towards")
+    console.log(`     readout: ${await text(page, "#assign-point")}; ${await text(page, "#assign-speed")}; towards ${towards}, from ${from}`)
+    expect(pushed.direction === null || (parseInt(from) - parseInt(towards) + 360) % 360 === 180, `towards ${towards}, from ${from}`)
+  })
+
+  await step("flow: the currents button gives the same layer the currents field, without rebuilding it", async () => {
+    await page.evaluate(([id, mapId]) => {
+      window.__flowKept = {layer: window.__liveHook(id)._maplibrex_flow_layer, renderer: window.__liveMap(mapId).getLayer(id).implementation}
+      return true
+    }, [FLOW, FLOW_MAP])
+    await page.click("#scenario-flow-variable-currents")
+    await until("currents field shown", async () => (await layer()).shown === "/fields/currents.png", 60000)
+    const kept = await page.evaluate(([id, mapId]) => {
+      const l = window.__liveHook(id)._maplibrex_flow_layer, k = window.__flowKept
+      return {hookLayer: l === k.layer, mapLayer: window.__liveMap(mapId).getLayer(id).implementation === k.renderer}
+    }, [FLOW, FLOW_MAP])
+    expect(kept.hookLayer && kept.mapLayer, json(kept))
+  })
+  await step("flow: currents are drawn at sea, and nothing over land", async () => {
+    const boxes = []
+    for (const point of LAND) {
+      const {map: [x, y], inside} = await at(point)
+      if (inside) boxes.push({x, y, r: 6})
+    }
+    let last
+    await until("currents drawn", async () => (last = await differ(boxes)).all > 500, 90000)
+    // The wind's trails, drawn before the switch, fade out frame by frame:
+    // as many frames as that takes on this machine.
+    const t0 = Date.now()
+    await until("the wind's trails faded over land", async () => (await differ(boxes)).boxes.every(n => n === 0), 90000)
+    console.log(`     the wind's trails over land faded in ${Date.now() - t0} ms`)
+    const overLand = boxes.map(() => 0)
+    for (let i = 0; i < 6; i++) {
+      const d = await differ(boxes)
+      d.boxes.forEach((n, k) => { overLand[k] += n })
+      await wait(500)
+    }
+    console.log(`     ${last.all} pixels differ from the frame at opacity 0; ${boxes.length} inland boxes, pixels drawn in them over 6 frames: ${json(overLand)}`)
+    expect(boxes.length >= 4, `only ${boxes.length} inland points in view`)
+    expect(overLand.every(n => n === 0), json(overLand))
+  })
+  await page.screenshot({path: `${outDir}flow-currents.png`})
+  await step("flow: a click on the Gulf Stream pushes the current of the image there; one inland pushes nothing", async () => {
+    const t0 = await clickAt([-65, 38])
+    const pushed = await clicked(t0)
+    await agrees(pushed, 0.05)
+    expect(pushed.speed < 6, `speed ${pushed.speed}`)
+    expect((await text(page, "#assign-from")) === "—", "a current has no from")
+    const t1 = await clickAt([12, 23])
+    await wait(2000)
+    const after = await page.evaluate(t1 => window.__pushed.filter(p => p.t >= t1 && p.event === "flow:clicked").length, t1)
+    expect(after === 0, `${after} flow:clicked pushed for a click inland`)
+  })
+  await step("flow: nothing thrown, nothing logged by MaplibreX", async () => {
+    const ours = errors.filter(e => e.startsWith("pageerror") || /MaplibreX|flow/i.test(e))
+    expect(ours.length === 0, json(ours))
+  })
   report(errors)
   await context.close()
 }

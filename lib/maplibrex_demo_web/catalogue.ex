@@ -345,6 +345,20 @@ defmodule MaplibrexDemoWeb.Catalogue do
         status: :stable
       },
       %Component{
+        name: :flow_layer,
+        family: :advanced,
+        module: Lib.FlowLayer,
+        summary:
+          gettext(
+            "Particles that follow a vector field, such as wind or ocean currents, with trails coloured by speed, and the flow at a clicked point."
+          ),
+        status: :stable,
+        example_note:
+          gettext(
+            "It runs in the wind and ocean currents scenario, on real data. Its events and attributes are listed here."
+          )
+      },
+      %Component{
         name: :custom_layer,
         family: :advanced,
         module: Lib.CustomLayer,
@@ -500,15 +514,15 @@ defmodule MaplibrexDemoWeb.Catalogue do
         notes: []
       },
       %{
-        id: :particles,
-        title: gettext("WebGL particles"),
+        id: :flow,
+        title: gettext("Wind and ocean currents"),
         summary:
           gettext(
-            "1,000 particles drawn by a custom WebGL layer with its own shaders, whose colour, speed, turbulence and direction are uniforms set from the server."
+            "Particles that follow the wind at 10 m from a NOAA forecast, or the ocean surface currents NOAA measures from space, coloured by speed, with the flow at a clicked point."
           ),
-        components: [:map, :custom_layer, :navigation_control],
+        components: [:map, :flow_layer, :attribution_control, :navigation_control],
         sample_data: false,
-        module: MaplibrexDemoWeb.Scenarios.ParticlesScenario,
+        module: MaplibrexDemoWeb.Scenarios.FlowScenario,
         notes: []
       },
       %{
