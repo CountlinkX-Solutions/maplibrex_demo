@@ -9,7 +9,7 @@
 // test/browser/output/controls/, and exits non-zero when a check fails.
 // Steps marked (probe) drive a library hook directly, where no example
 // renders the case.
-import {base, outDir, launchBrowser, step, wait, waitForMap, waitForIdle, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -138,21 +138,25 @@ async function theme(page, mapId, choice) {
   await settle(page, mapId)
 }
 
-// Away to another component page and back, by the sidebar's live links. The
-// click waits for the map to be idle first: the terrain example under
-// SwiftShader can take seconds a frame while the tiles of a new basemap come
-// in, holding the page's main thread, and a click waits for it (it timed out
-// so on a CI runner, after the theme switch before it).
+// Follows sidebar link `link` with a click from the page itself, and waits
+// for the map `mapId` of the page it opens. page.click waits for the page to
+// handle the click, and leaving the terrain example handles it slowly under
+// SwiftShader: LiveView destroys the view at once, and with it the 3D map.
+// On CI runners that took over page.click's 15 s twice, the server having
+// mounted the next page already. The page clicks in a task of its own, and
+// the wait for the next page's map bounds the whole navigation.
+async function follow(page, link, mapId) {
+  await page.$eval(link, a => { setTimeout(() => a.click()); return true })
+  await page.waitForSelector(`#${mapId} canvas`, {timeout: 60000})
+  await waitForMap(page, mapId)
+}
+
+// Away to another component page and back, by the sidebar's live links.
 async function awayAndBack(page, mapId) {
   const name = new URL(page.url()).pathname.split("/").pop()
-  await waitForIdle(page, mapId)
-  await page.click("#sidebar-item-map", {timeout: 15000})
-  await page.waitForSelector("#example-map canvas", {timeout: 30000})
-  await waitForMap(page, "example-map")
+  await follow(page, "#sidebar-item-map", "example-map")
   await wait(1500)
-  await page.click(`#sidebar-item-${name}`)
-  await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
-  await waitForMap(page, mapId)
+  await follow(page, `#sidebar-item-${name}`, mapId)
   await settle(page, mapId)
 }
 
