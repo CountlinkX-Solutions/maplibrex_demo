@@ -427,6 +427,29 @@ const clickThemes = (page, choices, gaps) => page.evaluate(([choices, gaps]) => 
   }
   next()
 }), [choices, gaps])
+// Clicks the theme switch's `choices` from the page itself, each `pause` ms
+// after the switch before it is in place (the library has set the DEM terrain
+// again: setTerrain in the timeline, see instrument): switches in quick
+// succession, one after the other, however long the machine takes to draw
+// them. Returns the gaps between the clicks, in ms; throws when a switch is
+// not in place after `timeout` ms.
+const clickThemesInTurn = (page, choices, pause = 150, timeout = 30000) => page.evaluate(([choices, pause, timeout, dem]) => new Promise((resolve, reject) => {
+  const at = []
+  const click = i => {
+    at.push(performance.now())
+    const from = window.__tl.length
+    document.querySelector(`#theme-switch [data-theme-choice="${choices[i]}"]`).click()
+    if (i + 1 === choices.length) return resolve(at.slice(1).map((t, j) => Math.round(t - at[j])))
+    const t0 = performance.now()
+    const poll = () => {
+      if (window.__tl.slice(from).some(e => e.ev === "setTerrain" && e.v === dem)) setTimeout(() => click(i + 1), pause)
+      else if (performance.now() - t0 > timeout) reject(new Error(`switch ${i + 1} (${choices[i]}) not in place after ${timeout} ms`))
+      else setTimeout(poll, 20)
+    }
+    poll()
+  }
+  click(0)
+}), [choices, pause, timeout, DEM])
 const quiet = s => [...s.errors, ...s.warnings].filter(l => STYLE_DIFF.test(l) || PRELUDE.test(l) || NOT_DISABLED.test(l))
 
 // Elevation drawn, not only set: the frame as it is (3D), the same camera
@@ -493,39 +516,36 @@ checks.terrain = async () => {
   }
 
   await drop(page, "load")
-  // The clicks are timed by the page, whose timers a slow SwiftShader frame
-  // (the dark basemap takes up to 700 ms a frame) can hold back: six clicks,
-  // and the try counts when at least four switches in a row came 150 to 450
-  // ms apart (140 to 500 allowed for the timers); otherwise it is tried
-  // again, each try's outcome checked all the same, three tries at most.
-  const inRow = gaps => { let best = 0, run = 0; for (const g of gaps) { run = g >= 140 && g <= 500 ? run + 1 : 0; best = Math.max(best, run) } return best + 1 }
-  await step("terrain #78: 4 or more switches 150 to 450 ms apart end on the last style, terrain on, nothing logged, not rebuilt", async () => {
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      const last = attempt % 2 ? "light" : "dark"
-      const choices = last === "dark" ? ["light", "dark", "light", "dark", "light", "dark"] : ["dark", "light", "dark", "light", "dark", "light"]
-      const e0 = p.errors.length, w0 = p.warnings.length, n0 = await tlLength(page)
-      const pushes0 = await page.evaluate(() => window.__pushes.length)
-      await mapEval(page, MAP_T, "window.__styleBefore = map.style; return true")
-      const t0 = await page.evaluate(() => performance.now())
-      const gaps = await clickThemes(page, choices, [150, 450, 220, 380, 300])
-      await until(`${last} in place`, async () => (await sheetName(page, MAP_T)) === names[last] && (await styleUrl(page)).endsWith(last === "dark" ? "/dark" : "/liberty"), 30000)
-      await until("terrain on", async () => (await terrainOf(page)) === DEM, 30000)
-      await settle(page, MAP_T)
-      await wait(1500)
-      const tl = await timeline(page, n0)
-      const calls = tl.filter(e => ["setStyle", "setTerrain", "click"].includes(e.ev)).map(e => `${e.ev}(${e.v})@${ms(e.t - t0)}`)
-      const rebuilt = await mapEval(page, MAP_T, "return map.style !== window.__styleBefore")
-      const logged = [...p.errors.slice(e0), ...p.warnings.slice(w0)]
-      const pushes = (await page.evaluate(n => window.__pushes.slice(n), pushes0)).map(x => x.event)
-      note(`try ${attempt}: clicks ${json(gaps)} ms apart, ending on ${last}; calls: ${calls.join(", ")}`)
-      note(`style "${await sheetName(page, MAP_T)}" (${await styleUrl(page)}); terrain ${await terrainOf(page)}; rebuilt ${rebuilt}; pushed ${json(pushes)}; logged ${json(logged.map(l => l.slice(0, 160)))}`)
-      expect(logged.length === 0, json(logged))
-      expect(!rebuilt, "rebuilt")
-      expect(tl.filter(e => e.ev === "setTerrain" && e.v !== null).length >= 1, "terrain never set again")
-      expect(tl.filter(e => e.ev === "setTerrain").at(-1).v === DEM, "the last setTerrain is not the DEM")
-      if (inRow(gaps) >= 4) return
-    }
-    throw new Error("three tries, and the page never clicked four switches in a row 150 to 450 ms apart")
+  // Six switches in quick succession, clicked by the page, each 150 ms after
+  // the one before is in place. They used to be clicked at fixed gaps (150 to
+  // 450 ms), and a try counted only when four in a row came at those gaps:
+  // a CI runner, drawing a frame of the new basemap with terrain for up to
+  // 3 s, held the page's timers back on three tries in a row. Paced by the
+  // switches, the clicks come as close as the machine allows, and each
+  // switch still lands right after the one before is done.
+  await step("terrain #78: 6 switches, each clicked 150 ms after the one before is in place, end on the last style, terrain on, nothing logged, not rebuilt", async () => {
+    const last = "light"
+    const choices = ["dark", "light", "dark", "light", "dark", "light"]
+    const e0 = p.errors.length, w0 = p.warnings.length, n0 = await tlLength(page)
+    const pushes0 = await page.evaluate(() => window.__pushes.length)
+    await mapEval(page, MAP_T, "window.__styleBefore = map.style; return true")
+    const t0 = await page.evaluate(() => performance.now())
+    const gaps = await clickThemesInTurn(page, choices)
+    await until(`${last} in place`, async () => (await sheetName(page, MAP_T)) === names[last] && (await styleUrl(page)).endsWith("/liberty"), 30000)
+    await until("terrain on", async () => (await terrainOf(page)) === DEM, 30000)
+    await settle(page, MAP_T)
+    await wait(1500)
+    const tl = await timeline(page, n0)
+    const calls = tl.filter(e => ["setStyle", "setTerrain", "click"].includes(e.ev)).map(e => `${e.ev}(${e.v})@${ms(e.t - t0)}`)
+    const rebuilt = await mapEval(page, MAP_T, "return map.style !== window.__styleBefore")
+    const logged = [...p.errors.slice(e0), ...p.warnings.slice(w0)]
+    const pushes = (await page.evaluate(n => window.__pushes.slice(n), pushes0)).map(x => x.event)
+    note(`clicks ${json(gaps)} ms apart, ending on ${last}; calls: ${calls.join(", ")}`)
+    note(`style "${await sheetName(page, MAP_T)}" (${await styleUrl(page)}); terrain ${await terrainOf(page)}; rebuilt ${rebuilt}; pushed ${json(pushes)}; logged ${json(logged.map(l => l.slice(0, 160)))}`)
+    expect(logged.length === 0, json(logged))
+    expect(!rebuilt, "rebuilt")
+    expect(tl.filter(e => e.ev === "setTerrain" && e.v === DEM).length >= choices.length, `the terrain set again ${tl.filter(e => e.ev === "setTerrain" && e.v === DEM).length} times for ${choices.length} switches`)
+    expect(tl.filter(e => e.ev === "setTerrain").at(-1).v === DEM, "the last setTerrain is not the DEM")
   })
   await page.screenshot({path: `${outDir}terrain-rapid-end.png`})
   // At 150 ms and more, each switch here is in place before the next (the
