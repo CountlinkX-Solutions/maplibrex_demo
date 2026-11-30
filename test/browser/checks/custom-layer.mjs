@@ -1,7 +1,7 @@
 // Checks, in a real browser, the unreleased MaplibreX change to
 // <.custom_layer> (#34: it follows its attributes after mount; #27: it goes
 // back to its place after a style change; #78, #81: with terrain on too, and
-// the map's repaint shared) on the demo's particles scenario and the terrain example,
+// the map's repaint shared) on the demo's custom_layer and terrain examples,
 // by reading the MapLibre map and the pixels it draws, not only the assigns:
 //   node test/browser/checks/custom-layer.mjs [check ...]
 //   BASE_URL=http://localhost:4010 node test/browser/checks/custom-layer.mjs   (another server)
@@ -13,6 +13,8 @@
 // where no example renders the case: they edit the layer element's
 // data-config and call its hook's updated(), mount CustomLayerHook on an
 // element of their own, or dispatch the window event a server push arrives as.
+// A probe gives its layer shaders of its own: the layer has no presets since
+// MaplibreX 0.4.0 (#87).
 import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
@@ -157,8 +159,27 @@ function report(name, {errors, warnings, noise}) {
 
 const checks = {}
 
+// Shaders for the probes: points that stay where MaplibreX puts them (they
+// read no u_time), in u_color at u_opacity, u_point_size across.
+const STILL_SHADERS = {
+  vertexShader: `attribute vec2 a_position;
+uniform mat4 u_matrix;
+uniform float u_point_size;
+void main() {
+  gl_Position = u_matrix * vec4(a_position, 0.0, 1.0);
+  gl_PointSize = u_point_size;
+}`,
+  fragmentShader: `precision mediump float;
+uniform vec3 u_color;
+uniform float u_opacity;
+void main() {
+  float alpha = 1.0 - smoothstep(0.3, 0.5, length(gl_PointCoord - vec2(0.5)));
+  gl_FragColor = vec4(u_color, alpha * u_opacity);
+}`
+}
+
 // ---------------------------------------------------------------------------
-const MAP = "scenario-particles-map", LAYER = "scenario-particles-layer"
+const MAP = "example-custom-layer-map", LAYER = "example-custom-layer"
 
 const frame = (page, kind = "blue", mapId = MAP) => mapEval(page, mapId, "return window.__frame(map, arg)", kind)
 const order = (page, mapId = MAP) => mapEval(page, mapId, "return map.getLayersOrder()")
@@ -195,8 +216,8 @@ const alive = (page, n) => mapEval(page, MAP, `
   const r = window.__kept[arg]; const gl = map.painter.context.gl
   return {program: gl.isProgram(r.program.program), buffer: gl.isBuffer(r.buffer)}`, n)
 
-checks.particles = async () => {
-  const p = await open("/scenarios/particles", MAP)
+checks.example = async () => {
+  const p = await open("/components/custom_layer", MAP)
   const {page} = p
   let top
 
@@ -219,27 +240,27 @@ checks.particles = async () => {
     expect(top.moved > 50, `the particles did not move: ${top.moved}`)
     expect(repaint === true, `repaint ${repaint}`)
   })
-  await page.screenshot({path: `${outDir}particles-mount.png`})
+  await page.screenshot({path: `${outDir}example-mount.png`})
 
   await step("uniforms: u_color green from its button is drawn from the first frame after data-config changes", async () => {
-    const first = await afterConfig(page, "green", () => page.click("#scenario-particles-color-green"))
+    const first = await afterConfig(page, "green", () => page.click("#example-custom-layer-color-green"))
     const blue = await frame(page, "blue")
     note(`first frame after the patch: green ${first.count} (mean ${json(first.mean)}), blue ${blue.count}`)
     expect(first.count > 200, `green ${first.count}`)
     expect(blue.count < top.count / 10, `still ${blue.count} blue pixels`)
     expect(json((await config(page)).uniforms.u_color) === json([0.3, 0.85, 0.45]), "data-config")
   })
-  await page.screenshot({path: `${outDir}particles-green.png`})
+  await page.screenshot({path: `${outDir}example-green.png`})
   await step("uniforms: blue again from its button", async () => {
-    const first = await afterConfig(page, "blue", () => page.click("#scenario-particles-color-blue"))
+    const first = await afterConfig(page, "blue", () => page.click("#example-custom-layer-color-blue"))
     note(`first frame: blue ${first.count}`)
     expect(first.count > 200, `blue ${first.count}`)
   })
 
   await step("uniforms: point_size 8 from its slider draws larger particles, 3 smaller again", async () => {
-    const big = await afterConfig(page, "blue", () => slide(page, "#scenario-particles-options input[name=point_size]", 8))
+    const big = await afterConfig(page, "blue", () => slide(page, "#example-custom-layer-options input[name=point_size]", 8))
     await wait(300)
-    const small = await afterConfig(page, "blue", () => slide(page, "#scenario-particles-options input[name=point_size]", 3))
+    const small = await afterConfig(page, "blue", () => slide(page, "#example-custom-layer-options input[name=point_size]", 3))
     note(`blue pixels at point_size 3: ${top.count}, 8: ${big.count}, 3 again: ${small.count}`)
     expect(big.count > top.count * 2.5, `${top.count} -> ${big.count}`)
     expect(small.count < big.count / 2.5, `${big.count} -> ${small.count}`)
@@ -248,7 +269,7 @@ checks.particles = async () => {
   await step("push: the opacity slider pushes u_opacity alone, merged over the uniforms; data-config stays", async () => {
     const attr = (await config(page)).uniforms
     const pushes = p.received.length
-    await slide(page, "#scenario-particles-options input[name=opacity]", 0.2)
+    await slide(page, "#example-custom-layer-options input[name=opacity]", 0.2)
     await until("push received", async () => p.received.length > pushes)
     await wait(300)
     const dim = await frame(page)
@@ -259,24 +280,24 @@ checks.particles = async () => {
     note(`hook uniforms ${json(Object.keys(now))}, u_opacity ${now.u_opacity}, u_color ${json(now.u_color)}; data-config u_opacity ${attr.u_opacity}`)
     note(`blue pixels at opacity 0.8: ${top.count}, mean ${json(top.mean)}; at 0.2: ${dim.count} blue, ${faint.count} faint blue, mean ${json(faint.mean)}`)
     expect(now.u_opacity === 0.2, `u_opacity ${now.u_opacity}`)
-    for (const key of ["u_time", "u_color", "u_speed", "u_turbulence", "u_flow_direction", "u_point_size"]) expect(key in now, `${key} lost by the push`)
+    for (const key of ["u_time", "u_color", "u_speed", "u_point_size"]) expect(key in now, `${key} lost by the push`)
     expect(json((await config(page)).uniforms) === json(attr), "data-config changed")
-    expect(dim.count < top.count / 10 && faint.count > 500, "the particles are not fainter, or gone")
+    expect(dim.count < top.count / 10 && faint.count > top.count / 2, "the particles are not fainter, or gone")
   })
-  await page.screenshot({path: `${outDir}particles-opacity-0.2.png`})
+  await page.screenshot({path: `${outDir}example-opacity-0.2.png`})
   await step("push: the next uniforms attribute (a colour) carries the pushed opacity: still faint", async () => {
-    const green = await afterConfig(page, "green", () => page.click("#scenario-particles-color-green"))
+    const green = await afterConfig(page, "green", () => page.click("#example-custom-layer-color-green"))
     const attr = (await config(page)).uniforms
     note(`data-config u_opacity ${attr.u_opacity}; first frame: ${green.count} green pixels (too faint to count as green)`)
     expect(attr.u_opacity === 0.2 && green.count < 50, `u_opacity ${attr.u_opacity}, green ${green.count}`)
   })
   await step("push: opacity 0.8 pushed, then a colour renders it into the attribute: bright again", async () => {
-    await afterConfig(page, "blue", () => page.click("#scenario-particles-color-blue"))
-    await slide(page, "#scenario-particles-options input[name=opacity]", 0.8)
+    await afterConfig(page, "blue", () => page.click("#example-custom-layer-color-blue"))
+    await slide(page, "#example-custom-layer-options input[name=opacity]", 0.8)
     await wait(1000)
     const pushedBack = await frame(page)
-    await afterConfig(page, "green", () => page.click("#scenario-particles-color-green"))
-    await afterConfig(page, "blue", () => page.click("#scenario-particles-color-blue"))
+    await afterConfig(page, "green", () => page.click("#example-custom-layer-color-green"))
+    await afterConfig(page, "blue", () => page.click("#example-custom-layer-color-blue"))
     await wait(300)
     const back = await frame(page)
     const attr = (await config(page)).uniforms
@@ -286,8 +307,8 @@ checks.particles = async () => {
   await step("push (probe): a push without uniforms is ignored; one with a list warns and changes nothing", async () => {
     const before = await hookEval(page, LAYER, MAP, "return hook._maplibrex_custom_layer.uniforms")
     const warned = p.warnings.length
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent("phx:update_uniforms_scenario-particles-layer", {detail: {}})))
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent("phx:update_uniforms_scenario-particles-layer", {detail: {uniforms: [1, 2]}})))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("phx:update_uniforms_example-custom-layer", {detail: {}})))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("phx:update_uniforms_example-custom-layer", {detail: {uniforms: [1, 2]}})))
     await wait(300)
     const after = await hookEval(page, LAYER, MAP, "return hook._maplibrex_custom_layer.uniforms")
     const added = p.warnings.slice(warned)
@@ -317,7 +338,7 @@ checks.particles = async () => {
 
   let underWater
   await step("before_id \"water\" from its button moves the layer under the water: the particles at sea are covered", async () => {
-    const first = await afterConfig(page, "blue", () => page.click("#scenario-particles-before-id-water"))
+    const first = await afterConfig(page, "blue", () => page.click("#example-custom-layer-before-id-water"))
     await wait(300)
     underWater = await frame(page)
     const where = await place(page)
@@ -325,14 +346,14 @@ checks.particles = async () => {
     expect(where.above === "water", json(where))
     expect(underWater.count < top.count * 0.6, `${top.count} -> ${underWater.count}`)
   })
-  await page.screenshot({path: `${outDir}particles-under-water.png`})
+  await page.screenshot({path: `${outDir}example-under-water.png`})
 
   // The config the server rendered, to put back after the probes.
   const keepConfig = () => page.evaluate(id => { window.__realConfig = document.getElementById(id).dataset.config }, LAYER)
-  await step("shaders (probe): preset wind_flow replaces the layer in its place; the old program and buffer are deleted", async () => {
+  await step("shaders (probe): new shaders replace the layer in its place; the old program and buffer are deleted", async () => {
     await keepConfig()
     const old = await resources(page)
-    await probeConfig(page, "c => { const n = {...c, preset: 'wind_flow'}; delete n.vertexShader; delete n.fragmentShader; return n }")
+    await probeConfig(page, `c => ({...c, ...${json(STILL_SHADERS)}})`)
     await until("replaced", async () => (await mapEval(page, MAP, `return !!map.getLayer("${LAYER}") && map.getLayer("${LAYER}").implementation !== window.__kept[arg].layerObject`, old.kept)))
     await wait(500)
     const now = await resources(page)
@@ -342,16 +363,16 @@ checks.particles = async () => {
     await frame(page)
     await wait(400)
     const drawn = await frame(page)
-    note(`under ${where.above}; old program/buffer ${json(oldAlive)}, new ${json(newAlive)}; blue ${drawn.count}, changed ${drawn.moved} (the preset's shaders do not read u_time)`)
+    note(`under ${where.above}; old program/buffer ${json(oldAlive)}, new ${json(newAlive)}; blue ${drawn.count}, changed ${drawn.moved} (the new shaders do not read u_time)`)
     expect(where.above === "water", json(where))
     expect(!oldAlive.program && !oldAlive.buffer, `old ${json(oldAlive)}`)
     expect(newAlive.program && newAlive.buffer, `new ${json(newAlive)}`)
     expect(drawn.count > 50 && drawn.moved === 0, json(drawn))
   })
-  await step("shaders (probe): a preset it does not know is logged and leaves the layer as it is", async () => {
+  await step("shaders (probe): shaders it cannot use (no fragment shader) are logged and leave the layer as it is", async () => {
     const before = await resources(page)
     const errorsBefore = p.errors.length
-    await probeConfig(page, "c => ({...c, preset: 'plasma'})")
+    await probeConfig(page, "c => { const n = {...c}; delete n.fragmentShader; return n }")
     await wait(500)
     const after = await resources(page)
     const logged = p.errors.slice(errorsBefore)
@@ -373,7 +394,7 @@ checks.particles = async () => {
   })
 
   await step("before_id nil from its button puts the layer back on top", async () => {
-    await afterConfig(page, "blue", () => page.click("#scenario-particles-before-id-nil"))
+    await afterConfig(page, "blue", () => page.click("#example-custom-layer-before-id-nil"))
     await wait(300)
     const back = await frame(page)
     const where = await place(page)
@@ -384,7 +405,7 @@ checks.particles = async () => {
 
   const zoom = async z => { await mapEval(page, MAP, "map.jumpTo({zoom: arg}); return true", z); await wait(1200) }
   await step("min_zoom 2 from its button hides the layer at zoom 1.6, shows it at 2.5", async () => {
-    await page.click("#scenario-particles-min-zoom-2")
+    await page.click("#example-custom-layer-min-zoom-2")
     await until("minzoom 2", async () => (await mapEval(page, MAP, `return map.getLayer("${LAYER}").minzoom`)) === 2)
     await wait(300)
     const hidden = await frame(page)
@@ -396,7 +417,7 @@ checks.particles = async () => {
   await step("min_zoom nil adds the layer again without the bound: drawn at zoom 1.6, on top", async () => {
     await zoom(1.6)
     const old = await resources(page)
-    await page.click("#scenario-particles-min-zoom-nil")
+    await page.click("#example-custom-layer-min-zoom-nil")
     await until("no minzoom", async () => !(await mapEval(page, MAP, `return map.getLayer("${LAYER}").minzoom`)))
     await wait(500)
     const now = await resources(page)
@@ -407,13 +428,13 @@ checks.particles = async () => {
     expect(shown.count > 200 && where.index === where.of - 1, json({shown: shown.count, where}))
   })
   await step("max_zoom 3 from its button: drawn at zoom 1.6, hidden at 3.5; nil draws it at 3.5", async () => {
-    await page.click("#scenario-particles-max-zoom-3")
+    await page.click("#example-custom-layer-max-zoom-3")
     await until("maxzoom 3", async () => (await mapEval(page, MAP, `return map.getLayer("${LAYER}").maxzoom`)) === 3)
     await wait(300)
     const shown = await frame(page)
     await zoom(3.5)
     const hidden = await frame(page)
-    await page.click("#scenario-particles-max-zoom-nil")
+    await page.click("#example-custom-layer-max-zoom-nil")
     await until("no maxzoom", async () => (await mapEval(page, MAP, `return map.getLayer("${LAYER}").maxzoom`)) !== 3)
     await wait(500)
     const again = await frame(page)
@@ -425,7 +446,7 @@ checks.particles = async () => {
   // Style changes ------------------------------------------------------------
   const basemap = async name => {
     const style = await mapEval(page, MAP, "window.__style = map.style; return true")
-    await page.click(`#scenario-particles-basemap-${name}`)
+    await page.click(`#example-custom-layer-basemap-${name}`)
     // A layer only that basemap has.
     const marker = {dark: "landcover_glacier", fiord: "park"}[name]
     await until(`basemap ${name}`, async () => (await order(page)).includes(marker), 30000)
@@ -440,16 +461,16 @@ checks.particles = async () => {
     expect(where.index === where.of - 1, json(where))
     expect(drawn.count > top.count * 0.6, `blue ${drawn.count}`)
   })
-  await page.screenshot({path: `${outDir}particles-fiord.png`})
+  await page.screenshot({path: `${outDir}example-fiord.png`})
   await step("style (URL): under the water on fiord, then dark: under the water of the new style", async () => {
-    await page.click("#scenario-particles-before-id-water")
+    await page.click("#example-custom-layer-before-id-water")
     await until("under water", async () => (await place(page)).above === "water")
     const onFiord = await frame(page)
     await basemap("dark")
     const where = await place(page)
     const drawn = await frame(page)
     note(`fiord: ${onFiord.count} blue under its water; dark: under ${where.above}, ${drawn.count} blue (${underWater.count} before the switches)`)
-    await page.click("#scenario-particles-before-id-nil")
+    await page.click("#example-custom-layer-before-id-nil")
     await until("on top", async () => { const w = await place(page); return w.index === w.of - 1 })
     expect(where.above === "water", json(where))
     expect(drawn.count > 0 && drawn.count < top.count * 0.6, `blue ${drawn.count}`)
@@ -488,7 +509,7 @@ checks.particles = async () => {
     await basemap("fiord")
     await basemap("dark")
   })
-  await page.screenshot({path: `${outDir}particles-after-styles.png`})
+  await page.screenshot({path: `${outDir}example-after-styles.png`})
 
   await step("navigation: live-navigating away removes map and layer with no console error", async () => {
     const before = p.errors.length
@@ -499,7 +520,7 @@ checks.particles = async () => {
     expect(!left, "the map is still there")
     expect(p.errors.length === before, json(p.errors.slice(before)))
   })
-  report("particles scenario", p)
+  report("custom_layer example", p)
   await p.context.close()
 }
 
@@ -526,13 +547,13 @@ const listeners = (page, mapId) => mapEval(page, mapId, `
 const MAGENTA = {u_color: [1, 0, 1], u_opacity: 1.0, u_point_size: 6.0}
 
 checks.removal = async () => {
-  const p = await open("/scenarios/particles", MAP)
+  const p = await open("/components/custom_layer", MAP)
   const {page} = p
   await step("(probe) a second layer mounted with min_zoom 1 and max_zoom 2 has that range at mount, and is drawn", async () => {
     await page.evaluate(() => { window.__baseline = null })
     const baseline = await listeners(page, MAP)
     await page.evaluate(b => { window.__baseline = b }, baseline)
-    await mountProbe(page, MAP, {id: "probe-layer", preset: "ocean_currents", uniforms: MAGENTA, minZoom: 1, maxZoom: 2})
+    await mountProbe(page, MAP, {id: "probe-layer", ...STILL_SHADERS, uniforms: MAGENTA, minZoom: 1, maxZoom: 2})
     await until("probe layer on the map", async () => (await order(page)).includes("probe-layer"))
     await wait(500)
     const range = await mapEval(page, MAP, `const l = map.getLayer("probe-layer"); return [l.minzoom, l.maxzoom]`)
@@ -568,8 +589,8 @@ checks.removal = async () => {
     expect(json(after) === json(baseline), "listeners differ from before the mount")
   })
   // The last animated layer gone, map.repaint is the page's own value again
-  // (#81): false, as the map had it before the scenario's layer came.
-  await step("(probe) the scenario's own layer removed: gone from the map, program and buffer deleted, map.repaint back to false", async () => {
+  // (#81): false, as the map had it before the example's layer came.
+  await step("(probe) the example's own layer removed: gone from the map, program and buffer deleted, map.repaint back to false", async () => {
     await hookEval(page, LAYER, MAP, "window.__own = hook._maplibrex_custom_layer.layer.resources; hook.destroyed(); return true")
     await wait(500)
     const gone = await mapEval(page, MAP, `const gl = map.painter.context.gl, r = window.__own
@@ -600,7 +621,7 @@ checks.terrain = async () => {
   await until("terrain on", async () => (await terrain()) === "example-terrain-dem", 30000)
   await mapEval(page, mapId, "map.jumpTo({zoom: 2, pitch: 0, bearing: 0}); return true")
   await settle(page, mapId)
-  await mountProbe(page, mapId, {id: "probe-terrain-layer", preset: "ocean_currents", uniforms: {...MAGENTA, u_time: 0}})
+  await mountProbe(page, mapId, {id: "probe-terrain-layer", ...STILL_SHADERS, uniforms: {...MAGENTA, u_time: 0}})
   await until("probe layer on the map", async () => (await order(page, mapId)).includes("probe-terrain-layer"))
   await wait(800)
   const own = () => probe(page, "probe-terrain-layer", mapId, `

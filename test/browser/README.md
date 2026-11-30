@@ -74,7 +74,7 @@ node checks/theme.mjs /components/marker /scenarios/heatmap
 | `map-attributes` | The opening flight (#56), map attributes after mount (#25, #26), marker popups (#35, #36), the popup's default anchor (#37), the JS helpers (#22) | fly, fly_replay_race, no_fly, map_assigns, marker, popup, geojson |
 | `popup-slot` | A popup shows its slot's own elements (#66), one without a position stays closed (#65), the library's keyframes leave `animate-spin` alone (#72) | content, no_position, spin |
 | `controls` | The map controls (#3, #19, #38, #39, #40, #58) and the terrain control | navigation, scale, fullscreen, geolocate, attribution, control, control_button, control_group, zoom_range, terrain |
-| `custom-layer` | `<.custom_layer>` follows its attributes (#34), keeps its place after a style change (#27), with terrain on (#78, #81) | particles, removal, terrain |
+| `custom-layer` | `<.custom_layer>`, on its example, follows its attributes (#34), keeps its place after a style change (#27), with terrain on (#78, #81) | example, removal, terrain |
 | `small-fixes` | before_id (#10), debug (#21), tms (#24), minimum zoom (#59), reduced motion (#61), geolocate defaults (#76), fractional zoom_range (#77) | deckgl, debug, tms, minzoom, motion, geolocate, zoomrange |
 | `terrain-style` | Style changes with terrain on (#78), terrain removal (#60), shared repaint (#81), presets (#80), the globe (#74) | terrain, animated, own_repaint, control, flat, shots, removal, layers, presets, globe, plain |
 | `theme` | The basemap follows the page's theme on every example and scenario, without a flash of the other basemap, keeping the example's layers, terrain and sky | one per page |

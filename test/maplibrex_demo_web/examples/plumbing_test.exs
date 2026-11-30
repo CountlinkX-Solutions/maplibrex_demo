@@ -4,16 +4,23 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
   import Phoenix.LiveViewTest
 
   alias MaplibrexDemoWeb.Catalogue
-  alias MaplibrexDemoWeb.Examples.{BackgroundLayerExample, RasterTileSourceExample}
+
+  alias MaplibrexDemoWeb.Examples.{
+    BackgroundLayerExample,
+    CustomLayerExample,
+    RasterTileSourceExample
+  }
+
   alias MaplibrexDemoWeb.Scenarios.{DeckglScenario, HeatmapScenario, ParticlesScenario}
 
   # The basemap of every example and scenario follows the page's light or
   # dark theme. These keep one style in both themes: two examples whose
-  # blank style leaves the whole map to their own layers, and three
-  # scenarios whose data is drawn for a dark ground.
+  # blank style leaves the whole map to their own layers, and an example and
+  # three scenarios whose data is drawn for a dark ground.
   @one_style [
     BackgroundLayerExample,
     RasterTileSourceExample,
+    CustomLayerExample,
     DeckglScenario,
     HeatmapScenario,
     ParticlesScenario
@@ -46,7 +53,7 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
   end
 
   test "there is an example or scenario for every theme check" do
-    assert length(modules()) == 33
+    assert length(modules()) == 34
     assert Enum.all?(@one_style, &(&1 in modules()))
   end
 

@@ -12,9 +12,10 @@ const examples = ["map", "marker", "popup", "geojson_layer", "circle_layer", "li
   "symbol_layer", "heatmap_layer", "fill_extrusion_layer", "background_layer", "raster_layer",
   "hillshade_layer", "vector_tile_source", "raster_tile_source", "raster_dem_source", "image_source",
   "navigation_control", "scale_control", "attribution_control", "fullscreen_control",
-  "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain", "sky"]
+  "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain", "sky",
+  "custom_layer"]
 const scenarios = ["terrain_3d", "heatmap", "buildings", "particles", "deckgl"]
-const ONE_STYLE = ["/components/background_layer", "/components/raster_tile_source",
+const ONE_STYLE = ["/components/background_layer", "/components/raster_tile_source", "/components/custom_layer",
   "/scenarios/heatmap", "/scenarios/particles", "/scenarios/deckgl"]
 const LIGHT = /\/styles\/(liberty|positron|bright)$/
 const DARK = /\/styles\/(dark|fiord)$/
