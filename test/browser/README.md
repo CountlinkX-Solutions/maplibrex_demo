@@ -1,0 +1,122 @@
+# Browser checks
+
+Each file in `checks/` opens the demo's pages in headless Chromium, drives
+them (clicks, the theme switch, LiveView patches, probe hooks) and reads the
+MapLibre map itself: its camera, layers, sources, controls, popups and the
+pixels it draws, not only the assigns. A check prints one `ok` or `FAIL` line
+per step and exits 1 when any step fails, when a name given to it is unknown,
+or when it throws.
+
+They need network access, as the demo does: the basemaps, elevation tiles and
+imagery come from public services. WebGL comes from SwiftShader, so no GPU is
+needed.
+
+## Setting up
+
+Once, after `mix setup` in the repository:
+
+```bash
+cd test/browser
+npm ci
+npm run install-browser   # the Chromium build this Playwright release drives
+```
+
+On a Linux machine without Chromium's system libraries, install them too:
+`npx playwright-core install --with-deps chromium-headless-shell` (it uses
+`sudo apt-get`).
+
+## Running
+
+From `test/browser/`:
+
+```bash
+npm run check                         # every check, against http://localhost:4003
+npm run check -- theme globe          # some of them
+BASE_URL=http://localhost:4010 npm run check -- controls
+
+npm run serve                         # start the demo on a free port, run every check, stop it
+npm run serve -- curtain
+MAPLIBREX_PATH=../maplibrex npm run serve -- popup-slot   # against a library checkout
+```
+
+`npm run check` needs a demo already running (`mix phx.server`). After the
+library's Elixir code changes, restart that server: a dev server does not
+reload a dependency's Elixir code.
+
+`npm run serve` runs `mix phx.server` itself, in the repository, with your
+environment: `MAPLIBREX_PATH` is read by `mix.exs` as usual, relative to the
+repository. It waits for the page to answer and for the asset watchers' first
+build, runs the checks, and stops the server and its watchers.
+
+The runner runs the checks one after the other and ends with a summary.
+To run part of one check, run its file with the parts' names:
+
+```bash
+node checks/controls.mjs navigation geolocate
+node checks/theme.mjs /components/marker /scenarios/heatmap
+```
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `BASE_URL` | `http://localhost:4003` | The demo the checks open (`BASE` is read too) |
+| `BROWSER_OUTPUT` | `test/browser/output` | Where each check writes `<check>/`: its screenshots and `check.log`; `--serve` adds `server.log` |
+| `LIVE` | unset | `1` prints each step as it starts and the page's console as it comes (the checks that support it) |
+| `SERVE_TIMEOUT` | `600` | Seconds `npm run serve` waits for the server to answer |
+
+`output/` is git-ignored.
+
+## The checks
+
+| Check | What it covers | Parts |
+| --- | --- | --- |
+| `scenarios-and-examples` | The examples of the second batch and the five scenarios | marker, geojson, controls, dem, terrain, terrain3d, heatmap, buildings, particles, deckgl |
+| `layers-and-controls` | The layer, source and control examples of the third batch, and the marker popup issues | hillshade, popup, attribution, geolocate, control, control_button, control_group, zoom_range, vector, raster, image, circle, line, fill, symbol, heatmap, extrusion, background, raster_layer, nested, marker_issues |
+| `map-attributes` | The opening flight (#56), map attributes after mount (#25, #26), marker popups (#35, #36), the popup's default anchor (#37), the JS helpers (#22) | fly, fly_replay_race, no_fly, map_assigns, marker, popup, geojson |
+| `popup-slot` | A popup shows its slot's own elements (#66), one without a position stays closed (#65), the library's keyframes leave `animate-spin` alone (#72) | content, no_position, spin |
+| `controls` | The map controls (#3, #19, #38, #39, #40, #58) and the terrain control | navigation, scale, fullscreen, geolocate, attribution, control, control_button, control_group, zoom_range, terrain |
+| `custom-layer` | `<.custom_layer>` follows its attributes (#34), keeps its place after a style change (#27), with terrain on (#78, #81) | particles, removal, terrain |
+| `small-fixes` | before_id (#10), debug (#21), tms (#24), minimum zoom (#59), reduced motion (#61), geolocate defaults (#76), fractional zoom_range (#77) | deckgl, debug, tms, minzoom, motion, geolocate, zoomrange |
+| `terrain-style` | Style changes with terrain on (#78), terrain removal (#60), shared repaint (#81), presets (#80), the globe (#74) | terrain, animated, own_repaint, control, flat, shots, removal, layers, presets, globe, plain |
+| `theme` | The basemap follows the page's theme on every example and scenario, without a flash of the other basemap, keeping the example's layers | one per page |
+| `globe` | The map example opens on the globe, flies on it, lands, and keeps it through replay and a basemap switch | |
+| `curtain` | The map example's curtain covers the first paint, lifts after the first idle, and the flight starts after it | |
+| `map-recreate` | A map element re-created under the same id gets back the components that outlive it (#82) | |
+
+Before they were tracked here they were hand-run scripts named `d2`, `d3`,
+`v030`, `popup66`, `controls`, `customlayer`, `smallfixes`, `terrainstyle`,
+`theme`, `globe`, `curtain` and `recreate`, in that order of the table.
+
+## Writing a check
+
+A check is a module in `checks/` that imports what it shares from
+`support/harness.mjs`:
+
+```js
+import {base, outDir, launchBrowser, step, expect, runChecks, finish} from "../support/harness.mjs"
+
+const browser = await launchBrowser()
+const checks = {}
+
+checks.marker = async () => {
+  const page = await (await browser.newContext()).newPage()
+  await page.goto(`${base}/components/marker`)
+  await step("marker: the map draws", async () => {
+    expect(await page.$("#example-marker-map canvas"), "no canvas")
+  })
+  await page.screenshot({path: `${outDir}marker.png`})
+}
+
+await runChecks(checks)   // all of them, or the ones named on the command line
+await finish(browser)     // closes the browser and exits 1 on any FAIL
+```
+
+`check(ok, label, detail)` and `fail(label, detail)` print a line without a
+function to run. CI picks up a new file in `checks/` by itself.
+
+## In CI
+
+`.github/workflows/browser-checks.yml` runs one job per check: it builds the
+demo, runs `npm run serve -- <check>`, and uploads `output/` as an artifact
+when the check fails. `ci.yml` calls it on pull requests and on pushes to
+`main`. Its `maplibrex-ref` input builds the demo against a MaplibreX ref
+instead of the Hex release, for the library's CI to call.
