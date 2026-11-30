@@ -570,10 +570,11 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.3.0 changelog and
-  its closed issues; the items are the faults the statuses cited before
-  0.3.0. The issues the library moved to 0.4.0 are still open, and the
-  statuses cite the ones that limit a component.
+  `:published` once Hex has it. Source: the library's 0.4.0 changelog and
+  its closed issues; the items are the faults the statuses and the overview
+  cited under 0.3.0 (the sky, #14; deck.gl on maplibre-gl 6, #11; every
+  event pushed, #45), the custom layer's presets that went to the new
+  `flow_layer` (#86, #87), and two fixes the demo's pages show (#47, #94).
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -581,59 +582,52 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.3.0"
+    version = "0.4.0"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [21, 25, 26],
+          issues: [45],
           text:
             gettext(
-              "The map uses the configured defaults, turns on debug logging with `debug={true}`, and applies changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` and `attribution_control` after mount."
+              "A component pushes only the events its `events` attribute names, or every one with `events={:all}`, so a LiveView needs no catch-all `handle_event/3` clause; a layer that asks for no feature event no longer listens to every pointer move."
             )
         },
         %{
-          issues: [35, 36, 37],
+          issues: [14],
           text:
             gettext(
-              "A marker's popup opens above the marker and can be added, removed or emptied after mount; a popup with the default `anchor` no longer makes MapLibre throw."
+              "`<.sky>` draws MapLibre's sky, and takes MapLibre's sky properties as its attributes."
             )
         },
         %{
-          issues: [22],
+          issues: [11],
           text:
             gettext(
-              "The JS commands of `geojson_layer` and `popup` act in the browser instead of pushing an event to the LiveView."
+              "`<.deckgl_layer>` draws through `@deck.gl/maplibre`, on maplibre-gl 6 from 6.9.1 as on 5; several on one map draw together, and each pushes the clicks on its own layer."
             )
         },
         %{
-          issues: [3, 38, 39],
+          issues: [86, 87],
           text:
             gettext(
-              "The control components and `zoom_range` follow their assigns after mount; a `<.control_button>` stays inside its `<.control_group>`, and `orientation=\"horizontal\"` lays the group out in a row."
+              "The `wind_flow` and `ocean_currents` presets of `<.custom_layer>`, which drew still points, move to the new `<.flow_layer>`, whose particles follow a vector field such as wind or ocean currents."
             )
         },
         %{
-          issues: [19, 40],
+          issues: [47],
           text:
             gettext(
-              "`<.terrain_control enabled={true}>` works at mount and turns its terrain off when removed; `show_user_heading={false}` on `<.geolocate_control>` no longer hides the location dot, and `geolocate:user_location_updated` reports the user's position."
+              "`<.geojson_layer>` and `<.deckgl_layer>` send their data to the browser only when it changes, not with every change to another attribute."
             )
         },
         %{
-          issues: [10, 24],
+          issues: [94],
           text:
             gettext(
-              "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
-            )
-        },
-        %{
-          issues: [34, 27],
-          text:
-            gettext(
-              "`<.custom_layer>` follows changes to its uniforms and other attributes after mount, and goes back above the basemap after a change of map style."
+              "Quick basemap switches no longer make maplibre-gl throw from its render loop."
             )
         }
       ]

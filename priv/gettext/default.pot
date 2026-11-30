@@ -1288,59 +1288,14 @@ msgstr ""
 msgid "The browser shared its position."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:600
-#, elixir-autogen, elixir-format
-msgid "A marker's popup opens above the marker and can be added, removed or emptied after mount; a popup with the default `anchor` no longer makes MapLibre throw."
-msgstr ""
-
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:122
-#, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is merged on the library's main branch but not yet published on Hex."
-msgstr ""
-
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:127
-#, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes markers, popups, the control components, custom_layer and the map's own attributes follow their assigns after mount, as layers, sources and terrain do since 0.2.0. It is published on Hex."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:607
-#, elixir-autogen, elixir-format
-msgid "The JS commands of `geojson_layer` and `popup` act in the browser instead of pushing an event to the LiveView."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:614
-#, elixir-autogen, elixir-format
-msgid "The control components and `zoom_range` follow their assigns after mount; a `<.control_button>` stays inside its `<.control_group>`, and `orientation=\"horizontal\"` lays the group out in a row."
-msgstr ""
-
 #: lib/maplibrex_demo_web/live/overview_live.ex:514
 #, elixir-autogen, elixir-format
 msgid "The demo itself runs MaplibreX %{hex}, the latest release on Hex."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:593
-#, elixir-autogen, elixir-format
-msgid "The map uses the configured defaults, turns on debug logging with `debug={true}`, and applies changes to `bounds`, `max_bounds`, the zoom and pitch limits, `interactive` and `attribution_control` after mount."
-msgstr ""
-
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:206
 #, elixir-autogen, elixir-format
 msgid "What does not fully work yet in MaplibreX %{version}, the latest release on Hex, which this demo runs. Every status that is not stable links to the library issue that explains it."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:635
-#, elixir-autogen, elixir-format
-msgid "`<.custom_layer>` follows changes to its uniforms and other attributes after mount, and goes back above the basemap after a change of map style."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:621
-#, elixir-autogen, elixir-format
-msgid "`<.terrain_control enabled={true}>` works at mount and turns its terrain off when removed; `show_user_heading={false}` on `<.geolocate_control>` no longer hides the location dot, and `geolocate:user_location_updated` reports the user's position."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:628
-#, elixir-autogen, elixir-format
-msgid "`before_id` on `<.deckgl_layer>` and `tms` on `<.raster_tile_source>` take effect."
 msgstr ""
 
 #: lib/maplibrex_demo_web/scenarios/deckgl_scenario.html.heex:101
@@ -1456,4 +1411,44 @@ msgstr ""
 #: lib/maplibrex_demo_web/live/overview_live.ex:212
 #, elixir-autogen, elixir-format
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:594
+#, elixir-autogen, elixir-format
+msgid "A component pushes only the events its `events` attribute names, or every one with `events={:all}`, so a LiveView needs no catch-all `handle_event/3` clause; a layer that asks for no feature event no longer listens to every pointer move."
+msgstr ""
+
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:122
+#, elixir-autogen, elixir-format
+msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is merged on the library's main branch but not yet published on Hex."
+msgstr ""
+
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:127
+#, elixir-autogen, elixir-format
+msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is published on Hex."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:629
+#, elixir-autogen, elixir-format
+msgid "Quick basemap switches no longer make maplibre-gl throw from its render loop."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:615
+#, elixir-autogen, elixir-format
+msgid "The `wind_flow` and `ocean_currents` presets of `<.custom_layer>`, which drew still points, move to the new `<.flow_layer>`, whose particles follow a vector field such as wind or ocean currents."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:608
+#, elixir-autogen, elixir-format
+msgid "`<.deckgl_layer>` draws through `@deck.gl/maplibre`, on maplibre-gl 6 from 6.9.1 as on 5; several on one map draw together, and each pushes the clicks on its own layer."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:622
+#, elixir-autogen, elixir-format
+msgid "`<.geojson_layer>` and `<.deckgl_layer>` send their data to the browser only when it changes, not with every change to another attribute."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:601
+#, elixir-autogen, elixir-format
+msgid "`<.sky>` draws MapLibre's sky, and takes MapLibre's sky properties as its attributes."
 msgstr ""
