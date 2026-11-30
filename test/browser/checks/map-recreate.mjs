@@ -18,7 +18,7 @@
 // After each re-creation, a component mounted later must reach the new map
 // (the registry holds it).
 //   node test/browser/checks/map-recreate.mjs
-import {base as BASE, launchBrowser, check as report, wait, json, finish} from "../support/harness.mjs"
+import {base as BASE, launchBrowser, check as report, wait, waitForMap, json, finish} from "../support/harness.mjs"
 const browser = await launchBrowser()
 
 const context = await browser.newContext({viewport: {width: 1440, height: 900}})
@@ -114,6 +114,7 @@ async function lateComponent(label, mapId) {
   const mapId = "example-map"
   await page.goto(`${BASE}/components/map`, {waitUntil: "networkidle"})
   await page.waitForSelector(`#${mapId} canvas`)
+  await waitForMap(page, mapId)
   await until(() => settled(mapId), 30000)
   await wait(4000)
   await until(() => settled(mapId), 15000)
@@ -179,6 +180,7 @@ for (const {path, mapId, expect} of pages) {
   const label = `${path}: element replaced in one patch`
   await page.goto(`${BASE}/components/${path}`, {waitUntil: "networkidle"})
   await page.waitForSelector(`#${mapId} canvas`)
+  await waitForMap(page, mapId)
   await until(() => settled(mapId), 30000)
   await wait(4000)
   if (expect.terrain) await until(async () => (await snapshot(mapId, expect))?.terrain === expect.terrain, 15000)

@@ -1,7 +1,7 @@
 // Drives the D2 examples and scenarios in a browser and checks that the map
 // itself changed, not only the assigns.
 //   node test/browser/checks/scenarios-and-examples.mjs [check ...]
-import {base, outDir, launchBrowser, step, wait, expect, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -13,6 +13,7 @@ async function open(path, mapId) {
   page.on("pageerror", e => errors.push(`pageerror: ${e.message}`))
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 20000})
+  await waitForMap(page, mapId)
   await wait(4000)
   return {page, context, errors}
 }
@@ -21,10 +22,7 @@ async function open(path, mapId) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
@@ -411,10 +409,9 @@ checks.particles = async () => {
   const mapId = "scenario-particles-map", layer = "scenario-particles-layer"
   const {page, context, errors} = await open("/scenarios/particles", mapId)
   const hookUniforms = () => page.evaluate(id => {
-    const el = document.getElementById(id); let view; window.liveSocket.owner(el, v => { view = v })
     // The uniforms the layer draws with: since #34 the hook keeps them on
     // its CustomLayer, where it kept a `currentConfig` before.
-    return view.getHook(el)._maplibrex_custom_layer.uniforms
+    return window.__liveHook(id)._maplibrex_custom_layer.uniforms
   }, layer)
   await step("particles: the custom layer is on the map and animating", async () => {
     const s = await mapEval(page, mapId, `return [map.getLayer("${layer}") && map.getLayer("${layer}").type, map.repaint]`)

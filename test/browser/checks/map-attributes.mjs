@@ -9,7 +9,7 @@
 // have compiled the library's Elixir code from the checkout under test: a
 // dev server does not reload a dependency's Elixir code, so restart it after
 // the library changes.
-import {base, outDir, launchBrowser, step, fail, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, fail, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -66,6 +66,7 @@ async function open(path, mapId, {reducedMotion} = {}) {
   if (reducedMotion) await page.emulateMedia({reducedMotion})
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 20000})
+  await waitForMap(page, mapId)
   return {page, context, errors, warnings, sent}
 }
 
@@ -73,20 +74,14 @@ async function open(path, mapId, {reducedMotion} = {}) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
 // Runs `body` with `hook`, the LiveView hook of element `id`.
 const hookEval = (page, id, body, arg) =>
   page.evaluate(([id, body, arg]) => {
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", "arg", body)(view.getHook(el), arg)
+    return new Function("hook", "arg", body)(window.__liveHook(id), arg)
   }, [id, body, arg])
 
 const camera = (page, mapId) => mapEval(page, mapId, "return {center: map.getCenter().toArray(), zoom: map.getZoom(), moving: map.isMoving()}")
@@ -445,10 +440,7 @@ checks.marker = async () => {
 const clickThen = (page, buttonId, id, body) =>
   page.evaluate(([buttonId, id, body]) => {
     document.getElementById(buttonId).click()
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", body)(view.getHook(el))
+    return new Function("hook", body)(window.__liveHook(id))
   }, [buttonId, id, body])
 
 checks.popup = async () => {
@@ -513,10 +505,7 @@ checks.popup = async () => {
 const clickThenMap = (page, buttonId, mapId, body, arg) =>
   page.evaluate(([buttonId, mapId, body, arg]) => {
     document.getElementById(buttonId).click()
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("map", "arg", body)(view.getHook(el)._maplibrex.map, arg)
+    return new Function("map", "arg", body)(window.__liveMap(mapId), arg)
   }, [buttonId, mapId, body, arg])
 
 checks.geojson = async () => {

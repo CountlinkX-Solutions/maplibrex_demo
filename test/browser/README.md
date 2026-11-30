@@ -113,6 +113,20 @@ await finish(browser)     // closes the browser and exits 1 on any FAIL
 `check(ok, label, detail)` and `fail(label, detail)` print a line without a
 function to run. CI picks up a new file in `checks/` by itself.
 
+To read or drive a map through its hook, wait for it first, after every
+navigation: the canvas can be there while LiveView has not joined yet, or has
+dropped the view to reload a page that was too busy drawing to answer.
+Every page of a context `launchBrowser` opens has the lookups in it:
+
+```js
+await waitForMap(page, "example-marker-map")   // joined, connected, the hook has its map
+const zoom = await page.evaluate(id => window.__liveMap(id).getZoom(), "example-marker-map")
+const open = await page.evaluate(id => window.__liveHook(id)._maplibrex_popup.popup.isOpen(), "example-popup")
+```
+
+`window.__liveMap(el)` and `window.__liveHook(el)` take the element or its id
+and throw, saying what is missing, instead of returning `undefined`.
+
 ## In CI
 
 `.github/workflows/browser-checks.yml` runs one job per check: it builds the

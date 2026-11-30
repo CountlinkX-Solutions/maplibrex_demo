@@ -9,7 +9,7 @@
 // test/browser/output/controls/, and exits non-zero when a check fails.
 // Steps marked (probe) drive a library hook directly, where no example
 // renders the case.
-import {base, outDir, launchBrowser, step, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -44,6 +44,7 @@ async function open(path, mapId, contextOptions = {}) {
   }))
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
+  await waitForMap(page, mapId)
   await settle(page, mapId)
   return {page, context, errors, warnings, sent}
 }
@@ -52,20 +53,14 @@ async function open(path, mapId, contextOptions = {}) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
 // Runs `body` with `hook`, the LiveView hook of element `id`.
 const hookEval = (page, id, body, arg) =>
   page.evaluate(([id, body, arg]) => {
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", "arg", body)(view.getHook(el), arg)
+    return new Function("hook", "arg", body)(window.__liveHook(id), arg)
   }, [id, body, arg])
 
 async function settle(page, mapId, timeout = 30000) {
@@ -92,9 +87,8 @@ const COMPONENTS = '[phx-hook$="ControlHook"], [phx-hook="ControlGroupHook"], [p
 const corners = (page, mapId) => page.evaluate(([mapId, COMPONENTS]) => {
   const owner = new Map()
   for (const el of document.querySelectorAll(COMPONENTS)) {
-    let view
-    try { window.liveSocket.owner(el, v => { view = v }) } catch (_) {}
-    const hook = view && view.getHook(el)
+    let hook = null
+    try { hook = window.__liveHook(el) } catch (_) {}
     const element = hook && hook._maplibrex_control && hook._maplibrex_control.element
     if (element) owner.set(element, el.id)
   }
@@ -149,9 +143,11 @@ async function awayAndBack(page, mapId) {
   const name = new URL(page.url()).pathname.split("/").pop()
   await page.click("#sidebar-item-map", {timeout: 15000})
   await page.waitForSelector("#example-map canvas", {timeout: 30000})
+  await waitForMap(page, "example-map")
   await wait(1500)
   await page.click(`#sidebar-item-${name}`)
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
+  await waitForMap(page, mapId)
   await settle(page, mapId)
 }
 

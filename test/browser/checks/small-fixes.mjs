@@ -17,7 +17,7 @@
 // outside the LiveView, with the data-config the component renders for that
 // case (printed by `mix run` from the component itself; see CONFIGS), or
 // dispatch the browser event a JS command or a server push arrives as.
-import {base, outDir, launchBrowser, step, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -125,6 +125,7 @@ async function open(path, mapId, contextOptions = {}, {initScript, settleMap = t
   if (path) {
     await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
     await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
+    await waitForMap(page, mapId)
     if (settleMap) await settle(page, mapId)
   }
   return p
@@ -138,22 +139,14 @@ const mapEval = (page, mapId, body, arg) =>
     const probe = window.__probes && window.__probes[mapId]
     let map
     if (probe) map = probe._maplibrex.map
-    else {
-      const el = document.getElementById(mapId)
-      let view
-      window.liveSocket.owner(el, v => { view = v })
-      map = view.getHook(el)._maplibrex.map
-    }
+    else map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
 // Runs `body` with `hook`, the LiveView hook of element `id`.
 const hookEval = (page, id, body, arg) =>
   page.evaluate(([id, body, arg]) => {
-    const el = document.getElementById(id)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return new Function("hook", "arg", body)(view.getHook(el), arg)
+    return new Function("hook", "arg", body)(window.__liveHook(id), arg)
   }, [id, body, arg])
 
 // Mounts library hook `hook` on an element of the probe's own, outside the
@@ -400,6 +393,7 @@ checks.debug = async () => {
     const before = q.logs.length
     await q.page.click("#sidebar-item-map")
     await q.page.waitForSelector("#example-map canvas", {timeout: 30000})
+    await waitForMap(q.page, "example-map")
     await settle(q.page, "example-map")
     const lines = q.logs.slice(before)
     note(`${lines.length} line(s), e.g. ${json(lines.slice(0, 3).map(l => l.slice(0, 80)))}`)

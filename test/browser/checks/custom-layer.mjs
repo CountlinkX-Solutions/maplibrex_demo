@@ -13,7 +13,7 @@
 // where no example renders the case: they edit the layer element's
 // data-config and call its hook's updated(), mount CustomLayerHook on an
 // element of their own, or dispatch the window event a server push arrives as.
-import {base, outDir, launchBrowser, step, wait, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -110,6 +110,7 @@ async function open(path, mapId, contextOptions = {}) {
   await page.addInitScript(pixelHelpers)
   await page.goto(base + path, {waitUntil: "networkidle", timeout: 60000})
   await page.waitForSelector(`#${mapId} canvas`, {timeout: 30000})
+  await waitForMap(page, mapId)
   await settle(page, mapId)
   return {page, context, errors, warnings, noise, received}
 }
@@ -118,19 +119,14 @@ async function open(path, mapId, contextOptions = {}) {
 // behind a MaplibreX map element, reached through its LiveView hook.
 const mapEval = (page, mapId, body, arg) =>
   page.evaluate(([mapId, body, arg]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    const map = view.getHook(el)._maplibrex.map
+    const map = window.__liveMap(mapId)
     return new Function("map", "arg", body)(map, arg)
   }, [mapId, body, arg])
 
 // Runs `body` with `hook`, the LiveView hook of element `id`, and `map`.
 const hookEval = (page, id, mapId, body, arg) =>
   page.evaluate(([id, mapId, body, arg]) => {
-    const owner = el => { let view; window.liveSocket.owner(el, v => { view = v }); return view.getHook(el) }
-    const map = owner(document.getElementById(mapId))._maplibrex.map
-    return new Function("hook", "map", "arg", body)(owner(document.getElementById(id)), map, arg)
+    return new Function("hook", "map", "arg", body)(window.__liveHook(id), window.__liveMap(mapId), arg)
   }, [id, mapId, body, arg])
 
 async function settle(page, mapId, timeout = 30000) {
@@ -175,12 +171,8 @@ const place = async (page, id = LAYER, mapId = MAP) => {
 const config = page => page.$eval(`#${LAYER}`, el => JSON.parse(el.dataset.config))
 // The first frame after the layer's data-config changes, and what `action` changes.
 const afterConfig = async (page, kind, action) => {
-  const pending = page.evaluate(([mapId, id, kind]) => {
-    const el = document.getElementById(mapId)
-    let view
-    window.liveSocket.owner(el, v => { view = v })
-    return window.__afterConfig(view.getHook(el)._maplibrex.map, document.getElementById(id), kind)
-  }, [MAP, LAYER, kind])
+  const pending = page.evaluate(([mapId, id, kind]) =>
+    window.__afterConfig(window.__liveMap(mapId), document.getElementById(id), kind), [MAP, LAYER, kind])
   await wait(50)
   await action()
   return pending
@@ -524,12 +516,8 @@ const mountProbe = (page, mapId, cfg) => page.evaluate(([mapId, cfg]) => {
   window.__probes[cfg.id] = ctx
   return true
 }, [mapId, cfg])
-const probe = (page, id, mapId, body, arg) => page.evaluate(([id, mapId, body, arg]) => {
-  const el = document.getElementById(mapId)
-  let view
-  window.liveSocket.owner(el, v => { view = v })
-  return new Function("ctx", "map", "arg", body)(window.__probes[id], view.getHook(el)._maplibrex.map, arg)
-}, [id, mapId, body, arg])
+const probe = (page, id, mapId, body, arg) => page.evaluate(([id, mapId, body, arg]) =>
+  new Function("ctx", "map", "arg", body)(window.__probes[id], window.__liveMap(mapId), arg), [id, mapId, body, arg])
 const listeners = (page, mapId) => mapEval(page, mapId, `
   const out = {}
   for (const [k, v] of Object.entries(map._listeners || {})) if (v.length) out[k] = v.length

@@ -7,11 +7,8 @@ page.on("console", m => { if (m.type() === "error") errors.push(m.text()) })
 page.on("pageerror", e => errors.push(String(e)))
 const state = () => page.evaluate(() => {
   const el = document.getElementById("example-map")
-  if (!el || !window.liveSocket) return null
-  let view; window.liveSocket.owner(el, v => { view = v })
-  const hook = view && view.getHook(el)
-  const map = hook && hook._maplibrex && hook._maplibrex.map
-  if (!map) return null
+  if (window.__liveMapState(el) !== "ready") return null
+  const map = window.__liveMap(el)
   let proj = null
   try { proj = map.getProjection() } catch (e) { proj = "throws: " + e.message }
   return {zoom: +map.getZoom().toFixed(2), center: map.getCenter().toArray().map(n => +n.toFixed(2)), proj, moving: map.isMoving(), loaded: map.isStyleLoaded()}

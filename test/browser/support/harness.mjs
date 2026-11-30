@@ -39,9 +39,61 @@ for (const stream of [process.stdout, process.stderr]) {
 // on machines without a GPU (CI runners among them).
 export const SWIFTSHADER_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
+// Put in every page, before the page's own scripts (launchBrowser's contexts
+// add it to each page they open): the LiveView hook of an element, and the
+// MapLibre map MaplibreX keeps on a map element's hook (hook._maplibrex.map).
+// Each takes the element or its id.
+//   window.__liveHook(el)  the hook; throws, saying what is missing, when the
+//                          element is not in the page, no LiveView owns it
+//                          (not joined yet, or destroyed: LiveView destroys
+//                          the view of a page it is about to reload), or no
+//                          hook is mounted on it
+//   window.__liveMap(el)   the map; throws as __liveHook does, or when the
+//                          hook has no map yet
+//   window.__liveMapState(el)  "ready" when the element's LiveView is
+//                          connected and its hook has a map, else what is
+//                          missing; never throws (waitForMap polls it)
+function pageHelpers() {
+  const name = target => typeof target === "string" ? `#${target}` : target && target.id ? `#${target.id}` : "the element"
+  const hookOf = target => {
+    const el = typeof target === "string" ? document.getElementById(target) : target
+    if (!el || !el.isConnected) throw new Error(`${name(target)} is not in the page`)
+    if (!window.liveSocket) throw new Error(`${name(target)}: no LiveSocket in the page yet`)
+    let view = null
+    window.liveSocket.owner(el, v => { view = v })
+    if (!view) throw new Error(`${name(target)}: no LiveView owns it (not joined yet, or destroyed for a reload)`)
+    const hook = view.getHook(el)
+    if (!hook) throw new Error(`${name(target)}: no hook mounted on it`)
+    return {view, hook}
+  }
+  window.__liveHook = target => hookOf(target).hook
+  window.__liveMap = target => {
+    const map = hookOf(target).hook._maplibrex?.map
+    if (!map) throw new Error(`${name(target)}: its hook has no MapLibre map yet`)
+    return map
+  }
+  window.__liveMapState = target => {
+    try {
+      const {view, hook} = hookOf(target)
+      if (!view.isConnected()) return `${name(target)}: its LiveView is not connected`
+      return hook._maplibrex?.map ? "ready" : `${name(target)}: its hook has no MapLibre map yet`
+    } catch (e) {
+      return e.message
+    }
+  }
+}
+
 let launched = null
 export async function launchBrowser(options = {}) {
   launched = await chromium.launch({...options, args: [...SWIFTSHADER_ARGS, ...(options.args || [])]})
+  // Every context the checks open (browser.newPage opens one too) gives its
+  // pages the helpers above.
+  const newContext = launched.newContext.bind(launched)
+  launched.newContext = async (...args) => {
+    const context = await newContext(...args)
+    await context.addInitScript(pageHelpers)
+    return context
+  }
   return launched
 }
 
@@ -49,6 +101,24 @@ export const wait = ms => new Promise(r => setTimeout(r, ms))
 export const expect = (cond, msg) => { if (!cond) throw new Error(msg) }
 export const json = value => JSON.stringify(value)
 const firstLine = e => String((e && e.message) || e).split("\n")[0]
+
+// Waits until map element `id` can be read and driven: its LiveView has
+// joined and is connected, and its hook has the MapLibre map. A page shows
+// its map's canvas once the hook has mounted, but on a slow machine LiveView
+// can lose the page's view after that (a join that times out while the page
+// is busy drawing makes it destroy the view and reload the page), and a live
+// navigation replaces the view: a check calls this after it navigates and
+// before it looks the hook up. It polls from Node, so it outlasts a reload,
+// and throws after `timeout` ms with what was still missing.
+export async function waitForMap(page, id, {timeout = 60000} = {}) {
+  const end = Date.now() + timeout
+  for (;;) {
+    const state = await page.evaluate(id => window.__liveMapState(id), id).catch(e => firstLine(e))
+    if (state === "ready") return
+    if (Date.now() > end) throw new Error(`#${id}: no map to read after ${timeout / 1000} s: ${state}`)
+    await wait(250)
+  }
+}
 
 let passed = 0, failures = 0
 export const pass = label => { passed++; console.log(`ok   ${label}`) }
