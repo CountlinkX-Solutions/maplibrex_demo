@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.3.0"
+  @hex_release "0.4.0"
 
   @family_ids [:map, :markers, :layers, :sources, :controls, :three_d, :advanced]
 
@@ -665,7 +665,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.3.0"` for 0.3.0, as the library README
+  and its later patch releases: `"~> 0.4.0"` for 0.4.0, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.

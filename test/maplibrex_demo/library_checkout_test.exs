@@ -19,12 +19,13 @@ defmodule MaplibrexDemo.LibraryCheckoutTest do
     end
 
     # The overview's install steps follow the library README of this release,
-    # 0.3.0: only the lines to add to the esbuild profile, the
-    # `mix maplibrex.copy_worker` task in the asset aliases (#48), and the
-    # `events` attribute next to the catch-all clause. When the lock moves on,
-    # check those steps against the README and move this with it.
+    # 0.4.0: only the lines to add to the esbuild profile, the
+    # `mix maplibrex.copy_worker` task in the asset aliases (#48), deckgl_layer
+    # on maplibre-gl 6 from 6.9.1 (#11), and the `events` attribute with no
+    # catch-all clause (#45). When the lock moves on, check those steps
+    # against the README and move this with it.
     test "locks MaplibreX at the release the overview's install steps follow" do
-      assert {:hex, :maplibrex, "0.3.0", _hash, _managers, _deps, "hexpm", _outer} =
+      assert {:hex, :maplibrex, "0.4.0", _hash, _managers, _deps, "hexpm", _outer} =
                maplibrex_lock()
     end
   end

@@ -74,16 +74,13 @@ defmodule MaplibrexDemoWeb.OverviewLive do
     import MaplibreX.Components
 
     # ...
-
-    # Catch-all: components push every event they emit unless given `events`.
-    def handle_event(_event, _params, socket), do: {:noreply, socket}
   end
   '''
 
   @minimal ~S'''
   def render(assigns) do
     ~H"""
-    <.map id="map" center={@center} zoom={@zoom} class="h-96 w-full" />
+    <.map id="map" center={@center} zoom={@zoom} class="h-96 w-full" events={["map:moved"]} />
     <.navigation_control id="nav" map_id="map" position="top-left" />
 
     <.marker :for={city <- @cities} id={city.id} map_id="map"
@@ -91,13 +88,10 @@ defmodule MaplibrexDemoWeb.OverviewLive do
     """
   end
 
+  # The map pushes only the events its `events` attribute names.
   def handle_event("map:moved", %{"center" => center, "zoom" => zoom}, socket) do
     {:noreply, assign(socket, center: center, zoom: zoom)}
   end
-
-  # Components given no `events` list push every event they emit; ignore the
-  # ones you do not use.
-  def handle_event(_event, _params, socket), do: {:noreply, socket}
   '''
 
   @impl true
@@ -216,7 +210,7 @@ defmodule MaplibrexDemoWeb.OverviewLive do
             <.install_step id="install-step-npm" number={2} title={gettext("Install MapLibre GL JS")}>
               <p class="mb-3 max-w-measure text-body text-ink-muted">
                 {gettext(
-                  "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6, except deckgl_layer, which needs 5."
+                  "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
                 )}
               </p>
               <.code_block id="install-npm" code={@snippets.npm} language={:shell} />
@@ -323,7 +317,7 @@ defmodule MaplibrexDemoWeb.OverviewLive do
               <p class="mt-3 max-w-measure text-body text-ink-muted">
                 <.rich_text text={
                   gettext(
-                    "A component pushes every event it emits unless it is given an `events` list, and an event with no matching clause crashes your LiveView. Either keep a catch-all as the last `handle_event/3`, as above, or give each component that emits events the list of those you handle, such as `events={[\"map:moved\"]}`. While any component has no `events` list, keep the catch-all."
+                    "A component pushes an event to your LiveView only when its `events` attribute names it, so a plain `<.map>` pushes none. Give each component the events you handle, such as `events={[\"map:moved\"]}`, and write a `handle_event/3` clause for each: an event with no matching clause crashes your LiveView."
                   )
                 } />
               </p>

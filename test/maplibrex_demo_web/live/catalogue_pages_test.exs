@@ -124,7 +124,20 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
       assert has_element?(view, "#install-step-worker #install-worker-url code", "setWorkerUrl")
     end
 
-    test "offers an events list as the alternative to a catch-all clause", %{conn: conn} do
+    # The rendered code loses the spaces between highlighted tokens, so it is
+    # compared with every space removed.
+    defp code_without_spaces(view, selector) do
+      view
+      |> element(selector)
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.text()
+      |> String.replace(~r/\s/, "")
+    end
+
+    # Since MaplibreX 0.4.0 (#45) a component pushes only the events its
+    # `events` attribute names, as the library README's steps now show.
+    test "gives the map the events the minimal template handles", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/")
 
       assert has_element?(
@@ -133,32 +146,27 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
                ~s(events={["map:moved"]})
              )
 
-      assert has_element?(view, "#minimal-template code", "no `events` list")
+      minimal = code_without_spaces(view, "#minimal-template code")
+      assert minimal =~ ~s(events={["map:moved"]})
+      assert minimal =~ ~s(defhandle_event("map:moved")
     end
 
-    test "ends both examples with a catch-all handle_event/3 clause", %{conn: conn} do
+    test "has no catch-all handle_event/3 clause in either example", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/")
 
       for selector <- ["#install-import code", "#minimal-template code"] do
-        # The rendered code loses the spaces between highlighted tokens, so
-        # compare it with every space removed.
-        [_before | clauses] =
-          view
-          |> element(selector)
-          |> render()
-          |> LazyHTML.from_fragment()
-          |> LazyHTML.text()
-          |> String.replace(~r/\s/, "")
-          |> String.split("defhandle_event(")
-
-        assert clauses != [], "#{selector} has no handle_event/3 clause"
-
-        assert String.starts_with?(
-                 List.last(clauses),
-                 "_event,_params,socket),do:{:noreply,socket}"
-               ),
-               "#{selector} does not end with the catch-all clause"
+        refute code_without_spaces(view, selector) =~ "defhandle_event(_event,_params,socket)",
+               "#{selector} still has the catch-all clause"
       end
+
+      refute has_element?(view, "#install-step-components", "catch-all")
+    end
+
+    test "runs deckgl_layer on maplibre-gl 6 as on 5", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/")
+
+      refute has_element?(view, "#install-step-npm", "which needs 5")
+      assert has_element?(view, "#install-step-npm", "6.9.1")
     end
 
     test "cites none of the closed installation issues", %{conn: conn} do
