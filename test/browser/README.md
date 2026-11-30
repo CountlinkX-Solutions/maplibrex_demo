@@ -141,9 +141,3 @@ demo, runs `npm run serve -- <check>`, and uploads `output/` as an artifact
 when the check fails. `ci.yml` calls it on pull requests and on pushes to
 `main`. Its `maplibrex-ref` input builds the demo against a MaplibreX ref
 instead of the Hex release, for the library's CI to call.
-
-`small-fixes` and `terrain-style` may fail there without failing the job:
-some of their steps count animation frames, and SwiftShader on a standard
-runner draws fewer than they expect. Such a failure shows as a warning on
-the run, with the artifact; run the check locally to tell it from a real
-one.
