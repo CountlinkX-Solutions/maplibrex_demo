@@ -1413,42 +1413,27 @@ msgstr ""
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:594
+#: lib/maplibrex_demo_web/catalogue.ex:601
 #, elixir-autogen, elixir-format
-msgid "A component pushes only the events its `events` attribute names, or every one with `events={:all}`, so a LiveView needs no catch-all `handle_event/3` clause; a layer that asks for no feature event no longer listens to every pointer move."
+msgid "Layers that overlap, or that the pointer moves between, share the canvas cursor; a layer removed while the pointer is on its features gives the cursor back, the one the canvas had before."
 msgstr ""
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is merged on the library's main branch but not yet published on Hex."
+msgid "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is merged on the library's main branch but not yet published on Hex."
 msgstr ""
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is published on Hex."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:629
-#, elixir-autogen, elixir-format
-msgid "Quick basemap switches no longer make maplibre-gl throw from its render loop."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:615
-#, elixir-autogen, elixir-format
-msgid "The `wind_flow` and `ocean_currents` presets of `<.custom_layer>`, which drew still points, move to the new `<.flow_layer>`, whose particles follow a vector field such as wind or ocean currents."
+msgid "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is published on Hex."
 msgstr ""
 
 #: lib/maplibrex_demo_web/catalogue.ex:608
 #, elixir-autogen, elixir-format
-msgid "`<.deckgl_layer>` draws through `@deck.gl/maplibre`, on maplibre-gl 6 from 6.9.1 as on 5; several on one map draw together, and each pushes the clicks on its own layer."
+msgid "The `maplibrex/map-manager` entry point exports `MapManager`, `followMap`, `useMap` and `requireMap` without maplibre-gl, so code that follows a map can be tested in Node."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:622
+#: lib/maplibrex_demo_web/catalogue.ex:594
 #, elixir-autogen, elixir-format
-msgid "`<.geojson_layer>` and `<.deckgl_layer>` send their data to the browser only when it changes, not with every change to another attribute."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:601
-#, elixir-autogen, elixir-format
-msgid "`<.sky>` draws MapLibre's sky, and takes MapLibre's sky properties as its attributes."
+msgid "`cursor` on `<.circle_layer>`, `<.line_layer>`, `<.fill_layer>`, `<.symbol_layer>`, `<.fill_extrusion_layer>` and `<.geojson_layer>` shows a CSS cursor over the layer's features with no event asked for and nothing pushed, for hover and selection done in the browser."
 msgstr ""

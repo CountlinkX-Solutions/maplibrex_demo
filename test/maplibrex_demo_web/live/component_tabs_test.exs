@@ -54,6 +54,21 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
 
       assert has_element?(view, "#slot-inner_block")
     end
+
+    # MaplibreX 0.4.1 adds `cursor` to the layers whose features it reports
+    # (#114); the other layers have none.
+    test "lists cursor on the layers whose features the library reports", %{conn: conn} do
+      for name <- ~w(circle_layer line_layer fill_layer symbol_layer fill_extrusion_layer
+                     geojson_layer) do
+        {:ok, view, _html} = live(conn, ~p"/components/#{name}?tab=attributes")
+
+        assert has_element?(view, "#attr-cursor"), "#{name} lists no cursor"
+        refute has_element?(view, "#attr-cursor [data-required]")
+      end
+
+      {:ok, view, _html} = live(conn, ~p"/components/heatmap_layer?tab=attributes")
+      refute has_element?(view, "#attr-cursor")
+    end
   end
 
   describe "events tab" do

@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is published on Hex.",
+              "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
