@@ -1407,42 +1407,27 @@ msgstr "Un componente envía un evento a tu LiveView solo cuando su atributo `ev
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
 msgstr "MaplibreX no incluye MapLibre GL JS; tu aplicación decide su versión. MaplibreX admite maplibre-gl 5 y 6; con la versión 6, deckgl_layer necesita la 6.9.1 o posterior."
 
-#: lib/maplibrex_demo_web/catalogue.ex:594
+#: lib/maplibrex_demo_web/catalogue.ex:601
 #, elixir-autogen, elixir-format
-msgid "A component pushes only the events its `events` attribute names, or every one with `events={:all}`, so a LiveView needs no catch-all `handle_event/3` clause; a layer that asks for no feature event no longer listens to every pointer move."
-msgstr "Un componente envía solo los eventos que nombra su atributo `events`, o todos con `events={:all}`, así que un LiveView ya no necesita una cláusula `handle_event/3` que los acepte todos; una capa que no pide ningún evento de elementos ya no escucha cada movimiento del puntero."
+msgid "Layers that overlap, or that the pointer moves between, share the canvas cursor; a layer removed while the pointer is on its features gives the cursor back, the one the canvas had before."
+msgstr "Las capas que se superponen, o entre las que se mueve el puntero, comparten el cursor del lienzo; una capa que se quita mientras el puntero está sobre sus elementos devuelve el cursor, el que tenía el lienzo antes."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is merged on the library's main branch but not yet published on Hex."
-msgstr "MaplibreX %{version} hace que cada componente envíe solo los eventos que se le dan, dibuja el cielo de MapLibre, ejecuta deck.gl sobre maplibre-gl 6 y añade flow_layer, para el viento y las corrientes oceánicas. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
+msgid "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is merged on the library's main branch but not yet published on Hex."
+msgstr "MaplibreX %{version} permite que las capas cuyos elementos notifica muestren un cursor sin pedir ningún evento, mantiene correcto el cursor del puntero cuando las capas se superponen o se quitan, y añade un punto de entrada para probar en Node el código de mapas. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes each component push only the events it is given, draws MapLibre's sky, runs deck.gl on maplibre-gl 6 and adds flow_layer, for wind and ocean currents. It is published on Hex."
-msgstr "MaplibreX %{version} hace que cada componente envíe solo los eventos que se le dan, dibuja el cielo de MapLibre, ejecuta deck.gl sobre maplibre-gl 6 y añade flow_layer, para el viento y las corrientes oceánicas. Está publicada en Hex."
-
-#: lib/maplibrex_demo_web/catalogue.ex:629
-#, elixir-autogen, elixir-format
-msgid "Quick basemap switches no longer make maplibre-gl throw from its render loop."
-msgstr "Los cambios rápidos de mapa base ya no hacen que maplibre-gl lance un error desde su bucle de renderizado."
-
-#: lib/maplibrex_demo_web/catalogue.ex:615
-#, elixir-autogen, elixir-format
-msgid "The `wind_flow` and `ocean_currents` presets of `<.custom_layer>`, which drew still points, move to the new `<.flow_layer>`, whose particles follow a vector field such as wind or ocean currents."
-msgstr "Los presets `wind_flow` y `ocean_currents` de `<.custom_layer>`, que dibujaban puntos quietos, pasan al nuevo `<.flow_layer>`, cuyas partículas siguen un campo vectorial como el viento o las corrientes oceánicas."
+msgid "MaplibreX %{version} lets the layers whose features it reports show a cursor without asking for an event, keeps the pointer cursor right when layers overlap or are removed, and adds an entry point for testing map code in Node. It is published on Hex."
+msgstr "MaplibreX %{version} permite que las capas cuyos elementos notifica muestren un cursor sin pedir ningún evento, mantiene correcto el cursor del puntero cuando las capas se superponen o se quitan, y añade un punto de entrada para probar en Node el código de mapas. Está publicada en Hex."
 
 #: lib/maplibrex_demo_web/catalogue.ex:608
 #, elixir-autogen, elixir-format
-msgid "`<.deckgl_layer>` draws through `@deck.gl/maplibre`, on maplibre-gl 6 from 6.9.1 as on 5; several on one map draw together, and each pushes the clicks on its own layer."
-msgstr "`<.deckgl_layer>` dibuja mediante `@deck.gl/maplibre`, sobre maplibre-gl 6 desde la 6.9.1 igual que sobre la 5; varias en un mismo mapa se dibujan juntas, y cada una envía los clics sobre su propia capa."
+msgid "The `maplibrex/map-manager` entry point exports `MapManager`, `followMap`, `useMap` and `requireMap` without maplibre-gl, so code that follows a map can be tested in Node."
+msgstr "El punto de entrada `maplibrex/map-manager` exporta `MapManager`, `followMap`, `useMap` y `requireMap` sin maplibre-gl, así que el código que sigue un mapa se puede probar en Node."
 
-#: lib/maplibrex_demo_web/catalogue.ex:622
+#: lib/maplibrex_demo_web/catalogue.ex:594
 #, elixir-autogen, elixir-format
-msgid "`<.geojson_layer>` and `<.deckgl_layer>` send their data to the browser only when it changes, not with every change to another attribute."
-msgstr "`<.geojson_layer>` y `<.deckgl_layer>` envían sus datos al navegador solo cuando cambian, no con cada cambio de otro atributo."
-
-#: lib/maplibrex_demo_web/catalogue.ex:601
-#, elixir-autogen, elixir-format
-msgid "`<.sky>` draws MapLibre's sky, and takes MapLibre's sky properties as its attributes."
-msgstr "`<.sky>` dibuja el cielo de MapLibre y toma como atributos las propiedades del cielo de MapLibre."
+msgid "`cursor` on `<.circle_layer>`, `<.line_layer>`, `<.fill_layer>`, `<.symbol_layer>`, `<.fill_extrusion_layer>` and `<.geojson_layer>` shows a CSS cursor over the layer's features with no event asked for and nothing pushed, for hover and selection done in the browser."
+msgstr "`cursor` en `<.circle_layer>`, `<.line_layer>`, `<.fill_layer>`, `<.symbol_layer>`, `<.fill_extrusion_layer>` y `<.geojson_layer>` muestra un cursor CSS sobre los elementos de la capa sin pedir ningún evento ni enviar nada, para el resaltado y la selección hechos en el navegador."

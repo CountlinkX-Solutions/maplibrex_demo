@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.4.0"
+  @hex_release "0.4.1"
 
   @family_ids [:map, :markers, :layers, :sources, :controls, :three_d, :advanced]
 
@@ -570,11 +570,11 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.4.0 changelog and
-  its closed issues; the items are the faults the statuses and the overview
-  cited under 0.3.0 (the sky, #14; deck.gl on maplibre-gl 6, #11; every
-  event pushed, #45), the custom layer's presets that went to the new
-  `flow_layer` (#86, #87), and two fixes the demo's pages show (#47, #94).
+  `:published` once Hex has it. Source: the library's 0.4.1 changelog and
+  its closed issues: `cursor` on the layers whose features the library
+  reports and the cursor faults of 0.4.0 it fixes (#114), and the
+  `maplibrex/map-manager` entry point for tests in Node (#115). What 0.4.0
+  fixed is in its changelog.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -582,52 +582,31 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.4.0"
+    version = "0.4.1"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [45],
+          issues: [114],
           text:
             gettext(
-              "A component pushes only the events its `events` attribute names, or every one with `events={:all}`, so a LiveView needs no catch-all `handle_event/3` clause; a layer that asks for no feature event no longer listens to every pointer move."
+              "`cursor` on `<.circle_layer>`, `<.line_layer>`, `<.fill_layer>`, `<.symbol_layer>`, `<.fill_extrusion_layer>` and `<.geojson_layer>` shows a CSS cursor over the layer's features with no event asked for and nothing pushed, for hover and selection done in the browser."
             )
         },
         %{
-          issues: [14],
+          issues: [114],
           text:
             gettext(
-              "`<.sky>` draws MapLibre's sky, and takes MapLibre's sky properties as its attributes."
+              "Layers that overlap, or that the pointer moves between, share the canvas cursor; a layer removed while the pointer is on its features gives the cursor back, the one the canvas had before."
             )
         },
         %{
-          issues: [11],
+          issues: [115],
           text:
             gettext(
-              "`<.deckgl_layer>` draws through `@deck.gl/maplibre`, on maplibre-gl 6 from 6.9.1 as on 5; several on one map draw together, and each pushes the clicks on its own layer."
-            )
-        },
-        %{
-          issues: [86, 87],
-          text:
-            gettext(
-              "The `wind_flow` and `ocean_currents` presets of `<.custom_layer>`, which drew still points, move to the new `<.flow_layer>`, whose particles follow a vector field such as wind or ocean currents."
-            )
-        },
-        %{
-          issues: [47],
-          text:
-            gettext(
-              "`<.geojson_layer>` and `<.deckgl_layer>` send their data to the browser only when it changes, not with every change to another attribute."
-            )
-        },
-        %{
-          issues: [94],
-          text:
-            gettext(
-              "Quick basemap switches no longer make maplibre-gl throw from its render loop."
+              "The `maplibrex/map-manager` entry point exports `MapManager`, `followMap`, `useMap` and `requireMap` without maplibre-gl, so code that follows a map can be tested in Node."
             )
         }
       ]
@@ -659,7 +638,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.4.0"` for 0.4.0, as the library README
+  and its later patch releases: `"~> 0.4.1"` for 0.4.1, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.
