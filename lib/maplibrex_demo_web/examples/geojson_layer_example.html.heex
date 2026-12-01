@@ -19,6 +19,7 @@
     data={@points}
     paint={paint(@color, @radius)}
     events={["layer:feature_clicked"]}
+    cursor={@cursor}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">
@@ -45,6 +46,21 @@
           <.example_range field={@options[:radius]} label="radius" min="3" max="20" />
           <.example_checkbox field={@options[:visible]} label="visible" />
         </.form>
+
+        <%!-- cursor: the CSS cursor over the points, which needs no event.
+              This layer asks for one, and shows it instead of the pointer. --%>
+        <.example_group id="example-geojson-cursor" label="cursor" code>
+          <.example_button
+            :for={cursor <- cursors()}
+            id={"example-geojson-cursor-#{cursor}"}
+            code
+            pressed={@cursor == cursor}
+            phx-click="cursor"
+            phx-value-cursor={cursor}
+          >
+            {cursor}
+          </.example_button>
+        </.example_group>
       </.example_group>
 
       <%!-- Commands: JS structs that hide and show the layer in the browser,
@@ -79,6 +95,7 @@
     color: @color,
     radius: @radius,
     visible: @visible,
+    cursor: @cursor,
     selected: @selected || "—"
   ]} />
 </div>

@@ -58,6 +58,31 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExampleTest do
     assert has_element?(view, "#assign-radius", "14")
   end
 
+  # `cursor` (MaplibreX 0.4.1, #114) goes into data-config as given; on this
+  # layer, which asks for layer:feature_clicked, it shows instead of the
+  # pointer.
+  test "a cursor button sets the cursor shown over the points", %{conn: conn} do
+    view = mount_example(conn)
+
+    assert has_element?(view, config(~s(\\"cursor\\":\\"pointer\\")))
+    assert has_element?(view, ~s(#example-geojson-cursor-pointer[aria-pressed="true"]))
+
+    view |> element("#example-geojson-cursor-crosshair") |> render_click()
+
+    assert has_element?(view, config(~s(\\"cursor\\":\\"crosshair\\")))
+    assert has_element?(view, ~s(#example-geojson-cursor-crosshair[aria-pressed="true"]))
+    assert has_element?(view, "#assign-cursor", "crosshair")
+  end
+
+  test "a cursor the example does not offer is ignored", %{conn: conn} do
+    view = mount_example(conn)
+
+    render_click(view, "cursor", %{"cursor" => "wait"})
+
+    assert has_element?(view, config(~s(\\"cursor\\":\\"pointer\\")))
+    assert has_element?(view, "#assign-cursor", "pointer")
+  end
+
   test "the visible checkbox removes and brings back the layer with :if", %{conn: conn} do
     view = mount_example(conn)
 

@@ -1,9 +1,9 @@
 defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
   @moduledoc """
   The example of `<.geojson_layer>`: GeoJSON points drawn as a circle layer
-  whose paint follows assigns, added and removed with `:if`, hidden and shown
-  in the browser by commands, with the clicked point coming back as
-  `layer:feature_clicked`.
+  whose paint and `cursor` follow assigns, added and removed with `:if`,
+  hidden and shown in the browser by commands, with the clicked point coming
+  back as `layer:feature_clicked`.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -50,12 +50,15 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
     {"red", "#c92a2a"}
   ]
 
+  # CSS cursors to show over the points with `cursor`.
+  @cursors ~w(pointer crosshair)
+
   @impl true
   def mount(_params, _session, socket) do
     socket =
       socket
       |> assign(center: @madrid, points: @points, selected: nil, map_error: nil)
-      |> assign(color: "#7c5cd6", radius: 8, visible: true)
+      |> assign(color: "#7c5cd6", radius: 8, visible: true, cursor: "pointer")
       |> assign_options()
 
     {:ok, socket}
@@ -68,6 +71,14 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
   def handle_event("color", %{"color" => color}, socket) do
     if Enum.any?(@colors, fn {_name, hex} -> hex == color end) do
       {:noreply, assign(socket, :color, color)}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  def handle_event("cursor", %{"cursor" => cursor}, socket) do
+    if cursor in @cursors do
+      {:noreply, assign(socket, :cursor, cursor)}
     else
       {:noreply, socket}
     end
@@ -105,6 +116,8 @@ defmodule MaplibrexDemoWeb.Examples.GeojsonLayerExample do
   end
 
   defp colors, do: @colors
+
+  defp cursors, do: @cursors
 
   # Slider values arrive as strings: "14".
   defp integer(value, fallback) do
