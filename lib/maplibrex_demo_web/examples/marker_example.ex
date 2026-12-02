@@ -3,7 +3,9 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   The example of `<.marker>`: a marker whose colour, scale, dragging and
   popup follow assigns (a blank popup text removes the popup, a new one adds
   it back), whose dropped position comes back with `marker:drag_end`, and
-  markers added and removed from the server.
+  markers added and removed from the server. The marker is MapLibre's
+  default pin or, with a slot, its own content: a dot with a pulsing ring,
+  in CSS only, whose popup `popup_offset` moves off it.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -28,11 +30,15 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
     {"red", "#c92a2a"}
   ]
 
+  # What the marker is drawn as: the default pin, or the dot of its slot.
+  @contents ~w(pin dot)
+
   @impl true
   def mount(_params, _session, socket) do
     socket =
       socket
       |> assign(home: @lisbon, view_center: @lisbon, lng_lat: @lisbon, pins: [], map_error: nil)
+      |> assign(:content, "pin")
       |> assign(color: "#7c5cd6", scale: 1.0, draggable: true)
       |> assign(popup_text: gettext("Drag me to a new place."))
       |> assign_options()
@@ -50,6 +56,12 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
       {:noreply, socket}
     end
   end
+
+  def handle_event("content", %{"content" => content}, socket) when content in @contents do
+    {:noreply, assign(socket, :content, content)}
+  end
+
+  def handle_event("content", _params, socket), do: {:noreply, socket}
 
   def handle_event("options", params, socket) do
     %{"scale" => scale, "draggable" => draggable, "popup_text" => text} = params
@@ -104,6 +116,11 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   end
 
   defp colors, do: @colors
+
+  defp contents, do: @contents
+
+  defp content_label("pin"), do: gettext("Default pin")
+  defp content_label("dot"), do: gettext("Pulsing dot")
 
   # Slider values arrive as strings, "1.6"; the marker's scale is a float.
   defp number(value) do

@@ -116,6 +116,80 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExampleTest do
     assert has_element?(view, "#assign-pins", "1")
   end
 
+  # MaplibreX 0.5.0: a marker with a slot is drawn as its content (#122),
+  # and popup_offset keeps the popup off it (#125).
+  describe "content" do
+    @content ~s(#example-marker > [data-marker-content])
+
+    test "is the default pin at first: no slot, and a popup without an offset", %{conn: conn} do
+      view = mount_example(conn)
+
+      refute has_element?(view, @content)
+      refute has_element?(view, config("example-marker", ~s(\\"offset\\":)))
+      assert has_element?(view, ~s(#example-marker-content-pin[aria-pressed="true"]))
+      assert has_element?(view, "#assign-content", "pin")
+    end
+
+    test "the dot button draws the marker as a pulsing dot, its popup moved off it",
+         %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-marker-content-dot") |> render_click()
+
+      assert has_element?(view, "#{@content} #example-marker-dot")
+      assert has_element?(view, "#{@content} #example-marker-dot-ring.motion-safe\\:animate-ping")
+      assert has_element?(view, "#{@content} #example-marker-dot-ring.motion-reduce\\:opacity-30")
+      assert has_element?(view, config("example-marker", ~s(\\"offset\\":14)))
+      assert has_element?(view, config("example-marker", "Drag me to a new place."))
+      assert has_element?(view, config("example-marker", ~s(\\"draggable\\":true)))
+      assert has_element?(view, ~s(#example-marker-content-dot[aria-pressed="true"]))
+      assert has_element?(view, "#assign-content", "dot")
+    end
+
+    test "the dot takes the colour and scale of the assigns, the pin back drops the slot",
+         %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-marker-content-dot") |> render_click()
+      view |> element("#example-marker-color-teal") |> render_click()
+
+      view
+      |> element("#example-marker-options")
+      |> render_change(%{"scale" => "1.5", "draggable" => "true", "popup_text" => "Hi"})
+
+      assert has_element?(view, ~s(#example-marker-dot[style*="#0f8b8d"]))
+      assert has_element?(view, ~s(#example-marker-dot[style*="scale: 1.5"]))
+
+      view |> element("#example-marker-content-pin") |> render_click()
+
+      refute has_element?(view, @content)
+      assert has_element?(view, config("example-marker", ~s(\\"color\\":\\"#0f8b8d\\")))
+      refute has_element?(view, config("example-marker", ~s(\\"offset\\":)))
+    end
+
+    test "an unknown content is ignored", %{conn: conn} do
+      view = mount_example(conn)
+
+      render_click(view, "content", %{"content" => "image"})
+
+      assert has_element?(view, "#assign-content", "pin")
+      refute has_element?(view, @content)
+    end
+
+    test "marker:drag_end keeps the dot's position", %{conn: conn} do
+      view = mount_example(conn)
+      view |> element("#example-marker-content-dot") |> render_click()
+
+      render_hook(view, "marker:drag_end", %{
+        "markerId" => "example-marker",
+        "lngLat" => [-9.1512, 38.7301]
+      })
+
+      assert has_element?(view, config("example-marker", "-9.1512"))
+      assert has_element?(view, @content)
+    end
+  end
+
   test "map:error is shown over the map", %{conn: conn} do
     view = mount_example(conn)
 

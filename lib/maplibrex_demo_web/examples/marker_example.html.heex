@@ -14,6 +14,7 @@
         A click on the marker opens its popup above the pin; an empty
         popup_text gives it none. --%>
   <.marker
+    :if={@content == "pin"}
     id="example-marker"
     map_id="example-marker-map"
     lng_lat={@lng_lat}
@@ -23,6 +24,34 @@
     popup_text={@popup_text}
     events={["marker:drag_end"]}
   />
+
+  <%!-- The same marker with a slot: drawn as its content, a dot with a ring
+        that pulses, in Tailwind classes only, and holds still for visitors
+        who ask for less motion. color and scale draw the pin, so the dot
+        takes them in its own style. The popup's tip would sit on the dot's
+        centre: popup_offset puts it 14 px above. --%>
+  <.marker
+    :if={@content == "dot"}
+    id="example-marker"
+    map_id="example-marker-map"
+    lng_lat={@lng_lat}
+    draggable={@draggable}
+    popup_text={@popup_text}
+    popup_offset={14}
+    events={["marker:drag_end"]}
+  >
+    <span
+      id="example-marker-dot"
+      class="relative block size-4 cursor-pointer"
+      style={"color: #{@color}; scale: #{@scale}"}
+    >
+      <span
+        id="example-marker-dot-ring"
+        class="absolute inset-0 rounded-full bg-current motion-safe:animate-ping motion-reduce:scale-200 motion-reduce:opacity-30"
+      />
+      <span class="absolute inset-0 rounded-full bg-current ring-2 ring-white" />
+    </span>
+  </.marker>
 
   <.marker
     :for={pin <- @pins}
@@ -66,15 +95,30 @@
       </.form>
     </.example_group>
 
-    <%!-- Markers added and removed by the server, at the map's centre. --%>
-    <.example_group id="example-marker-list" label={gettext("Add and remove markers")}>
-      <.example_button id="example-marker-add" phx-click="add_pin">
-        {gettext("Add at the centre")}
-      </.example_button>
-      <.example_button id="example-marker-remove" phx-click="remove_pin" disabled={@pins == []}>
-        {gettext("Remove the last")}
-      </.example_button>
-    </.example_group>
+    <div class="space-y-4">
+      <%!-- The pin, or the content of the marker's slot. --%>
+      <.example_group id="example-marker-contents" label={gettext("Drawn as")}>
+        <.example_button
+          :for={content <- contents()}
+          id={"example-marker-content-#{content}"}
+          pressed={@content == content}
+          phx-click="content"
+          phx-value-content={content}
+        >
+          {content_label(content)}
+        </.example_button>
+      </.example_group>
+
+      <%!-- Markers added and removed by the server, at the map's centre. --%>
+      <.example_group id="example-marker-list" label={gettext("Add and remove markers")}>
+        <.example_button id="example-marker-add" phx-click="add_pin">
+          {gettext("Add at the centre")}
+        </.example_button>
+        <.example_button id="example-marker-remove" phx-click="remove_pin" disabled={@pins == []}>
+          {gettext("Remove the last")}
+        </.example_button>
+      </.example_group>
+    </div>
   </div>
 
   <%!-- The assigns as they are now: marker:drag_end keeps lng_lat current. --%>
@@ -84,6 +128,7 @@
     scale: @scale,
     draggable: @draggable,
     popup_text: shown(@popup_text),
+    content: @content,
     pins: length(@pins)
   ]} />
 </div>
