@@ -184,6 +184,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :trail,
         family: :layers,
         module: Lib.Trail,
+        example: MaplibrexDemoWeb.Examples.TrailExample,
         summary:
           gettext(
             "Draws where a moving marker, or each moving point of a GeoJSON layer, has just been, as a line kept in the browser."

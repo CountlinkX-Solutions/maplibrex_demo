@@ -15,8 +15,7 @@ It runs locally; there is no public deployment.
 At the time of writing (MaplibreX 0.6.0, the release published on Hex), the
 catalogue lists all 36 components of `MaplibreX.Components`:
 
-- 31 have an interactive example of their own.
-- `trail`, new in 0.6.0, has no example yet.
+- 32 have an interactive example of their own.
 - `deckgl_layer` and `flow_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up

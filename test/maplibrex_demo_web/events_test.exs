@@ -150,6 +150,10 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-vector-fill" => [],
       "example-vector-borders" => []
     },
+    Examples.TrailExample => %{
+      "example-trail-map" => ["map:loaded", "map:error"],
+      "example-trail-courier" => []
+    },
     Examples.ZoomRangeExample => %{"example-zoom-range-map" => @moved},
     Scenarios.BuildingsScenario => %{
       "scenario-buildings-map" => @map_error,
