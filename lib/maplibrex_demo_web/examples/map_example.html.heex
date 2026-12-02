@@ -4,7 +4,9 @@
           mounts; with reduced motion it opens there at once. projection:
           the flight starts from a globe, whatever the basemap declares.
           curtain: the map stays covered until its first render is complete,
-          and the flight starts when the curtain lifts. events: the map
+          and the flight starts when the curtain lifts. follow: the id of
+          a marker the camera keeps at the centre until the user drags the
+          map; the map then pushes map:follow_ended. events: the map
           pushes these events to the LiveView, which has a handle_event/3
           clause for each, and no other; without it, it pushes none.
           Every other attribute follows its assign after mount. --%>
@@ -22,7 +24,8 @@
       fly={%{from: %{zoom: 1.5}}}
       projection="globe"
       curtain
-      events={["map:moved", "map:clicked", "map:error"]}
+      follow={followed(@follow, @place)}
+      events={["map:moved", "map:clicked", "map:error", "map:follow_ended"]}
       class="h-full w-full"
     >
       <%!-- Nested in <.map>: rendered right after the map element, so they
@@ -99,9 +102,17 @@
         <.example_checkbox field={@limits[:attribution_control]} label="attribution_control" />
       </.form>
 
-      <.form for={@markers_form} id="example-markers" phx-change="markers" class="pt-1">
-        <.example_checkbox field={@markers_form[:markers]} label=":if markers" />
-      </.form>
+      <div class="flex flex-wrap gap-x-6 pt-1">
+        <.form for={@markers_form} id="example-markers" phx-change="markers">
+          <.example_checkbox field={@markers_form[:markers]} label=":if markers" />
+        </.form>
+
+        <%!-- Follows the chosen place's marker; another place moves the
+              camera to its marker. Dragging the map ends it. --%>
+        <.form for={@follow_form} id="example-follow" phx-change="follow">
+          <.example_checkbox field={@follow_form[:follow]} label="follow" />
+        </.form>
+      </div>
     </.example_group>
 
     <div class="space-y-4">
@@ -150,6 +161,8 @@
     pitch: @pitch,
     bearing: @bearing,
     last_click: lng_lat(@last_click),
+    follow: followed(@follow, @place) || "nil",
+    follow_ended: @follow_ended || "nil",
     max_zoom: @max_zoom,
     interactive: @interactive,
     attribution_control: @attribution_control
