@@ -510,7 +510,7 @@ msgstr ""
 msgid "Roadmap"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:68
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:71
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:109
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:110
 #: lib/maplibrex_demo_web/examples/zoom_range_example.html.heex:47
@@ -555,7 +555,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:44
 #: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:33
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:31
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:28
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:33
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:35
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:34
@@ -909,7 +909,7 @@ msgstr ""
 msgid "Sample data: connections between twenty US cities, and points generated for the demo. None of it is real. Click an arc, a hexagon or a point."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:89
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr ""
@@ -1536,4 +1536,19 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "To the centre"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:95
+#, elixir-autogen, elixir-format
+msgid "Change the data"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "Move the next point"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Send it as"
 msgstr ""
