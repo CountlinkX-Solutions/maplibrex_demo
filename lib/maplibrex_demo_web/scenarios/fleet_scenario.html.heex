@@ -1,0 +1,211 @@
+<div id="fleet-scenario">
+  <.example_frame error={@map_error} error_id="scenario-fleet-map-error" tall>
+    <%!-- follow: the id of the van the camera keeps at the centre as it
+          moves; zooming and turning the map keep following, dragging it
+          ends it, and the map pushes map:follow_ended. map:loaded starts
+          the reports. --%>
+    <.map
+      id="scenario-fleet-map"
+      center={Fleet.centre()}
+      zoom={13.2}
+      style={basemap(@theme)}
+      follow={marker_id(@followed)}
+      events={["map:loaded", "map:follow_ended", "map:error"]}
+      class="h-full w-full"
+    />
+
+    <%!-- Whether the map follows a van, over the map. --%>
+    <p
+      id="scenario-fleet-following"
+      data-following={to_string(@followed != nil)}
+      role="status"
+      class="absolute top-3 left-3 flex items-center gap-1.5 rounded-ui border border-line bg-canvas px-2.5 py-1.5 text-ui shadow-overlay"
+    >
+      <%= if @followed do %>
+        <.icon name="hero-viewfinder-circle-mini" class="size-4 shrink-0 text-accent-ink" />
+        <span>{gettext("Following %{van}. Drag the map to stop.", van: @followed)}</span>
+      <% else %>
+        <.icon name="hero-cursor-arrow-rays-mini" class="size-4 shrink-0 text-ink-subtle" />
+        <span class="text-ink-muted">{gettext("Click a van to follow it.")}</span>
+      <% end %>
+    </p>
+  </.example_frame>
+
+  <.navigation_control id="scenario-fleet-navigation" map_id="scenario-fleet-map" />
+
+  <%!-- The trucks: one symbol layer, its data assigned once. Each report
+        pushes their new positions (layer:update_data); every truck has an
+        id, its vehicle_id, so the layer moves it there over the interval
+        and turns its heading, which icon-rotate reads, with it. --%>
+  <.image
+    id="scenario-fleet-truck"
+    map_id="scenario-fleet-map"
+    url="/images/vehicle.svg"
+    width={24}
+    height={24}
+    sdf
+    pixel_ratio={2}
+  />
+
+  <.geojson_layer
+    id="scenario-fleet-trucks"
+    map_id="scenario-fleet-map"
+    type="symbol"
+    data={@trucks}
+    promote_id="vehicle_id"
+    transition={@interval}
+    transition_heading="heading"
+    transition_max_distance={max_move()}
+    layout={
+      %{
+        "icon-image" => "scenario-fleet-truck",
+        "icon-rotate" => ["get", "heading"],
+        "icon-rotation-alignment" => "map",
+        "icon-allow-overlap" => true
+      }
+    }
+    paint={
+      %{"icon-color" => "#0f8b8d", "icon-halo-color" => halo(@theme), "icon-halo-width" => 1.5}
+    }
+  />
+
+  <%!-- One trail for every truck of the layer, under the icons. --%>
+  <.trail
+    id="scenario-fleet-truck-trails"
+    map_id="scenario-fleet-map"
+    layer="scenario-fleet-trucks"
+    before_id="scenario-fleet-trucks"
+    max_points={30}
+    max_distance={max_move()}
+    paint={%{"line-color" => "#0f8b8d", "line-width" => 2, "line-opacity" => 0.6}}
+  />
+
+  <%!-- The vans: markers drawn as an arrow, turned to their heading, which
+        move there over the interval. A click on one pushes marker:clicked,
+        and the map follows it. --%>
+  <.marker
+    :for={van <- @vans}
+    id={"scenario-fleet-#{van.id}"}
+    map_id="scenario-fleet-map"
+    lng_lat={van.lng_lat}
+    rotation={van.heading}
+    transition={@interval}
+    transition_max_distance={max_move()}
+    events={["marker:clicked"]}
+  >
+    <span
+      id={"scenario-fleet-#{van.id}-icon"}
+      data-followed={@followed == van.id}
+      title={van.id}
+      class={[
+        "grid size-9 cursor-pointer place-items-center rounded-full",
+        @followed == van.id && "bg-white/85 ring-2 ring-[#7c5cd6]"
+      ]}
+    >
+      <svg viewBox="0 0 48 48" class="size-6" style="color: #7c5cd6" aria-hidden="true">
+        <path
+          d="M24 4 39 42 24 34 9 42Z"
+          fill="currentColor"
+          stroke="#ffffff"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </.marker>
+
+  <%!-- A trail for each van, fading towards its tail: the last two
+        minutes of its path, kept in the browser. --%>
+  <.trail
+    :for={van <- @vans}
+    id={"scenario-fleet-#{van.id}-trail"}
+    map_id="scenario-fleet-map"
+    marker={"scenario-fleet-#{van.id}"}
+    max_age={120}
+    max_distance={max_move()}
+    paint={
+      %{
+        "line-width" => 3,
+        "line-gradient" => [
+          "interpolate",
+          ["linear"],
+          ["line-progress"],
+          0,
+          "rgba(124, 92, 214, 0)",
+          1,
+          "rgba(124, 92, 214, 0.9)"
+        ]
+      }
+    }
+    layout={%{"line-cap" => "round", "line-join" => "round"}}
+  />
+
+  <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
+    <div class="flex flex-wrap gap-x-8 gap-y-4">
+      <%!-- The server's clock: paused, one report at a time. --%>
+      <.example_group id="scenario-fleet-reports" label={gettext("Reports")}>
+        <.example_button id="scenario-fleet-play" pressed={@playing} phx-click="play">
+          <.icon
+            name={if(@playing, do: "hero-pause-mini", else: "hero-play-mini")}
+            class="size-4"
+          />
+          {if(@playing, do: gettext("Pause"), else: gettext("Play"))}
+        </.example_button>
+        <.example_button id="scenario-fleet-report" phx-click="report" disabled={@playing}>
+          {gettext("One report")}
+        </.example_button>
+      </.example_group>
+
+      <%!-- The time between reports, which is also every move's transition. --%>
+      <.example_group id="scenario-fleet-intervals" label="interval" code>
+        <.example_button
+          :for={ms <- intervals()}
+          id={"scenario-fleet-interval-#{ms}"}
+          code
+          pressed={@interval == ms}
+          phx-click="interval"
+          phx-value-ms={ms}
+        >
+          {ms}
+        </.example_button>
+      </.example_group>
+    </div>
+
+    <.example_group id="scenario-fleet-follow" label={gettext("Follow a van")}>
+      <.example_button
+        :for={van <- @vans}
+        id={"scenario-fleet-follow-#{van.id}"}
+        code
+        pressed={@followed == van.id}
+        phx-click="follow"
+        phx-value-van={van.id}
+      >
+        {van.id}
+      </.example_button>
+      <.example_button id="scenario-fleet-stop" phx-click="stop_following" disabled={!@followed}>
+        {gettext("Stop following")}
+      </.example_button>
+    </.example_group>
+  </div>
+
+  <div class="space-y-2 px-4 pb-4">
+    <.example_note id="scenario-fleet-sample-data">
+      {gettext(
+        "Sample data: made-up vans and trucks going round made-up loops around Valencia, faster than city traffic, in straight lines between the corners of each loop."
+      )}
+    </.example_note>
+    <.example_note id="scenario-fleet-how" icon="hero-information-circle-micro">
+      {gettext(
+        "The vans are markers, which the map can follow. The trucks are the points of one layer, which takes only their new positions from the server. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
+      )}
+    </.example_note>
+  </div>
+
+  <.example_readout values={[
+    interval: @interval,
+    playing: @playing,
+    reports: @reports,
+    followed: marker_id(@followed) || "nil",
+    follow_ended: @follow_ended || "nil"
+  ]} />
+</div>

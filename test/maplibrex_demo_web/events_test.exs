@@ -171,6 +171,14 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "scenario-flow-map" => @map_error,
       "scenario-flow-layer" => ["flow:clicked", "flow:error"]
     },
+    Scenarios.FleetScenario => %{
+      "scenario-fleet-map" => ["map:loaded", "map:follow_ended", "map:error"],
+      "scenario-fleet-truck" => [],
+      "scenario-fleet-trucks" => [],
+      "scenario-fleet-VAN-1" => ["marker:clicked"],
+      "scenario-fleet-VAN-2" => ["marker:clicked"],
+      "scenario-fleet-VAN-3" => ["marker:clicked"]
+    },
     Scenarios.TerrainScenario => %{
       "scenario-terrain-map" => @moved,
       "scenario-terrain-dem" => @source_error,

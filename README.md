@@ -69,7 +69,7 @@ its own, which only the `draw` example loads.
 | `/components` | Every component by family, with its status |
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
-| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl` |
+| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl`, `fleet` |
 | `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.6.0 adds |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
@@ -82,6 +82,17 @@ The interface is in English and Spanish. The language switch is in the top bar,
 or in the navigation drawer on narrow screens; the choice is kept in the
 session. Next to it, the theme switch chooses light, dark or the system's
 setting.
+
+## The live fleet
+
+The `fleet` scenario runs a sample fleet, `MaplibrexDemo.Fleet`
+(`lib/maplibrex_demo/fleet.ex`): three vans and five trucks going round
+made-up loops around Valencia. Where each vehicle is depends only on the
+time, so every visit sees the same fleet. The scenario's LiveView reports
+the fleet on a clock of its own, every second, two or five, from the moment
+its map has loaded: the vans are markers that move over the interval and
+that the map can follow, and the trucks are the points of one layer, which
+takes their new positions as `layer:update_data` pushes. Each has a trail.
 
 ## Wind and currents
 
