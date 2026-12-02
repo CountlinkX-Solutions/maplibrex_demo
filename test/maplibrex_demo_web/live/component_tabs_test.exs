@@ -80,6 +80,36 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       refute has_element?(view, "#attr-popup_offset [data-required]")
     end
 
+    # MaplibreX 0.6.0 moves a marker (#136) and the points of a geojson layer
+    # (#138) over a time, and lets the map follow a marker (#139).
+    test "lists the attributes 0.6.0 adds to the marker, the layer and the map", %{conn: conn} do
+      added = [
+        marker: ~w(transition transition_max_distance),
+        geojson_layer: ~w(transition transition_heading transition_max_distance),
+        map: ~w(follow)
+      ]
+
+      for {name, attrs} <- added, attr <- attrs do
+        {:ok, view, _html} = live(conn, ~p"/components/#{name}?tab=attributes")
+
+        assert has_element?(view, "#attr-#{attr}"), "#{name} lists no #{attr}"
+        refute has_element?(view, "#attr-#{attr} [data-required]")
+      end
+    end
+
+    # #140: <.trail> follows a marker or the points of a geojson layer.
+    test "lists the attributes of the trail 0.6.0 adds", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/trail?tab=attributes")
+
+      assert has_element?(view, "#attr-map_id [data-required]")
+
+      for attr <- ~w(marker layer max_points max_age max_distance paint before_id) do
+        assert has_element?(view, "#attr-#{attr}"), "trail lists no #{attr}"
+      end
+
+      assert has_element?(view, "#attr-max_points [data-default]", "100")
+    end
+
     test "lists the attributes of the components 0.5.0 adds", %{conn: conn} do
       added = [draw: ~w(mode modes features fill_color), image: ~w(url sdf animation)]
 
@@ -123,6 +153,13 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
 
       {:ok, view, _html} = live(conn, ~p"/components/image?tab=events")
       assert has_element?(view, "#event-image-error")
+    end
+
+    # #139: the map says when following a marker ends.
+    test "lists the event that ends following a marker", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/map?tab=events")
+
+      assert has_element?(view, "#event-map-follow_ended")
     end
 
     test "says the example receives only the events it asks for", %{conn: conn} do
