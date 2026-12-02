@@ -200,7 +200,9 @@ checks.fleet = async () => {
     const travelled = metres(frames[0], frames[frames.length - 1])
     console.log(`     VAN-1 over ${frames.length} frames: ${distinct} distinct positions, ${round(travelled)} m, steps ${json(stats(steps))} m`)
     expect(distinct >= 10, `${distinct} distinct positions in ${frames.length} frames`)
-    expect(Math.max(...steps) < 10, `a step of ${round(Math.max(...steps))} m: a jump (a report is 80 m)`)
+    // A jump covers a whole report at once. A slow frame covers more of the
+    // glide than a quick one, so the limit is half a report, not a frame's worth.
+    expect(Math.max(...steps) < 40, `a step of ${round(Math.max(...steps))} m: a jump (a report is 80 m)`)
     expect(travelled > 30, `moved ${round(travelled)} m in 1.8 s`)
   })
 
