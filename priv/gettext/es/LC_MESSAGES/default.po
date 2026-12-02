@@ -554,7 +554,7 @@ msgstr "Ver sus atributos"
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:35
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:34
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:44
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:38
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:67
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:42
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:73
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:30
@@ -798,12 +798,12 @@ msgstr "Un escenario combina varios componentes en un mapa que funciona, junto c
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:70
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "Add and remove markers"
 msgstr "Añadir y quitar marcadores"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:72
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "Add at the centre"
 msgstr "Añadir en el centro"
@@ -828,7 +828,7 @@ msgstr "Densidad"
 msgid "Dolomites"
 msgstr "Dolomitas"
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:37
+#: lib/maplibrex_demo_web/examples/marker_example.ex:43
 #, elixir-autogen, elixir-format
 msgid "Drag me to a new place."
 msgstr "Arrástrame a otro sitio."
@@ -878,7 +878,7 @@ msgstr "Abrir el escenario"
 msgid "Previous and next scenario"
 msgstr "Escenario anterior y siguiente"
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:75
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "Remove the last"
 msgstr "Quitar el último"
@@ -1506,3 +1506,18 @@ msgstr "Vehículos de muestra, no reales: verde azulado si van en marcha, naranj
 #, elixir-autogen, elixir-format
 msgid "Vehicles in alert"
 msgstr "Vehículos en alerta"
+
+#: lib/maplibrex_demo_web/examples/marker_example.ex:122
+#, elixir-autogen, elixir-format
+msgid "Default pin"
+msgstr "Pin por defecto"
+
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Drawn as"
+msgstr "Se dibuja como"
+
+#: lib/maplibrex_demo_web/examples/marker_example.ex:123
+#, elixir-autogen, elixir-format
+msgid "Pulsing dot"
+msgstr "Punto que late"
