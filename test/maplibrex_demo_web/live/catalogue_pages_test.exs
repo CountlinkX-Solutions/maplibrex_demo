@@ -337,9 +337,9 @@ defmodule MaplibrexDemoWeb.CataloguePagesTest do
     test "shows what the release published on Hex fixes, with its issues", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/roadmap")
 
-      assert has_element?(view, "#next-release-heading", "0.4.1")
+      assert has_element?(view, "#next-release-heading", "0.5.0")
       assert has_element?(view, ~s(#next-release-state[data-state="published"]))
-      assert has_element?(view, "#next-release-state", "without asking for an event")
+      assert has_element?(view, "#next-release-state", "draw and edit shapes")
 
       for %{issues: issues} <- Catalogue.next_release().items, number <- issues do
         assert has_element?(view, ~s(#next-release a[href$="/issues/#{number}"]))
