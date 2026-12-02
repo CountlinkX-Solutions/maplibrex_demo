@@ -12,15 +12,16 @@ It runs locally; there is no public deployment.
 
 ## Coverage
 
-At the time of writing (MaplibreX 0.5.0, the release published on Hex), the
-catalogue lists all 35 components of `MaplibreX.Components`:
+At the time of writing (MaplibreX 0.6.0, the release published on Hex), the
+catalogue lists all 36 components of `MaplibreX.Components`:
 
 - 31 have an interactive example of their own.
+- `trail`, new in 0.6.0, has no example yet.
 - `deckgl_layer` and `flow_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up
   with four points on a map.
-- Statuses: 35 stable, 0 limited, 0 planned.
+- Statuses: 36 stable, 0 limited, 0 planned.
 
 These numbers are computed from the catalogue, and the app shows the current
 ones on `/` and `/roadmap`; trust the app over this list.
@@ -70,7 +71,7 @@ its own, which only the `draw` example loads.
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
 | `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl` |
-| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.5.0 adds |
+| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.6.0 adds |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
 `/heatmap`, `/buildings`, `/particles`, `/deckgl`, `/tiles`, `/ogc`) redirect
@@ -108,8 +109,8 @@ no GRIB or NetCDF decoder) and writes the images with
 
 ## Which version of MaplibreX it runs
 
-The demo runs MaplibreX 0.5.0, the release published on Hex, and its statuses
-describe that release. `mix.exs` asks for `~> 0.5.0` and `mix.lock` holds the
+The demo runs MaplibreX 0.6.0, the release published on Hex, and its statuses
+describe that release. `mix.exs` asks for `~> 0.6.0` and `mix.lock` holds the
 version. To move to a later patch release, run without `MAPLIBREX_PATH`:
 
 ```bash

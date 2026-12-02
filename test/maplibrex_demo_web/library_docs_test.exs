@@ -50,8 +50,9 @@ defmodule MaplibrexDemoWeb.LibraryDocsTest do
     test "reads the events from the component's documentation" do
       assert {:ok, events} = LibraryDocs.events(Catalogue.fetch!(:map))
 
+      # 0.6.0 adds map:follow_ended (#139).
       assert Enum.map(events, & &1.name) ==
-               ~w(map:moved map:clicked map:loaded map:zoom_changed map:error)
+               ~w(map:moved map:clicked map:loaded map:zoom_changed map:error map:follow_ended)
 
       assert Enum.all?(events, &(&1.doc != ""))
     end

@@ -36,10 +36,10 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "components/0" do
-    test "holds 35 components with unique names" do
+    test "holds 36 components with unique names" do
       names = Enum.map(Catalogue.components(), & &1.name)
 
-      assert length(names) == 35
+      assert length(names) == 36
       assert names == Enum.uniq(names)
     end
 
@@ -63,12 +63,18 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    # Statuses on MaplibreX 0.5.0, the Hex release the demo runs, derived from
+    # Statuses on MaplibreX 0.6.0, the Hex release the demo runs, derived from
     # the library's open issues.
     test "records the statuses the library's open issues justify" do
       for component <- Catalogue.components() do
         assert component.status == :stable, "#{component.name} is #{component.status}"
       end
+    end
+
+    # #140: <.trail> is new in 0.6.0, and follows a marker or the points of a
+    # geojson layer.
+    test "marks stable what 0.6.0 added and no open issue limits" do
+      assert %{status: :stable, issues: []} = Catalogue.fetch!(:trail)
     end
 
     # #121: <.draw> is new in 0.5.0, and #131 gives a drawn shape the
@@ -117,7 +123,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
         [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] ++
           [28, 29, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 56, 57, 58, 59] ++
           [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91] ++
-          [11, 14, 45, 94, 114, 115, 120, 121, 122, 123, 125, 131]
+          [11, 14, 45, 94, 114, 115, 120, 121, 122, 123, 125, 131] ++
+          [136, 137, 138, 139, 140]
 
       for component <- Catalogue.components(), %{number: number} <- component.issues do
         refute number in closed, "#{component.name} cites closed issue ##{number}"
@@ -216,11 +223,18 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     test "counts the components of each family and their statuses" do
       layers = Enum.find(Catalogue.families(), &(&1.id == :layers))
 
-      assert layers.count == 10
-      assert layers.statuses == %{stable: 10, limited: 0, planned: 0}
+      assert layers.count == 11
+      assert layers.statuses == %{stable: 11, limited: 0, planned: 0}
       assert Enum.map(layers.components, & &1.name) |> hd() == :geojson_layer
 
-      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 35
+      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 36
+    end
+
+    # The library's README lists `trail` with the layers, after raster_layer.
+    test "puts the trail last among the layers" do
+      layers = Enum.find(Catalogue.families(), &(&1.id == :layers))
+
+      assert layers.components |> List.last() |> Map.fetch!(:name) == :trail
     end
   end
 
@@ -238,7 +252,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     test "adds up to the size of the catalogue" do
       counts = Catalogue.status_counts()
 
-      assert counts.stable + counts.limited + counts.planned == 35
+      assert counts.stable + counts.limited + counts.planned == 36
     end
   end
 
@@ -253,7 +267,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     end
 
     test "returns everything for a blank query" do
-      assert length(Catalogue.search("  ")) == 35
+      assert length(Catalogue.search("  ")) == 36
     end
 
     test "returns nothing when no name matches" do
@@ -274,6 +288,11 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
 
       assert {%Component{name: :sky}, %Component{name: :deckgl_layer}} =
                Catalogue.neighbours(:draw)
+    end
+
+    test "places the trail between the raster layer and the first source" do
+      assert {%Component{name: :raster_layer}, %Component{name: :vector_tile_source}} =
+               Catalogue.neighbours(:trail)
     end
   end
 
@@ -306,19 +325,19 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "next_release/0" do
-    test "reports 0.5.0 as published on Hex, with the issues it closes" do
+    test "reports 0.6.0 as published on Hex, with the issues it closes" do
       release = Catalogue.next_release()
 
-      assert release.version == "0.5.0"
+      assert release.version == "0.6.0"
       assert release.state == :published
 
       assert release.items |> Enum.flat_map(& &1.issues) |> Enum.uniq() |> Enum.sort() ==
-               [120, 121, 122, 123, 125, 131]
+               [136, 137, 138, 139, 140]
     end
 
     test "reports the release as published once Hex has it" do
-      assert Catalogue.next_release("0.4.1").state == :merged
-      assert Catalogue.next_release("0.5.0").state == :published
+      assert Catalogue.next_release("0.5.0").state == :merged
+      assert Catalogue.next_release("0.6.0").state == :published
     end
   end
 
@@ -327,8 +346,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert {:ok, _version} = Version.parse(Catalogue.hex_release())
     end
 
-    test "the Hex release is 0.5.0, the one the demo depends on" do
-      assert Catalogue.hex_release() == "0.5.0"
+    test "the Hex release is 0.6.0, the one the demo depends on" do
+      assert Catalogue.hex_release() == "0.6.0"
     end
 
     test "a version ahead of the Hex release is unreleased" do

@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.5.0"
+  @hex_release "0.6.0"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -178,6 +178,16 @@ defmodule MaplibrexDemoWeb.Catalogue do
         module: Lib.RasterLayer,
         example: MaplibrexDemoWeb.Examples.RasterLayerExample,
         summary: gettext("Shows raster tiles, an image or a video from a source."),
+        status: :stable
+      },
+      %Component{
+        name: :trail,
+        family: :layers,
+        module: Lib.Trail,
+        summary:
+          gettext(
+            "Draws where a moving marker, or each moving point of a GeoJSON layer, has just been, as a line kept in the browser."
+          ),
         status: :stable
       },
 
@@ -599,12 +609,11 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.5.0 changelog and
-  its closed issues: `<.draw>` (#121) and the reply that gives a drawn
-  shape the LiveView's id (#131), `<.marker>` drawn as its slot content
-  (#122) and its `popup_offset` (#125), `<.image>` and its pulse (#123), and
-  the PMTiles guide (#120). What 0.4.1 and 0.4.0 fixed is in their
-  changelogs.
+  `:published` once Hex has it. Source: the library's 0.6.0 changelog and
+  its closed issues: `transition` on `<.marker>` (#136), the partial updates
+  of `<.geojson_layer>` and `layer:update_data` (#137), `transition` on
+  `<.geojson_layer>` (#138), `follow` on `<.map>` (#139) and `<.trail>`
+  (#140). What 0.5.0 and earlier releases added is in their changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -612,59 +621,45 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.5.0"
+    version = "0.6.0"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [121],
+          issues: [136],
           text:
             gettext(
-              "`<.draw>` lets the user draw and edit polygons, rectangles, circles, lines and points, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it in `features` for the user to edit. Its hook comes from `maplibrex/draw`, with Terra Draw, so an application that does not draw installs nothing more."
+              "`transition` on `<.marker>` moves the marker to a new `lng_lat` over that many milliseconds, in a straight line, and turns it to a new `rotation` the short way, instead of jumping; `transition_max_distance` makes a longer move a jump. Markers jump for visitors who ask for less motion."
             )
         },
         %{
-          issues: [131],
+          issues: [137],
           text:
             gettext(
-              "A LiveView that replies to `draw:created` with an id of its own, such as a database's primary key, gives the drawn shape that id, and the shape never shows twice."
+              "New `data` for a `<.geojson_layer>` whose features have ids gives the map only the features that changed, and the `layer:update_data` push sends the layer only the features that were added, updated or removed."
             )
         },
         %{
-          issues: [122],
+          issues: [138],
           text:
             gettext(
-              "`<.marker>` is drawn as its slot content instead of the default pin: an image, an inline SVG, or elements styled and animated with CSS, which LiveView keeps patching on the map."
+              "`transition` on `<.geojson_layer>` moves its point features with ids to their new positions over that many milliseconds, for new `data` and pushes alike, and `transition_heading` turns a heading property with them."
             )
         },
         %{
-          issues: [125],
+          issues: [139],
           text:
             gettext(
-              "`popup_offset` on `<.marker>` moves the popup of `popup_text` or `popup_html` off the marker's content."
+              "`follow` on `<.map>`, the id of a marker, keeps that marker at the centre as it moves, through the user's zooming and turning, until the user drags the map; the map then pushes `map:follow_ended`."
             )
         },
         %{
-          issues: [123],
+          issues: [140],
           text:
             gettext(
-              "`<.image>` puts an image of the application's on the map for symbol layers to draw, from a PNG, JPEG, WebP or SVG URL; with `sdf`, one icon that layers paint in any colour."
-            )
-        },
-        %{
-          issues: [123],
-          text:
-            gettext(
-              "`<.image animation={:pulse}>` is a pulsing dot that symbol layers draw like any image, drawn still for visitors who ask for less motion."
-            )
-        },
-        %{
-          issues: [120],
-          text:
-            gettext(
-              "A guide shows how a source reads its tiles from a PMTiles archive, one static file, with no tile server and no change to MaplibreX."
+              "`<.trail>` draws the last positions of a marker, or of each point of a GeoJSON layer, as a line kept in the browser, bounded by `max_points` or `max_age`, and broken by `max_distance` where the vehicle jumps."
             )
         }
       ]
@@ -696,7 +691,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.5.0"` for 0.5.0, as the library README
+  and its later patch releases: `"~> 0.6.0"` for 0.6.0, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.
