@@ -351,6 +351,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :draw,
         family: :drawing,
         module: Lib.Draw,
+        example: MaplibrexDemoWeb.Examples.DrawExample,
         summary:
           gettext(
             "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."

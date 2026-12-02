@@ -1,0 +1,90 @@
+<div id="draw-example">
+  <.example_frame error={@map_error} error_id="example-draw-map-error">
+    <.map
+      id="example-draw-map"
+      center={[4.8434, 45.7565]}
+      zoom={12.8}
+      style={basemap(@theme)}
+      events={["map:error"]}
+      class="h-full w-full"
+    />
+  </.example_frame>
+
+  <%!-- The toolbar: the drawing has none of its own. Each button sets the
+        mode, and the active one is tinted. --%>
+  <.control_group id="example-draw-tools" map_id="example-draw-map" position="top-left">
+    <.control_button
+      :for={mode <- draw_modes()}
+      id={"example-draw-tool-#{mode}"}
+      map_id="example-draw-map"
+      tooltip={tooltip(mode)}
+      active={@mode == mode}
+      class="grid! place-items-center"
+      phx-click="draw_mode"
+      phx-value-mode={mode}
+    >
+      <.tool_icon mode={mode} />
+    </.control_button>
+  </.control_group>
+
+  <%!-- The geofences are the truth for the ids they name: an edit the
+        LiveView puts back stays, a geofence taken out goes. Its hook comes
+        from maplibrex/draw (assets/js/app.js). --%>
+  <.draw
+    id="example-draw"
+    map_id="example-draw-map"
+    mode={@mode}
+    modes={[:polygon, :rectangle, :circle, :select]}
+    features={@geofences}
+    fill_color={@fill_color}
+    fill_opacity={0.25}
+    outline_color={@fill_color}
+    outline_width={2}
+    events={["draw:created", "draw:updated", "draw:deleted"]}
+  />
+
+  <div class="space-y-4 border-t border-line px-4 py-4">
+    <div class="grid gap-x-8 gap-y-4 lg:grid-cols-[auto_1fr]">
+      <.example_group id="example-draw-colors" label="fill_color" code>
+        <.example_button
+          :for={{name, hex} <- colors()}
+          id={"example-draw-color-#{name}"}
+          code
+          pressed={@fill_color == hex}
+          phx-click="fill_color"
+          phx-value-color={hex}
+        >
+          <.example_swatch color={hex} />{hex}
+        </.example_button>
+      </.example_group>
+
+      <%!-- @geofences as the LiveView stores them: id, mode and, for a
+            circle, its radius in metres. --%>
+      <.example_group id="example-draw-fences" label="@geofences" code>
+        <span
+          :for={fence <- @geofences}
+          id={"example-draw-fence-#{fence["id"]}"}
+          class="inline-flex h-8 items-center gap-1.5 rounded-ui border border-line px-2.5 font-mono text-label text-ink"
+        >
+          <span class="text-ink-subtle">{fence["id"]}</span>
+          {kind(fence)}
+          <span :if={radius(fence)} class="text-ink-muted">{radius(fence)}</span>
+        </span>
+      </.example_group>
+    </div>
+
+    <.example_note id="example-draw-hint" icon="hero-cursor-arrow-rays-micro">
+      {gettext(
+        "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, and press Delete to remove it."
+      )}
+    </.example_note>
+  </div>
+
+  <%!-- draw:created, draw:updated and draw:deleted keep @geofences current. --%>
+  <.example_readout values={[
+    mode: @mode || "nil",
+    fill_color: @fill_color,
+    geofences: length(@geofences),
+    next_id: @next_id
+  ]} />
+</div>

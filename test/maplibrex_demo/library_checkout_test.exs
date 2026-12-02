@@ -77,6 +77,29 @@ defmodule MaplibrexDemo.LibraryCheckoutTest do
     end
   end
 
+  describe "the drawing's hook" do
+    # <.draw>'s hook is not in MapHooks: it comes from `maplibrex/draw`, which
+    # imports Terra Draw and its MapLibre adapter, the application's to install.
+    test "is registered from maplibrex/draw, after MapHooks" do
+      app = File.read!(Path.expand("../../assets/js/app.js", __DIR__))
+
+      assert app =~ ~s(import {DrawHooks} from "maplibrex/draw")
+      assert app =~ "...MapHooks, ...DrawHooks"
+    end
+
+    test "has Terra Draw and its MapLibre adapter installed" do
+      dependencies =
+        "../../assets/package.json"
+        |> Path.expand(__DIR__)
+        |> File.read!()
+        |> Jason.decode!()
+        |> Map.fetch!("dependencies")
+
+      assert dependencies["terra-draw"] == "^1.40.0"
+      assert dependencies["terra-draw-maplibre-gl-adapter"] == "^1.5.0"
+    end
+  end
+
   describe "maplibrex_checkout/0" do
     test "is the checkout Mix compiles the :maplibrex dependency from" do
       assert project().maplibrex_checkout() == Mix.Project.deps_paths()[:maplibrex]

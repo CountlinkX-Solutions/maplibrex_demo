@@ -32,6 +32,10 @@ defmodule MaplibrexDemoWeb.EventsTest do
     Examples.ControlExample => %{"example-control-map" => @map_error},
     Examples.CustomLayerExample => %{"example-custom-layer-map" => @map_error},
     Examples.ControlGroupExample => %{"example-control-group-map" => @moved},
+    Examples.DrawExample => %{
+      "example-draw-map" => @map_error,
+      "example-draw" => ["draw:created", "draw:updated", "draw:deleted"]
+    },
     Examples.FillExtrusionLayerExample => %{
       "example-extrusion-map" => @map_error,
       "example-extrusion-osm" => @source_error,
