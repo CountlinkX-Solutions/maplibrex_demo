@@ -82,6 +82,7 @@ node checks/theme.mjs /components/marker /scenarios/heatmap
 | `curtain` | The map example's curtain covers the first paint, lifts after the first idle, and the flight starts after it | |
 | `map-recreate` | A map element re-created under the same id gets back the components that outlive it (#82) | |
 | `release-0-4-0` | What MaplibreX 0.4.0 changes: a component pushes only the events it names (#45), the sky is drawn (#14), deck.gl layers draw together and each click comes back from its own layer's component (#11), the flow layer draws wind and currents, switches field without being rebuilt, draws nothing where currents have no data and pushes the flow of the image at a click (#86) | events, sky, deckgl, flow |
+| `release-0-5-0` | What MaplibreX 0.5.0 adds: the draw example's given geofences are on the map, and a polygon drawn with the pointer through its toolbar is pushed once, takes the integer id the LiveView replies with and shows once, under it (#121, #131); the marker example's marker is drawn as its slot content, a pulsing dot that holds still for reduced motion, with its popup above it (#122, #125); the image example's sdf icon is drawn by its symbol layer, and the pulse changes from frame to frame, and holds still, still drawn, for reduced motion (#123) | draw, marker, image |
 
 Before they were tracked here they were hand-run scripts named `d2`, `d3`,
 `v030`, `popup66`, `controls`, `customlayer`, `smallfixes`, `terrainstyle`,
