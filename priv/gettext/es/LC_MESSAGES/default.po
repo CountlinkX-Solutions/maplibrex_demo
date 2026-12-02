@@ -1072,12 +1072,14 @@ msgstr "América del Sur"
 
 #: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #: lib/maplibrex_demo_web/examples/trail_example.html.heex:93
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:152
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "Pausar"
 
 #: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #: lib/maplibrex_demo_web/examples/trail_example.html.heex:93
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:152
 #, elixir-autogen, elixir-format
 msgid "Play"
 msgstr "Reproducir"
@@ -1495,27 +1497,27 @@ msgstr "MaplibreX %{version} mueve los marcadores y los puntos de una capa GeoJS
 msgid "MaplibreX %{version} moves markers and the points of a GeoJSON layer to their new positions over a time, sends a layer only the features that changed, keeps a moving marker at the centre of the map, and draws the trail of where each has been. It is published on Hex."
 msgstr "MaplibreX %{version} mueve los marcadores y los puntos de una capa GeoJSON a sus nuevas posiciones a lo largo de un tiempo, envía a una capa solo los elementos que cambiaron, mantiene un marcador en movimiento en el centro del mapa y dibuja el rastro de por dónde ha pasado cada uno. Está publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:641
+#: lib/maplibrex_demo_web/catalogue.ex:653
 #, elixir-autogen, elixir-format
 msgid "New `data` for a `<.geojson_layer>` whose features have ids gives the map only the features that changed, and the `layer:update_data` push sends the layer only the features that were added, updated or removed."
 msgstr "Un `data` nuevo para una `<.geojson_layer>` cuyos elementos tienen id da al mapa solo los elementos que cambiaron, y el push `layer:update_data` envía a la capa solo los elementos añadidos, actualizados o eliminados."
 
-#: lib/maplibrex_demo_web/catalogue.ex:662
+#: lib/maplibrex_demo_web/catalogue.ex:674
 #, elixir-autogen, elixir-format
 msgid "`<.trail>` draws the last positions of a marker, or of each point of a GeoJSON layer, as a line kept in the browser, bounded by `max_points` or `max_age`, and broken by `max_distance` where the vehicle jumps."
 msgstr "`<.trail>` dibuja las últimas posiciones de un marcador, o de cada punto de una capa GeoJSON, como una línea que se guarda en el navegador, limitada por `max_points` o `max_age`, y cortada por `max_distance` donde el vehículo salta."
 
-#: lib/maplibrex_demo_web/catalogue.ex:655
+#: lib/maplibrex_demo_web/catalogue.ex:667
 #, elixir-autogen, elixir-format
 msgid "`follow` on `<.map>`, the id of a marker, keeps that marker at the centre as it moves, through the user's zooming and turning, until the user drags the map; the map then pushes `map:follow_ended`."
 msgstr "`follow` en `<.map>`, el id de un marcador, mantiene ese marcador en el centro mientras se mueve, aunque el usuario haga zoom o gire el mapa, hasta que el usuario arrastra el mapa; entonces el mapa envía `map:follow_ended`."
 
-#: lib/maplibrex_demo_web/catalogue.ex:648
+#: lib/maplibrex_demo_web/catalogue.ex:660
 #, elixir-autogen, elixir-format
 msgid "`transition` on `<.geojson_layer>` moves its point features with ids to their new positions over that many milliseconds, for new `data` and pushes alike, and `transition_heading` turns a heading property with them."
 msgstr "`transition` en `<.geojson_layer>` mueve sus elementos de tipo punto con id a sus nuevas posiciones a lo largo de esos milisegundos, tanto con un `data` nuevo como con un push, y `transition_heading` gira con ellos una propiedad de rumbo."
 
-#: lib/maplibrex_demo_web/catalogue.ex:634
+#: lib/maplibrex_demo_web/catalogue.ex:646
 #, elixir-autogen, elixir-format
 msgid "`transition` on `<.marker>` moves the marker to a new `lng_lat` over that many milliseconds, in a straight line, and turns it to a new `rotation` the short way, instead of jumping; `transition_max_distance` makes a longer move a jump. Markers jump for visitors who ask for less motion."
 msgstr "`transition` en `<.marker>` mueve el marcador a un `lng_lat` nuevo a lo largo de esos milisegundos, en línea recta, y lo gira a una `rotation` nueva por el camino corto, en lugar de saltar; `transition_max_distance` convierte en salto un movimiento más largo. Los marcadores saltan para los visitantes que piden menos movimiento."
@@ -1569,3 +1571,53 @@ msgstr "Un paso"
 #, elixir-autogen, elixir-format
 msgid "Sample route: a courier going round twelve corners in the centre of Porto, made up for this example. Visitors who ask for less motion see it jump from corner to corner, and the trail joins the corners."
 msgstr "Ruta de ejemplo: un repartidor que recorre doce esquinas en el centro de Oporto, inventadas para este ejemplo. Los visitantes que piden menos movimiento lo ven saltar de esquina en esquina, y el rastro une las esquinas."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Click a van to follow it."
+msgstr "Haz clic en una furgoneta para seguirla."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:174
+#, elixir-autogen, elixir-format
+msgid "Follow a van"
+msgstr "Seguir una furgoneta"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "Following %{van}. Drag the map to stop."
+msgstr "Siguiendo a %{van}. Arrastra el mapa para dejar de seguirla."
+
+#: lib/maplibrex_demo_web/catalogue.ex:582
+#, elixir-autogen, elixir-format
+msgid "Live fleet"
+msgstr "Flota en vivo"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:155
+#, elixir-autogen, elixir-format
+msgid "One report"
+msgstr "Un informe"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:146
+#, elixir-autogen, elixir-format
+msgid "Reports"
+msgstr "Informes"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:193
+#, elixir-autogen, elixir-format
+msgid "Sample data: made-up vans and trucks going round made-up loops around Valencia, faster than city traffic, in straight lines between the corners of each loop."
+msgstr "Datos de ejemplo: furgonetas y camiones inventados que recorren circuitos inventados alrededor de Valencia, más rápido que el tráfico de la ciudad, en línea recta entre las esquinas de cada circuito."
+
+#: lib/maplibrex_demo_web/catalogue.ex:584
+#, elixir-autogen, elixir-format
+msgid "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, vans to follow with the camera, and trucks pushed to their layer alone."
+msgstr "Furgonetas y camiones de ejemplo que informan de su posición desde el servidor y se mueven entre un informe y el siguiente, con rastros detrás, furgonetas que seguir con la cámara y camiones enviados solos a su capa."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:186
+#, elixir-autogen, elixir-format
+msgid "Stop following"
+msgstr "Dejar de seguir"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:198
+#, elixir-autogen, elixir-format
+msgid "The vans are markers, which the map can follow. The trucks are the points of one layer, which takes only their new positions from the server. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
+msgstr "Las furgonetas son marcadores, que el mapa puede seguir. Los camiones son los puntos de una capa, que recibe del servidor solo sus nuevas posiciones. Los visitantes que piden menos movimiento ven los vehículos, y el mapa que sigue a uno, saltar de un informe al siguiente."

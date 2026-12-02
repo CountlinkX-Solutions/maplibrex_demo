@@ -317,15 +317,25 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    test "every scenario of the old pages is rebuilt" do
+    test "every scenario of the old pages is rebuilt, and the live fleet follows them" do
       assert Enum.map(Catalogue.scenarios(), & &1.id) ==
-               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl]
+               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl, :fleet]
 
       for scenario <- Catalogue.scenarios() do
         assert scenario.module, "#{scenario.id} has no page"
         refute Map.has_key?(scenario, :legacy_path)
       end
     end
+  end
+
+  # The live fleet combines what MaplibreX 0.6.0 adds (#136 to #140), on
+  # sample vehicles.
+  test "the live fleet uses the marker, the layer and the trail, on sample data" do
+    {:ok, fleet} = Catalogue.fetch_scenario("fleet")
+
+    assert fleet.module == MaplibrexDemoWeb.Scenarios.FleetScenario
+    assert fleet.sample_data
+    assert [:map, :marker, :geojson_layer, :image, :trail] -- fleet.components == []
   end
 
   describe "next_release/0" do

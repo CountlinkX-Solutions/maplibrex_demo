@@ -576,6 +576,18 @@ defmodule MaplibrexDemoWeb.Catalogue do
         sample_data: true,
         module: MaplibrexDemoWeb.Scenarios.DeckglScenario,
         notes: []
+      },
+      %{
+        id: :fleet,
+        title: gettext("Live fleet"),
+        summary:
+          gettext(
+            "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, vans to follow with the camera, and trucks pushed to their layer alone."
+          ),
+        components: [:map, :marker, :geojson_layer, :image, :trail, :navigation_control],
+        sample_data: true,
+        module: MaplibrexDemoWeb.Scenarios.FleetScenario,
+        notes: []
       }
     ]
   end
