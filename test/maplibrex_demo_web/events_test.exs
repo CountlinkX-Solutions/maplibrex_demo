@@ -92,7 +92,7 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-line-roads" => ["layer:feature_clicked"]
     },
     Examples.MapExample => %{
-      "example-map" => ["map:moved", "map:clicked", "map:error"],
+      "example-map" => ["map:moved", "map:clicked", "map:error", "map:follow_ended"],
       "example-map-place-madrid" => [],
       "example-map-place-buenos_aires" => [],
       "example-map-place-nairobi" => []

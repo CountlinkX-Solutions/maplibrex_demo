@@ -3,7 +3,9 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
   The reference example for `<.map>`: an opening flight, a camera driven from
   the server, limits and options that follow the assigns after mount,
   commands that run in the browser, the map's events coming back, and
-  components nested in the map that follow the assigns.
+  components nested in the map that follow the assigns. `follow` keeps the
+  chosen place's marker at the centre until the user drags the map, which
+  `map:follow_ended` reports.
 
   An example is a LiveView of its own, with its template next to it
   (`map_example.html.heex`). The component page runs it with `live_render/3`
@@ -44,6 +46,8 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
       socket
       |> assign(home: @home, place: @home.id, markers: true, last_click: nil, map_error: nil)
       |> assign(:markers_form, to_form(%{"markers" => true}))
+      |> assign(:follow_ended, nil)
+      |> assign_follow(false)
       |> assign(:mounted, true)
       |> assign_camera(center: @home.center, zoom: @home.zoom, pitch: 0, bearing: 0)
       |> assign_limits(max_zoom: 22, interactive: true, attribution_control: true)
@@ -71,6 +75,12 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
   def handle_event("markers", %{"markers" => markers}, socket) do
     markers = markers == "true"
     {:noreply, assign(socket, markers: markers, markers_form: to_form(%{"markers" => markers}))}
+  end
+
+  # follow: the camera keeps the chosen place's marker at its centre, through
+  # zooming and turning, until the user drags the map.
+  def handle_event("follow", %{"follow" => follow}, socket) do
+    {:noreply, assign_follow(socket, follow == "true")}
   end
 
   def handle_event("camera", %{"zoom" => zoom, "pitch" => pitch, "bearing" => bearing}, socket) do
@@ -120,6 +130,13 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
      |> assign_camera(center: center, zoom: zoom, pitch: pitch, bearing: bearing)}
   end
 
+  # Following has ended: the user took the map ("user"), or a new center
+  # moved it ("command"). follow goes back to false, so that checking it
+  # again follows again.
+  def handle_event("map:follow_ended", %{"reason" => reason}, socket) do
+    {:noreply, socket |> assign(:follow_ended, reason) |> assign_follow(false)}
+  end
+
   def handle_event("map:clicked", %{"lngLat" => lng_lat}, socket) do
     {:noreply, assign(socket, :last_click, lng_lat)}
   end
@@ -161,6 +178,14 @@ defmodule MaplibrexDemoWeb.Examples.MapExample do
 
     assign(socket, :limits, form)
   end
+
+  defp assign_follow(socket, follow) do
+    assign(socket, follow: follow, follow_form: to_form(%{"follow" => follow}))
+  end
+
+  # The id of the marker to follow: the chosen place's, or nil.
+  defp followed(true, place), do: "example-map-place-#{place}"
+  defp followed(false, _place), do: nil
 
   defp place_list, do: @places
 

@@ -180,6 +180,68 @@ defmodule MaplibrexDemoWeb.Examples.MapExampleTest do
     end
   end
 
+  # MaplibreX 0.6.0: `follow` keeps a marker at the centre of the map until
+  # the user takes the map back, which map:follow_ended reports (#139).
+  describe "follow" do
+    defp follow(view, on) do
+      view |> element("#example-follow") |> render_change(%{"follow" => to_string(on)})
+    end
+
+    test "follows nothing at first", %{conn: conn} do
+      view = mount_example(conn)
+
+      refute has_element?(view, ~s(#example-map[data-config*='"follow"']))
+      assert has_element?(view, ~s(#example-map[data-config*='"map:follow_ended"']))
+      assert has_element?(view, "#assign-follow", "nil")
+    end
+
+    test "follows the marker of the chosen place, and the next place's", %{conn: conn} do
+      view = mount_example(conn)
+
+      follow(view, true)
+
+      assert has_element?(
+               view,
+               ~s(#example-map[data-config*='"follow":"example-map-place-madrid"'])
+             )
+
+      assert has_element?(view, "#assign-follow", "example-map-place-madrid")
+
+      view |> element("#example-place-nairobi") |> render_click()
+
+      assert has_element?(
+               view,
+               ~s(#example-map[data-config*='"follow":"example-map-place-nairobi"'])
+             )
+    end
+
+    test "map:follow_ended clears follow and shows why it ended", %{conn: conn} do
+      view = mount_example(conn)
+      follow(view, true)
+
+      render_hook(view, "map:follow_ended", %{
+        "mapId" => "example-map",
+        "markerId" => "example-map-place-madrid",
+        "reason" => "user"
+      })
+
+      refute has_element?(view, ~s(#example-map[data-config*='"follow"']))
+      assert has_element?(view, "#assign-follow", "nil")
+      assert has_element?(view, "#assign-follow_ended", "user")
+      refute has_element?(view, "#example-follow input[type=checkbox][checked]")
+    end
+
+    test "unchecked, stops following where the camera is", %{conn: conn} do
+      view = mount_example(conn)
+      follow(view, true)
+
+      follow(view, false)
+
+      refute has_element?(view, ~s(#example-map[data-config*='"follow"']))
+      assert has_element?(view, "#assign-follow_ended", "nil")
+    end
+  end
+
   describe "limits and options after mount" do
     defp set_limits(view, params) do
       view
