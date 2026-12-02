@@ -116,6 +116,83 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExampleTest do
     assert has_element?(view, "#assign-pins", "1")
   end
 
+  # MaplibreX 0.6.0: a new lng_lat is a move over `transition` milliseconds,
+  # and one longer than `transition_max_distance` metres a jump (#136).
+  describe "transition" do
+    test "moves the marker over a second, with no longest move, at first", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, config("example-marker", ~s(\\"transition\\":1000)))
+      refute has_element?(view, config("example-marker", "transitionMaxDistance"))
+      assert has_element?(view, "#assign-transition", "1000")
+      assert has_element?(view, "#assign-transition_max_distance", "nil")
+    end
+
+    test "the slider sets transition, 0 for a jump", %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-marker-motion") |> render_change(%{"transition" => "2500"})
+      assert has_element?(view, config("example-marker", ~s(\\"transition\\":2500)))
+      assert has_element?(view, "#assign-transition", "2500")
+
+      view |> element("#example-marker-motion") |> render_change(%{"transition" => "0"})
+      assert has_element?(view, config("example-marker", ~s(\\"transition\\":0)))
+    end
+
+    test "a transition out of the slider's range is ignored", %{conn: conn} do
+      view = mount_example(conn)
+
+      for value <- ["-250", "60000", "soon"] do
+        render_change(view, "motion", %{"transition" => value})
+      end
+
+      assert has_element?(view, "#assign-transition", "1000")
+    end
+
+    test "moves the marker to the map's centre, and back to Lisbon", %{conn: conn} do
+      view = mount_example(conn)
+
+      render_hook(view, "map:moved", %{
+        "center" => [-9.2001, 38.7002],
+        "zoom" => 12,
+        "pitch" => 0,
+        "bearing" => 0
+      })
+
+      view |> element("#example-marker-move-centre") |> render_click()
+      assert has_element?(view, config("example-marker", "[-9.2001,38.7002]"))
+      assert has_element?(view, "#assign-lng_lat", "-9.2001, 38.7002")
+
+      view |> element("#example-marker-move-home") |> render_click()
+      assert has_element?(view, config("example-marker", "[-9.1393,38.7223]"))
+    end
+
+    test "transition_max_distance makes a longer move a jump, nil removes it", %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-marker-max-distance-1000") |> render_click()
+      assert has_element?(view, config("example-marker", ~s(\\"transitionMaxDistance\\":1000)))
+      assert has_element?(view, ~s(#example-marker-max-distance-1000[aria-pressed="true"]))
+      assert has_element?(view, "#assign-transition_max_distance", "1000")
+
+      view |> element("#example-marker-max-distance-nil") |> render_click()
+      refute has_element?(view, config("example-marker", "transitionMaxDistance"))
+
+      render_click(view, "max_distance", %{"metres" => "77"})
+      assert has_element?(view, "#assign-transition_max_distance", "nil")
+    end
+
+    test "the dot moves as the pin does", %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-marker-content-dot") |> render_click()
+      view |> element("#example-marker-max-distance-1000") |> render_click()
+
+      assert has_element?(view, config("example-marker", ~s(\\"transition\\":1000)))
+      assert has_element?(view, config("example-marker", ~s(\\"transitionMaxDistance\\":1000)))
+    end
+  end
+
   # MaplibreX 0.5.0: a marker with a slot is drawn as its content (#122),
   # and popup_offset keeps the popup off it (#125).
   describe "content" do
