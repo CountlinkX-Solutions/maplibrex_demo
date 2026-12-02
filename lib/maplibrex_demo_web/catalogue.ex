@@ -40,9 +40,10 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.4.1"
+  @hex_release "0.5.0"
 
-  @family_ids [:map, :markers, :layers, :sources, :controls, :three_d, :advanced]
+  # The families of the library's README, in its order.
+  @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
 
   @typedoc "A family with its components and computed counts."
   @type family :: %{
@@ -228,6 +229,18 @@ defmodule MaplibrexDemoWeb.Catalogue do
           )
       },
 
+      # Images
+      %Component{
+        name: :image,
+        family: :images,
+        module: Lib.Image,
+        summary:
+          gettext(
+            "An image of your own on the map for symbol layers to draw: an icon from a URL, one icon in any colour with sdf, or a pulsing dot."
+          ),
+        status: :stable
+      },
+
       # Controls
       %Component{
         name: :navigation_control,
@@ -333,6 +346,18 @@ defmodule MaplibrexDemoWeb.Catalogue do
         status: :stable
       },
 
+      # Drawing
+      %Component{
+        name: :draw,
+        family: :drawing,
+        module: Lib.Draw,
+        summary:
+          gettext(
+            "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
+          ),
+        status: :stable
+      },
+
       # Advanced
       %Component{
         name: :deckgl_layer,
@@ -396,8 +421,10 @@ defmodule MaplibrexDemoWeb.Catalogue do
   def family_label(:markers), do: gettext("Markers & popups")
   def family_label(:layers), do: gettext("Layers")
   def family_label(:sources), do: gettext("Sources")
+  def family_label(:images), do: gettext("Images")
   def family_label(:controls), do: gettext("Controls")
   def family_label(:three_d), do: gettext("3D")
+  def family_label(:drawing), do: gettext("Drawing")
   def family_label(:advanced), do: gettext("Advanced")
 
   @doc "How many components have each status."
@@ -570,11 +597,12 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.4.1 changelog and
-  its closed issues: `cursor` on the layers whose features the library
-  reports and the cursor faults of 0.4.0 it fixes (#114), and the
-  `maplibrex/map-manager` entry point for tests in Node (#115). What 0.4.0
-  fixed is in its changelog.
+  `:published` once Hex has it. Source: the library's 0.5.0 changelog and
+  its closed issues: `<.draw>` (#121) and the reply that gives a drawn
+  shape the LiveView's id (#131), `<.marker>` drawn as its slot content
+  (#122) and its `popup_offset` (#125), `<.image>` and its pulse (#123), and
+  the PMTiles guide (#120). What 0.4.1 and 0.4.0 fixed is in their
+  changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -582,31 +610,59 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.4.1"
+    version = "0.5.0"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [114],
+          issues: [121],
           text:
             gettext(
-              "`cursor` on `<.circle_layer>`, `<.line_layer>`, `<.fill_layer>`, `<.symbol_layer>`, `<.fill_extrusion_layer>` and `<.geojson_layer>` shows a CSS cursor over the layer's features with no event asked for and nothing pushed, for hover and selection done in the browser."
+              "`<.draw>` lets the user draw and edit polygons, rectangles, circles, lines and points, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it in `features` for the user to edit. Its hook comes from `maplibrex/draw`, with Terra Draw, so an application that does not draw installs nothing more."
             )
         },
         %{
-          issues: [114],
+          issues: [131],
           text:
             gettext(
-              "Layers that overlap, or that the pointer moves between, share the canvas cursor; a layer removed while the pointer is on its features gives the cursor back, the one the canvas had before."
+              "A LiveView that replies to `draw:created` with an id of its own, such as a database's primary key, gives the drawn shape that id, and the shape never shows twice."
             )
         },
         %{
-          issues: [115],
+          issues: [122],
           text:
             gettext(
-              "The `maplibrex/map-manager` entry point exports `MapManager`, `followMap`, `useMap` and `requireMap` without maplibre-gl, so code that follows a map can be tested in Node."
+              "`<.marker>` is drawn as its slot content instead of the default pin: an image, an inline SVG, or elements styled and animated with CSS, which LiveView keeps patching on the map."
+            )
+        },
+        %{
+          issues: [125],
+          text:
+            gettext(
+              "`popup_offset` on `<.marker>` moves the popup of `popup_text` or `popup_html` off the marker's content."
+            )
+        },
+        %{
+          issues: [123],
+          text:
+            gettext(
+              "`<.image>` puts an image of the application's on the map for symbol layers to draw, from a PNG, JPEG, WebP or SVG URL; with `sdf`, one icon that layers paint in any colour."
+            )
+        },
+        %{
+          issues: [123],
+          text:
+            gettext(
+              "`<.image animation={:pulse}>` is a pulsing dot that symbol layers draw like any image, drawn still for visitors who ask for less motion."
+            )
+        },
+        %{
+          issues: [120],
+          text:
+            gettext(
+              "A guide shows how a source reads its tiles from a PMTiles archive, one static file, with no tile server and no change to MaplibreX."
             )
         }
       ]
@@ -638,7 +694,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.4.1"` for 0.4.1, as the library README
+  and its later patch releases: `"~> 0.5.0"` for 0.5.0, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.

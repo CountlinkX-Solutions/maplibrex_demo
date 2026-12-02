@@ -69,6 +69,30 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       {:ok, view, _html} = live(conn, ~p"/components/heatmap_layer?tab=attributes")
       refute has_element?(view, "#attr-cursor")
     end
+
+    # MaplibreX 0.5.0 draws a marker as its slot content (#122) and gives its
+    # popup an offset (#125).
+    test "lists the marker's content slot and popup_offset", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/marker?tab=attributes")
+
+      assert has_element?(view, "#slot-inner_block")
+      assert has_element?(view, "#attr-popup_offset")
+      refute has_element?(view, "#attr-popup_offset [data-required]")
+    end
+
+    test "lists the attributes of the components 0.5.0 adds", %{conn: conn} do
+      added = [draw: ~w(mode modes features fill_color), image: ~w(url sdf animation)]
+
+      for {name, attrs} <- added do
+        {:ok, view, _html} = live(conn, ~p"/components/#{name}?tab=attributes")
+
+        assert has_element?(view, "#attr-map_id [data-required]"), "#{name} has no map_id"
+
+        for attr <- attrs do
+          assert has_element?(view, "#attr-#{attr}"), "#{name} lists no #{attr}"
+        end
+      end
+    end
   end
 
   describe "events tab" do
@@ -90,6 +114,17 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
 
     # Since MaplibreX 0.4.0 a component pushes only the events its `events`
     # attribute names (#45): the example's payloads are those of its list.
+    test "lists the events of the drawing and of the image", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/draw?tab=events")
+
+      for name <- ~w(draw-created draw-updated draw-deleted) do
+        assert has_element?(view, "#event-#{name}")
+      end
+
+      {:ok, view, _html} = live(conn, ~p"/components/image?tab=events")
+      assert has_element?(view, "#event-image-error")
+    end
+
     test "says the example receives only the events it asks for", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/components/marker?tab=events")
 
