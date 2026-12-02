@@ -74,6 +74,13 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-hillshade-dem" => @source_error,
       "example-hillshade-layer" => ["layer:added", "layer:removed"]
     },
+    Examples.ImageExample => %{
+      "example-image-map" => @map_error,
+      "example-image-vehicle" => [],
+      "example-image-alert" => [],
+      "example-image-vehicles" => [],
+      "example-image-alerts" => []
+    },
     Examples.ImageSourceExample => %{
       "example-image-map" => @map_error,
       "example-image-radar" => ["source:added", "source:error"],

@@ -176,6 +176,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
 
     test "the components 0.5.0 adds have their examples" do
       assert Catalogue.fetch!(:draw).example == MaplibrexDemoWeb.Examples.DrawExample
+      assert Catalogue.fetch!(:image).example == MaplibrexDemoWeb.Examples.ImageExample
     end
 
     test "says why a working component has no example when its status does not" do
