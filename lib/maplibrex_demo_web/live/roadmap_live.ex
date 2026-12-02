@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} moves markers and the points of a GeoJSON layer to their new positions over a time, sends a layer only the features that changed, keeps a moving marker at the centre of the map, and draws the trail of where each has been. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} moves markers and the points of a GeoJSON layer to their new positions over a time, sends a layer only the features that changed, keeps a moving marker at the centre of the map, and draws the trail of where each has been. It is published on Hex.",
+              "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
