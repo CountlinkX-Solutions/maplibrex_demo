@@ -5,7 +5,9 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   it back), whose dropped position comes back with `marker:drag_end`, and
   markers added and removed from the server. The marker is MapLibre's
   default pin or, with a slot, its own content: a dot with a pulsing ring,
-  in CSS only, whose popup `popup_offset` moves off it.
+  in CSS only, whose popup `popup_offset` moves off it. A new `lng_lat`
+  moves it over `transition` milliseconds, unless the move is longer than
+  `transition_max_distance` metres, which makes it a jump.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -33,12 +35,19 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   # What the marker is drawn as: the default pin, or the dot of its slot.
   @contents ~w(pin dot)
 
+  # How long a move takes, in milliseconds, as the slider offers it, and the
+  # longest move, in metres, nil for none.
+  @transitions 0..3000
+  @max_distances [nil, 1000]
+
   @impl true
   def mount(_params, _session, socket) do
     socket =
       socket
       |> assign(home: @lisbon, view_center: @lisbon, lng_lat: @lisbon, pins: [], map_error: nil)
       |> assign(:content, "pin")
+      |> assign(transition_max_distance: nil)
+      |> assign_motion(1000)
       |> assign(color: "#7c5cd6", scale: 1.0, draggable: true)
       |> assign(popup_text: gettext("Drag me to a new place."))
       |> assign_options()
@@ -62,6 +71,39 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   end
 
   def handle_event("content", _params, socket), do: {:noreply, socket}
+
+  # A new lng_lat moves the marker over `transition` ms instead of jumping
+  # there: to the map's centre, or back to Lisbon.
+  def handle_event("move", %{"to" => "centre"}, socket) do
+    {:noreply, assign(socket, :lng_lat, socket.assigns.view_center)}
+  end
+
+  def handle_event("move", %{"to" => "home"}, socket) do
+    {:noreply, assign(socket, :lng_lat, socket.assigns.home)}
+  end
+
+  def handle_event("motion", %{"transition" => transition}, socket) do
+    case Integer.parse(transition) do
+      {ms, ""} when ms in @transitions -> {:noreply, assign_motion(socket, ms)}
+      _invalid -> {:noreply, socket}
+    end
+  end
+
+  # A move longer than transition_max_distance metres is a jump; nil for no
+  # longest move.
+  def handle_event("max_distance", %{"metres" => "nil"}, socket) do
+    {:noreply, assign(socket, :transition_max_distance, nil)}
+  end
+
+  def handle_event("max_distance", %{"metres" => metres}, socket) do
+    case Integer.parse(metres) do
+      {metres, ""} when metres in @max_distances ->
+        {:noreply, assign(socket, :transition_max_distance, metres)}
+
+      _invalid ->
+        {:noreply, socket}
+    end
+  end
 
   def handle_event("options", params, socket) do
     %{"scale" => scale, "draggable" => draggable, "popup_text" => text} = params
@@ -115,7 +157,16 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
     assign(socket, :options, form)
   end
 
+  defp assign_motion(socket, transition) do
+    assign(socket, transition: transition, motion: to_form(%{"transition" => transition}))
+  end
+
   defp colors, do: @colors
+
+  defp max_distances, do: @max_distances
+
+  defp shown_metres(nil), do: "nil"
+  defp shown_metres(metres), do: Integer.to_string(metres)
 
   defp contents, do: @contents
 

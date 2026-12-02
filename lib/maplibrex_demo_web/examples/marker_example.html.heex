@@ -12,7 +12,9 @@
 
   <%!-- Markers sit next to <.map>, not inside it, and name it with map_id.
         A click on the marker opens its popup above the pin; an empty
-        popup_text gives it none. --%>
+        popup_text gives it none. A new lng_lat moves the marker over
+        transition ms, in a straight line, or makes it jump there when the
+        move is longer than transition_max_distance metres. --%>
   <.marker
     :if={@content == "pin"}
     id="example-marker"
@@ -22,6 +24,8 @@
     scale={@scale}
     draggable={@draggable}
     popup_text={@popup_text}
+    transition={@transition}
+    transition_max_distance={@transition_max_distance}
     events={["marker:drag_end"]}
   />
 
@@ -38,6 +42,8 @@
     draggable={@draggable}
     popup_text={@popup_text}
     popup_offset={14}
+    transition={@transition}
+    transition_max_distance={@transition_max_distance}
     events={["marker:drag_end"]}
   >
     <span
@@ -96,6 +102,39 @@
     </.example_group>
 
     <div class="space-y-4">
+      <%!-- A new lng_lat from the server: the marker moves there over
+            transition ms. With reduced motion, it jumps. --%>
+      <.example_group id="example-marker-moves" label={gettext("Move the marker")}>
+        <.example_button id="example-marker-move-centre" phx-click="move" phx-value-to="centre">
+          {gettext("To the centre")}
+        </.example_button>
+        <.example_button id="example-marker-move-home" phx-click="move" phx-value-to="home">
+          {gettext("Back to Lisbon")}
+        </.example_button>
+        <.form for={@motion} id="example-marker-motion" phx-change="motion" class="w-full pt-1">
+          <.example_range
+            field={@motion[:transition]}
+            label="transition"
+            min="0"
+            max="3000"
+            step="250"
+          />
+        </.form>
+      </.example_group>
+
+      <.example_group id="example-marker-max-distances" label="transition_max_distance" code>
+        <.example_button
+          :for={metres <- max_distances()}
+          id={"example-marker-max-distance-#{shown_metres(metres)}"}
+          code
+          pressed={@transition_max_distance == metres}
+          phx-click="max_distance"
+          phx-value-metres={shown_metres(metres)}
+        >
+          {shown_metres(metres)}
+        </.example_button>
+      </.example_group>
+
       <%!-- The pin, or the content of the marker's slot. --%>
       <.example_group id="example-marker-contents" label={gettext("Drawn as")}>
         <.example_button
@@ -129,6 +168,8 @@
     draggable: @draggable,
     popup_text: shown(@popup_text),
     content: @content,
+    transition: @transition,
+    transition_max_distance: shown_metres(@transition_max_distance),
     pins: length(@pins)
   ]} />
 </div>

@@ -560,7 +560,7 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:35
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:34
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:44
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:67
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:73
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:42
 #: lib/maplibrex_demo_web/examples/popup_example.html.heex:73
 #: lib/maplibrex_demo_web/examples/raster_dem_source_example.html.heex:30
@@ -804,12 +804,12 @@ msgstr ""
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:113
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:152
 #, elixir-autogen, elixir-format
 msgid "Add and remove markers"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:115
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "Add at the centre"
 msgstr ""
@@ -834,7 +834,7 @@ msgstr ""
 msgid "Dolomites"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:43
+#: lib/maplibrex_demo_web/examples/marker_example.ex:52
 #, elixir-autogen, elixir-format
 msgid "Drag me to a new place."
 msgstr ""
@@ -884,7 +884,7 @@ msgstr ""
 msgid "Previous and next scenario"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:118
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "Remove the last"
 msgstr ""
@@ -1468,17 +1468,17 @@ msgstr ""
 msgid "Vehicles in alert"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:122
+#: lib/maplibrex_demo_web/examples/marker_example.ex:173
 #, elixir-autogen, elixir-format
 msgid "Default pin"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.html.heex:100
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:139
 #, elixir-autogen, elixir-format
 msgid "Drawn as"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/marker_example.ex:123
+#: lib/maplibrex_demo_web/examples/marker_example.ex:174
 #, elixir-autogen, elixir-format
 msgid "Pulsing dot"
 msgstr ""
@@ -1521,4 +1521,19 @@ msgstr ""
 #: lib/maplibrex_demo_web/catalogue.ex:633
 #, elixir-autogen, elixir-format
 msgid "`transition` on `<.marker>` moves the marker to a new `lng_lat` over that many milliseconds, in a straight line, and turns it to a new `rotation` the short way, instead of jumping; `transition_max_distance` makes a longer move a jump. Markers jump for visitors who ask for less motion."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:112
+#, elixir-autogen, elixir-format
+msgid "Back to Lisbon"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:107
+#, elixir-autogen, elixir-format
+msgid "Move the marker"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/marker_example.html.heex:109
+#, elixir-autogen, elixir-format
+msgid "To the centre"
 msgstr ""
