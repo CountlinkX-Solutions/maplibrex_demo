@@ -234,6 +234,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :image,
         family: :images,
         module: Lib.Image,
+        example: MaplibrexDemoWeb.Examples.ImageExample,
         summary:
           gettext(
             "An image of your own on the map for symbol layers to draw: an icon from a URL, one icon in any colour with sdf, or a pulsing dot."

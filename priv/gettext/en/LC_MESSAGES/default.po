@@ -11,7 +11,7 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/maplibrex_demo_web/catalogue.ex:429
+#: lib/maplibrex_demo_web/catalogue.ex:430
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr ""
@@ -32,7 +32,7 @@ msgstr ""
 msgid "High"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:423
+#: lib/maplibrex_demo_web/catalogue.ex:424
 #, elixir-autogen, elixir-format
 msgid "Layers"
 msgstr ""
@@ -60,7 +60,7 @@ msgid_plural "%{count} components"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:427
+#: lib/maplibrex_demo_web/catalogue.ex:428
 #, elixir-autogen, elixir-format
 msgid "3D"
 msgstr ""
@@ -70,22 +70,22 @@ msgstr ""
 msgid "A MapLibre GL JS map whose center, zoom, pitch, bearing and style follow the LiveView's assigns."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:275
+#: lib/maplibrex_demo_web/catalogue.ex:276
 #, elixir-autogen, elixir-format
 msgid "A button that centres the map on the user's location, with optional tracking."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:266
+#: lib/maplibrex_demo_web/catalogue.ex:267
 #, elixir-autogen, elixir-format
 msgid "A button that shows the map in full screen."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:290
+#: lib/maplibrex_demo_web/catalogue.ex:291
 #, elixir-autogen, elixir-format
 msgid "A button that turns 3D terrain on and off."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:307
+#: lib/maplibrex_demo_web/catalogue.ex:308
 #, elixir-autogen, elixir-format
 msgid "A map control button with an icon or your own content, and an active state."
 msgstr ""
@@ -116,7 +116,7 @@ msgstr ""
 msgid "A popup with text or HTML content, placed at a coordinate."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:258
+#: lib/maplibrex_demo_web/catalogue.ex:259
 #, elixir-autogen, elixir-format
 msgid "A scale bar for the current zoom level."
 msgstr ""
@@ -208,7 +208,7 @@ msgstr ""
 msgid "Connection lost"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:426
+#: lib/maplibrex_demo_web/catalogue.ex:427
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr ""
@@ -278,7 +278,7 @@ msgstr ""
 msgid "Generated from the component's definition in the library, so it always matches the version this demo runs."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:315
+#: lib/maplibrex_demo_web/catalogue.ex:316
 #, elixir-autogen, elixir-format
 msgid "Groups several controls into one map control."
 msgstr ""
@@ -345,7 +345,7 @@ msgstr ""
 msgid "Madrid"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:421
+#: lib/maplibrex_demo_web/catalogue.ex:422
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr ""
@@ -355,7 +355,7 @@ msgstr ""
 msgid "MapLibre GL JS as declarative Phoenix LiveView components. The map is declared in HEEx and driven from the server: assigns change the map, map events arrive in handle_event/3, and the application writes no JavaScript."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:422
+#: lib/maplibrex_demo_web/catalogue.ex:423
 #, elixir-autogen, elixir-format
 msgid "Markers & popups"
 msgstr ""
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Places icons and text labels from a source."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:298
+#: lib/maplibrex_demo_web/catalogue.ex:299
 #, elixir-autogen, elixir-format
 msgid "Places your own HEEx content in a corner of the map as a control."
 msgstr ""
@@ -481,12 +481,12 @@ msgstr ""
 msgid "Register the hooks"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:334
+#: lib/maplibrex_demo_web/catalogue.ex:335
 #, elixir-autogen, elixir-format
 msgid "Renders 3D terrain from a raster DEM source, with adjustable exaggeration."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:368
+#: lib/maplibrex_demo_web/catalogue.ex:369
 #, elixir-autogen, elixir-format
 msgid "Renders a deck.gl layer over the map; deck.gl is loaded the first time one mounts."
 msgstr ""
@@ -587,7 +587,7 @@ msgstr ""
 msgid "Shades relief from a raster DEM source."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:323
+#: lib/maplibrex_demo_web/catalogue.ex:324
 #, elixir-autogen, elixir-format
 msgid "Shows its content only between a minimum and a maximum zoom level."
 msgstr ""
@@ -597,7 +597,7 @@ msgstr ""
 msgid "Shows raster tiles, an image or a video from a source."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:283
+#: lib/maplibrex_demo_web/catalogue.ex:284
 #, elixir-autogen, elixir-format
 msgid "Shows the attribution of the map's sources."
 msgstr ""
@@ -617,7 +617,7 @@ msgstr ""
 msgid "Slots"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:424
+#: lib/maplibrex_demo_web/catalogue.ex:425
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr ""
@@ -759,12 +759,12 @@ msgstr ""
 msgid "Works, but an open issue documents a part of its behaviour that does not."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:250
+#: lib/maplibrex_demo_web/catalogue.ex:251
 #, elixir-autogen, elixir-format
 msgid "Zoom buttons and a compass."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:558
+#: lib/maplibrex_demo_web/catalogue.ex:559
 #, elixir-autogen, elixir-format
 msgid "deck.gl layers"
 msgstr ""
@@ -789,7 +789,7 @@ msgstr ""
 msgid "required"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:504
+#: lib/maplibrex_demo_web/catalogue.ex:505
 #, elixir-autogen, elixir-format
 msgid "3D terrain flight"
 msgstr ""
@@ -799,7 +799,7 @@ msgstr ""
 msgid "A scenario combines several components into one working map, with the code that produces it."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:536
+#: lib/maplibrex_demo_web/catalogue.ex:537
 #, elixir-autogen, elixir-format
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr ""
@@ -839,17 +839,17 @@ msgstr ""
 msgid "Drag me to a new place."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:522
+#: lib/maplibrex_demo_web/catalogue.ex:523
 #, elixir-autogen, elixir-format
 msgid "Earthquake-style heatmap"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:534
+#: lib/maplibrex_demo_web/catalogue.ex:535
 #, elixir-autogen, elixir-format
 msgid "Extruded buildings"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:506
+#: lib/maplibrex_demo_web/catalogue.ex:507
 #, elixir-autogen, elixir-format
 msgid "Hillshading and 3D terrain from a public elevation service, with the exaggeration set from the server and camera flights between mountain ranges."
 msgstr ""
@@ -914,7 +914,7 @@ msgstr ""
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:524
+#: lib/maplibrex_demo_web/catalogue.ex:525
 #, elixir-autogen, elixir-format
 msgid "Sample points around six seismic zones of the United States, drawn as a heatmap whose radius, intensity and opacity are set from the server."
 msgstr ""
@@ -1308,7 +1308,7 @@ msgstr ""
 msgid "Use the preview; the last payload of each event the example receives appears here. A component sends only the events its events attribute names, so the example receives those its LiveView handles."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:343
+#: lib/maplibrex_demo_web/catalogue.ex:344
 #, elixir-autogen, elixir-format
 msgid "MapLibre's sky above the horizon of a pitched map, with fog over 3D terrain and an atmosphere around a globe."
 msgstr ""
@@ -1323,12 +1323,12 @@ msgstr ""
 msgid "The sky is drawn above the horizon only: lower the pitch below about 69 degrees and it goes out of view. The fog shows over the terrain."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:560
+#: lib/maplibrex_demo_web/catalogue.ex:561
 #, elixir-autogen, elixir-format
 msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, alone or together, with each click coming back to the server from the layer clicked."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:393
+#: lib/maplibrex_demo_web/catalogue.ex:394
 #, elixir-autogen, elixir-format
 msgid "A custom WebGL layer drawn with your own GLSL shaders, whose uniforms follow the LiveView's assigns."
 msgstr ""
@@ -1348,7 +1348,7 @@ msgstr ""
 msgid "Field"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:383
+#: lib/maplibrex_demo_web/catalogue.ex:384
 #, elixir-autogen, elixir-format
 msgid "It runs in the wind and ocean currents scenario, on real data. Its events and attributes are listed here."
 msgstr ""
@@ -1368,12 +1368,12 @@ msgstr ""
 msgid "Ocean surface currents"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:378
+#: lib/maplibrex_demo_web/catalogue.ex:379
 #, elixir-autogen, elixir-format
 msgid "Particles that follow a vector field, such as wind or ocean currents, with trails coloured by speed, and the flow at a clicked point."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:548
+#: lib/maplibrex_demo_web/catalogue.ex:549
 #, elixir-autogen, elixir-format
 msgid "Particles that follow the wind at 10 m from a NOAA forecast, or the ocean surface currents NOAA measures from space, coloured by speed, with the flow at a clicked point."
 msgstr ""
@@ -1388,7 +1388,7 @@ msgstr ""
 msgid "The field could not be loaded: %{error}"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:546
+#: lib/maplibrex_demo_web/catalogue.ex:547
 #, elixir-autogen, elixir-format
 msgid "Wind and ocean currents"
 msgstr ""
@@ -1413,32 +1413,32 @@ msgstr ""
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:630
+#: lib/maplibrex_demo_web/catalogue.ex:631
 #, elixir-autogen, elixir-format
 msgid "A LiveView that replies to `draw:created` with an id of its own, such as a database's primary key, gives the drawn shape that id, and the shape never shows twice."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:665
+#: lib/maplibrex_demo_web/catalogue.ex:666
 #, elixir-autogen, elixir-format
 msgid "A guide shows how a source reads its tiles from a PMTiles archive, one static file, with no tile server and no change to MaplibreX."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:238
+#: lib/maplibrex_demo_web/catalogue.ex:239
 #, elixir-autogen, elixir-format
 msgid "An image of your own on the map for symbol layers to draw: an icon from a URL, one icon in any colour with sdf, or a pulsing dot."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:428
+#: lib/maplibrex_demo_web/catalogue.ex:429
 #, elixir-autogen, elixir-format
 msgid "Drawing"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:425
+#: lib/maplibrex_demo_web/catalogue.ex:426
 #, elixir-autogen, elixir-format
 msgid "Images"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:356
+#: lib/maplibrex_demo_web/catalogue.ex:357
 #, elixir-autogen, elixir-format
 msgid "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
 msgstr ""
@@ -1453,27 +1453,27 @@ msgstr ""
 msgid "MaplibreX %{version} lets the user draw and edit shapes such as geofences, draws a marker as its own content, gives symbol layers the application's own icons and a pulsing one, and documents sources read from a PMTiles archive. It is published on Hex."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:623
+#: lib/maplibrex_demo_web/catalogue.ex:624
 #, elixir-autogen, elixir-format
 msgid "`<.draw>` lets the user draw and edit polygons, rectangles, circles, lines and points, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it in `features` for the user to edit. Its hook comes from `maplibrex/draw`, with Terra Draw, so an application that does not draw installs nothing more."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:658
+#: lib/maplibrex_demo_web/catalogue.ex:659
 #, elixir-autogen, elixir-format
 msgid "`<.image animation={:pulse}>` is a pulsing dot that symbol layers draw like any image, drawn still for visitors who ask for less motion."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:651
+#: lib/maplibrex_demo_web/catalogue.ex:652
 #, elixir-autogen, elixir-format
 msgid "`<.image>` puts an image of the application's on the map for symbol layers to draw, from a PNG, JPEG, WebP or SVG URL; with `sdf`, one icon that layers paint in any colour."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:637
+#: lib/maplibrex_demo_web/catalogue.ex:638
 #, elixir-autogen, elixir-format
 msgid "`<.marker>` is drawn as its slot content instead of the default pin: an image, an inline SVG, or elements styled and animated with CSS, which LiveView keeps patching on the map."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:644
+#: lib/maplibrex_demo_web/catalogue.ex:645
 #, elixir-autogen, elixir-format
 msgid "`popup_offset` on `<.marker>` moves the popup of `popup_text` or `popup_html` off the marker's content."
 msgstr ""
@@ -1501,4 +1501,14 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/draw_example.ex:133
 #, elixir-autogen, elixir-format
 msgid "Select, move, reshape and delete geofences"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/image_example.html.heex:104
+#, elixir-autogen, elixir-format
+msgid "Sample vehicles, not real ones: teal is moving, orange idle and grey stopped. Visitors who ask for less motion see the pulse still."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/image_example.html.heex:80
+#, elixir-autogen, elixir-format
+msgid "Vehicles in alert"
 msgstr ""

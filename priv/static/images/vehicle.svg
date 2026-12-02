@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- A vehicle's heading, its nose to the north, drawn for the MaplibreX demo.
+       As an sdf image only its shape counts: the layer paints it. -->
+  <path d="M24 4 39 42 24 34 9 42Z" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+</svg>
