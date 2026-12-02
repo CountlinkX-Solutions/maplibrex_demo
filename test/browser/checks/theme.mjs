@@ -9,12 +9,12 @@
 import {base, launchBrowser, pass, fail, wait, waitForMap, finish} from "../support/harness.mjs"
 
 const examples = ["map", "marker", "popup", "geojson_layer", "circle_layer", "line_layer", "fill_layer",
-  "symbol_layer", "heatmap_layer", "fill_extrusion_layer", "background_layer", "raster_layer",
+  "symbol_layer", "heatmap_layer", "fill_extrusion_layer", "background_layer", "raster_layer", "trail",
   "hillshade_layer", "vector_tile_source", "raster_tile_source", "raster_dem_source", "image_source",
   "image", "navigation_control", "scale_control", "attribution_control", "fullscreen_control",
   "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain", "sky",
   "draw", "custom_layer"]
-const scenarios = ["terrain_3d", "heatmap", "buildings", "flow", "deckgl"]
+const scenarios = ["terrain_3d", "heatmap", "buildings", "flow", "deckgl", "fleet"]
 const ONE_STYLE = ["/components/background_layer", "/components/raster_tile_source", "/components/custom_layer",
   "/scenarios/heatmap", "/scenarios/flow", "/scenarios/deckgl"]
 const LIGHT = /\/styles\/(liberty|positron|bright)$/
