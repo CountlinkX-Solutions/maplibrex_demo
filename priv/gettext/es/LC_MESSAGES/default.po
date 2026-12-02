@@ -5,7 +5,7 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/maplibrex_demo_web/catalogue.ex:428
+#: lib/maplibrex_demo_web/catalogue.ex:429
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Avanzado"
@@ -26,7 +26,7 @@ msgstr "Componentes"
 msgid "High"
 msgstr "Alta"
 
-#: lib/maplibrex_demo_web/catalogue.ex:422
+#: lib/maplibrex_demo_web/catalogue.ex:423
 #, elixir-autogen, elixir-format
 msgid "Layers"
 msgstr "Capas"
@@ -54,7 +54,7 @@ msgid_plural "%{count} components"
 msgstr[0] "1 componente"
 msgstr[1] "%{count} componentes"
 
-#: lib/maplibrex_demo_web/catalogue.ex:426
+#: lib/maplibrex_demo_web/catalogue.ex:427
 #, elixir-autogen, elixir-format
 msgid "3D"
 msgstr "3D"
@@ -202,7 +202,7 @@ msgstr "Componentes por familia"
 msgid "Connection lost"
 msgstr "Conexión perdida"
 
-#: lib/maplibrex_demo_web/catalogue.ex:425
+#: lib/maplibrex_demo_web/catalogue.ex:426
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr "Controles"
@@ -339,7 +339,7 @@ msgstr "Cargando el mapa"
 msgid "Madrid"
 msgstr "Madrid"
 
-#: lib/maplibrex_demo_web/catalogue.ex:420
+#: lib/maplibrex_demo_web/catalogue.ex:421
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr "Mapa"
@@ -349,7 +349,7 @@ msgstr "Mapa"
 msgid "MapLibre GL JS as declarative Phoenix LiveView components. The map is declared in HEEx and driven from the server: assigns change the map, map events arrive in handle_event/3, and the application writes no JavaScript."
 msgstr "MapLibre GL JS como componentes declarativos de Phoenix LiveView. El mapa se declara en HEEx y se controla desde el servidor: los assigns cambian el mapa, los eventos del mapa llegan a handle_event/3 y la aplicación no escribe JavaScript."
 
-#: lib/maplibrex_demo_web/catalogue.ex:421
+#: lib/maplibrex_demo_web/catalogue.ex:422
 #, elixir-autogen, elixir-format
 msgid "Markers & popups"
 msgstr "Marcadores y popups"
@@ -480,7 +480,7 @@ msgstr "Registra los hooks"
 msgid "Renders 3D terrain from a raster DEM source, with adjustable exaggeration."
 msgstr "Renderiza terreno 3D a partir de una fuente DEM ráster, con exageración ajustable."
 
-#: lib/maplibrex_demo_web/catalogue.ex:367
+#: lib/maplibrex_demo_web/catalogue.ex:368
 #, elixir-autogen, elixir-format
 msgid "Renders a deck.gl layer over the map; deck.gl is loaded the first time one mounts."
 msgstr "Renderiza una capa de deck.gl sobre el mapa; deck.gl se carga la primera vez que se monta una."
@@ -611,7 +611,7 @@ msgstr "Saltar al contenido"
 msgid "Slots"
 msgstr "Slots"
 
-#: lib/maplibrex_demo_web/catalogue.ex:423
+#: lib/maplibrex_demo_web/catalogue.ex:424
 #, elixir-autogen, elixir-format
 msgid "Sources"
 msgstr "Fuentes"
@@ -758,7 +758,7 @@ msgstr "Funciona, pero una incidencia abierta documenta una parte de su comporta
 msgid "Zoom buttons and a compass."
 msgstr "Botones de zoom y una brújula."
 
-#: lib/maplibrex_demo_web/catalogue.ex:557
+#: lib/maplibrex_demo_web/catalogue.ex:558
 #, elixir-autogen, elixir-format
 msgid "deck.gl layers"
 msgstr "Capas de deck.gl"
@@ -783,7 +783,7 @@ msgstr "ninguno"
 msgid "required"
 msgstr "obligatorio"
 
-#: lib/maplibrex_demo_web/catalogue.ex:503
+#: lib/maplibrex_demo_web/catalogue.ex:504
 #, elixir-autogen, elixir-format
 msgid "3D terrain flight"
 msgstr "Vuelo sobre terreno 3D"
@@ -793,7 +793,7 @@ msgstr "Vuelo sobre terreno 3D"
 msgid "A scenario combines several components into one working map, with the code that produces it."
 msgstr "Un escenario combina varios componentes en un mapa que funciona, junto con el código que lo produce."
 
-#: lib/maplibrex_demo_web/catalogue.ex:535
+#: lib/maplibrex_demo_web/catalogue.ex:536
 #, elixir-autogen, elixir-format
 msgid "A synthetic grid of blocks extruded in 3D, whose height, opacity and colours are set from the server. They are not real buildings."
 msgstr "Una cuadrícula sintética de bloques extruidos en 3D, cuya altura, opacidad y colores fija el servidor. No son edificios reales."
@@ -833,17 +833,17 @@ msgstr "Dolomitas"
 msgid "Drag me to a new place."
 msgstr "Arrástrame a otro sitio."
 
-#: lib/maplibrex_demo_web/catalogue.ex:521
+#: lib/maplibrex_demo_web/catalogue.ex:522
 #, elixir-autogen, elixir-format
 msgid "Earthquake-style heatmap"
 msgstr "Mapa de calor de sismos simulados"
 
-#: lib/maplibrex_demo_web/catalogue.ex:533
+#: lib/maplibrex_demo_web/catalogue.ex:534
 #, elixir-autogen, elixir-format
 msgid "Extruded buildings"
 msgstr "Edificios extruidos"
 
-#: lib/maplibrex_demo_web/catalogue.ex:505
+#: lib/maplibrex_demo_web/catalogue.ex:506
 #, elixir-autogen, elixir-format
 msgid "Hillshading and 3D terrain from a public elevation service, with the exaggeration set from the server and camera flights between mountain ranges."
 msgstr "Sombreado de relieve y terreno 3D de un servicio público de elevación, con la exageración fijada desde el servidor y vuelos de cámara entre cordilleras."
@@ -908,7 +908,7 @@ msgstr "Datos de ejemplo: conexiones entre veinte ciudades de Estados Unidos y p
 msgid "Sample data: twelve points placed on a ring for this example. Click one."
 msgstr "Datos de ejemplo: doce puntos colocados en un anillo para este ejemplo. Haz clic en uno."
 
-#: lib/maplibrex_demo_web/catalogue.ex:523
+#: lib/maplibrex_demo_web/catalogue.ex:524
 #, elixir-autogen, elixir-format
 msgid "Sample points around six seismic zones of the United States, drawn as a heatmap whose radius, intensity and opacity are set from the server."
 msgstr "Puntos de ejemplo alrededor de seis zonas sísmicas de Estados Unidos, dibujados como un mapa de calor cuyo radio, intensidad y opacidad fija el servidor."
@@ -1317,12 +1317,12 @@ msgstr "Ninguno: todos los componentes funcionan como se documenta en la versió
 msgid "The sky is drawn above the horizon only: lower the pitch below about 69 degrees and it goes out of view. The fog shows over the terrain."
 msgstr "El cielo se dibuja solo sobre el horizonte: baja la inclinación por debajo de unos 69 grados y deja de verse. La niebla se ve sobre el terreno."
 
-#: lib/maplibrex_demo_web/catalogue.ex:559
+#: lib/maplibrex_demo_web/catalogue.ex:560
 #, elixir-autogen, elixir-format
 msgid "deck.gl arc, hexagon and scatterplot layers drawn over the map from sample data, alone or together, with each click coming back to the server from the layer clicked."
 msgstr "Capas de arcos, hexágonos y dispersión de deck.gl dibujadas sobre el mapa con datos de ejemplo, solas o juntas, con cada clic de vuelta en el servidor desde la capa pulsada."
 
-#: lib/maplibrex_demo_web/catalogue.ex:392
+#: lib/maplibrex_demo_web/catalogue.ex:393
 #, elixir-autogen, elixir-format
 msgid "A custom WebGL layer drawn with your own GLSL shaders, whose uniforms follow the LiveView's assigns."
 msgstr "Una capa WebGL personalizada, dibujada con tus propios shaders GLSL, cuyos uniforms siguen los assigns del LiveView."
@@ -1342,7 +1342,7 @@ msgstr "Conjunto de datos"
 msgid "Field"
 msgstr "Campo"
 
-#: lib/maplibrex_demo_web/catalogue.ex:382
+#: lib/maplibrex_demo_web/catalogue.ex:383
 #, elixir-autogen, elixir-format
 msgid "It runs in the wind and ocean currents scenario, on real data. Its events and attributes are listed here."
 msgstr "Se ejecuta en el escenario de viento y corrientes oceánicas, con datos reales. Sus eventos y atributos se listan aquí."
@@ -1362,12 +1362,12 @@ msgstr "Global Forecast System (GFS) de NOAA/NCEP, republicado por PacIOOS: el p
 msgid "Ocean surface currents"
 msgstr "Corrientes oceánicas superficiales"
 
-#: lib/maplibrex_demo_web/catalogue.ex:377
+#: lib/maplibrex_demo_web/catalogue.ex:378
 #, elixir-autogen, elixir-format
 msgid "Particles that follow a vector field, such as wind or ocean currents, with trails coloured by speed, and the flow at a clicked point."
 msgstr "Partículas que siguen un campo vectorial, como el viento o las corrientes oceánicas, con estelas coloreadas según la velocidad, y el flujo en un punto pulsado."
 
-#: lib/maplibrex_demo_web/catalogue.ex:547
+#: lib/maplibrex_demo_web/catalogue.ex:548
 #, elixir-autogen, elixir-format
 msgid "Particles that follow the wind at 10 m from a NOAA forecast, or the ocean surface currents NOAA measures from space, coloured by speed, with the flow at a clicked point."
 msgstr "Partículas que siguen el viento a 10 m de un pronóstico de NOAA, o las corrientes oceánicas superficiales que NOAA mide desde el espacio, coloreadas según la velocidad, con el flujo en un punto pulsado."
@@ -1382,7 +1382,7 @@ msgstr "Velocidad"
 msgid "The field could not be loaded: %{error}"
 msgstr "No se pudo cargar el campo: %{error}"
 
-#: lib/maplibrex_demo_web/catalogue.ex:545
+#: lib/maplibrex_demo_web/catalogue.ex:546
 #, elixir-autogen, elixir-format
 msgid "Wind and ocean currents"
 msgstr "Viento y corrientes oceánicas"
@@ -1407,12 +1407,12 @@ msgstr "Un componente envía un evento a tu LiveView solo cuando su atributo `ev
 msgid "MaplibreX does not bundle MapLibre GL JS; your application owns its version. MaplibreX supports maplibre-gl 5 and 6; on version 6, deckgl_layer needs 6.9.1 or later."
 msgstr "MaplibreX no incluye MapLibre GL JS; tu aplicación decide su versión. MaplibreX admite maplibre-gl 5 y 6; con la versión 6, deckgl_layer necesita la 6.9.1 o posterior."
 
-#: lib/maplibrex_demo_web/catalogue.ex:629
+#: lib/maplibrex_demo_web/catalogue.ex:630
 #, elixir-autogen, elixir-format
 msgid "A LiveView that replies to `draw:created` with an id of its own, such as a database's primary key, gives the drawn shape that id, and the shape never shows twice."
 msgstr "Un LiveView que responde a `draw:created` con un id propio, como la clave primaria de una base de datos, le da ese id a la forma dibujada, y la forma nunca aparece dos veces."
 
-#: lib/maplibrex_demo_web/catalogue.ex:664
+#: lib/maplibrex_demo_web/catalogue.ex:665
 #, elixir-autogen, elixir-format
 msgid "A guide shows how a source reads its tiles from a PMTiles archive, one static file, with no tile server and no change to MaplibreX."
 msgstr "Una guía muestra cómo una fuente lee sus teselas de un archivo PMTiles, un único fichero estático, sin servidor de teselas y sin cambios en MaplibreX."
@@ -1422,17 +1422,17 @@ msgstr "Una guía muestra cómo una fuente lee sus teselas de un archivo PMTiles
 msgid "An image of your own on the map for symbol layers to draw: an icon from a URL, one icon in any colour with sdf, or a pulsing dot."
 msgstr "Una imagen propia en el mapa para que la dibujen las capas de símbolos: un icono desde una URL, un mismo icono en cualquier color con sdf, o un punto que late."
 
-#: lib/maplibrex_demo_web/catalogue.ex:427
+#: lib/maplibrex_demo_web/catalogue.ex:428
 #, elixir-autogen, elixir-format
 msgid "Drawing"
 msgstr "Dibujo"
 
-#: lib/maplibrex_demo_web/catalogue.ex:424
+#: lib/maplibrex_demo_web/catalogue.ex:425
 #, elixir-autogen, elixir-format
 msgid "Images"
 msgstr "Imágenes"
 
-#: lib/maplibrex_demo_web/catalogue.ex:355
+#: lib/maplibrex_demo_web/catalogue.ex:356
 #, elixir-autogen, elixir-format
 msgid "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
 msgstr "Permite al usuario dibujar y editar formas en el mapa, como geocercas, las envía al LiveView como GeoJSON y muestra las formas que el LiveView le da."
@@ -1447,27 +1447,52 @@ msgstr "MaplibreX %{version} permite al usuario dibujar y editar formas como geo
 msgid "MaplibreX %{version} lets the user draw and edit shapes such as geofences, draws a marker as its own content, gives symbol layers the application's own icons and a pulsing one, and documents sources read from a PMTiles archive. It is published on Hex."
 msgstr "MaplibreX %{version} permite al usuario dibujar y editar formas como geocercas, dibuja un marcador con su propio contenido, da a las capas de símbolos los iconos propios de la aplicación y uno que late, y documenta las fuentes leídas de un archivo PMTiles. Está publicada en Hex."
 
-#: lib/maplibrex_demo_web/catalogue.ex:622
+#: lib/maplibrex_demo_web/catalogue.ex:623
 #, elixir-autogen, elixir-format
 msgid "`<.draw>` lets the user draw and edit polygons, rectangles, circles, lines and points, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it in `features` for the user to edit. Its hook comes from `maplibrex/draw`, with Terra Draw, so an application that does not draw installs nothing more."
 msgstr "`<.draw>` permite al usuario dibujar y editar polígonos, rectángulos, círculos, líneas y puntos, como geocercas, los envía al LiveView como GeoJSON y muestra, para que el usuario las edite, las formas que el LiveView le da en `features`. Su hook viene de `maplibrex/draw`, con Terra Draw, así que una aplicación que no dibuja no instala nada más."
 
-#: lib/maplibrex_demo_web/catalogue.ex:657
+#: lib/maplibrex_demo_web/catalogue.ex:658
 #, elixir-autogen, elixir-format
 msgid "`<.image animation={:pulse}>` is a pulsing dot that symbol layers draw like any image, drawn still for visitors who ask for less motion."
 msgstr "`<.image animation={:pulse}>` es un punto que late y que las capas de símbolos dibujan como cualquier imagen, quieto para los visitantes que piden menos movimiento."
 
-#: lib/maplibrex_demo_web/catalogue.ex:650
+#: lib/maplibrex_demo_web/catalogue.ex:651
 #, elixir-autogen, elixir-format
 msgid "`<.image>` puts an image of the application's on the map for symbol layers to draw, from a PNG, JPEG, WebP or SVG URL; with `sdf`, one icon that layers paint in any colour."
 msgstr "`<.image>` pone en el mapa una imagen de la aplicación para que la dibujen las capas de símbolos, desde una URL PNG, JPEG, WebP o SVG; con `sdf`, un mismo icono que las capas pintan en cualquier color."
 
-#: lib/maplibrex_demo_web/catalogue.ex:636
+#: lib/maplibrex_demo_web/catalogue.ex:637
 #, elixir-autogen, elixir-format
 msgid "`<.marker>` is drawn as its slot content instead of the default pin: an image, an inline SVG, or elements styled and animated with CSS, which LiveView keeps patching on the map."
 msgstr "`<.marker>` se dibuja con el contenido de su slot en lugar del pin por defecto: una imagen, un SVG en línea o elementos con estilos y animaciones CSS, que LiveView sigue actualizando en el mapa."
 
-#: lib/maplibrex_demo_web/catalogue.ex:643
+#: lib/maplibrex_demo_web/catalogue.ex:644
 #, elixir-autogen, elixir-format
 msgid "`popup_offset` on `<.marker>` moves the popup of `popup_text` or `popup_html` off the marker's content."
 msgstr "`popup_offset` en `<.marker>` aparta del contenido del marcador el popup de `popup_text` o `popup_html`."
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:77
+#, elixir-autogen, elixir-format
+msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, and press Delete to remove it."
+msgstr "Elige una herramienta en la esquina superior izquierda del mapa. Un polígono lleva un clic por vértice y se cierra en el primero; un rectángulo o un círculo lleva dos clics. Con select, arrastra una geocerca o sus vértices, y pulsa Supr para quitarla."
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:132
+#, elixir-autogen, elixir-format
+msgid "Draw a circle"
+msgstr "Dibujar un círculo"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:130
+#, elixir-autogen, elixir-format
+msgid "Draw a polygon"
+msgstr "Dibujar un polígono"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:131
+#, elixir-autogen, elixir-format
+msgid "Draw a rectangle"
+msgstr "Dibujar un rectángulo"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:133
+#, elixir-autogen, elixir-format
+msgid "Select, move, reshape and delete geofences"
+msgstr "Seleccionar, mover, reformar y borrar geocercas"

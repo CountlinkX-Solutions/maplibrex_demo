@@ -6,6 +6,10 @@ import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
 import {getVersion, setWorkerUrl} from "maplibre-gl"
 import {MapHooks} from "maplibrex"
+// <.draw>'s hook is not in MapHooks: it comes from its own entry point, which
+// imports Terra Draw when the first <.draw> mounts. With esbuild's code
+// splitting, Terra Draw is a chunk of its own that only the draw example loads.
+import {DrawHooks} from "maplibrex/draw"
 import {initTheme, effectiveTheme, ExampleTheme} from "./theme"
 import {initShell} from "./shell"
 import {PageRail} from "./page_rail"
@@ -23,7 +27,7 @@ let liveSocket = new LiveSocket("/live", Socket, {
   // A function, so every LiveView that joins, an example included, gets the
   // theme in effect at that moment: its basemap starts in the right theme.
   params: () => ({_csrf_token: csrfToken, theme: effectiveTheme()}),
-  hooks: {...MapHooks, PageRail, ExampleTheme}
+  hooks: {...MapHooks, ...DrawHooks, PageRail, ExampleTheme}
 })
 
 // Show progress bar on live navigation and form submits, in the accent colour.

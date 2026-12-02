@@ -15,8 +15,8 @@ It runs locally; there is no public deployment.
 At the time of writing (MaplibreX 0.5.0, the release published on Hex), the
 catalogue lists all 35 components of `MaplibreX.Components`:
 
-- 29 have an interactive example of their own.
-- `draw` and `image`, new in 0.5.0, have no example yet.
+- 30 have an interactive example of their own.
+- `image`, new in 0.5.0, has no example yet.
 - `deckgl_layer` and `flow_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up
@@ -44,8 +44,9 @@ mix phx.server
 Then open <http://localhost:4003> (set `PORT` to use another port).
 
 `mix setup` fetches the Elixir dependencies, installs the JavaScript ones into
-`assets/node_modules` (`maplibre-gl`, the `@deck.gl/*` packages and the
-MaplibreX package itself), and builds the assets.
+`assets/node_modules` (`maplibre-gl`, the `@deck.gl/*` packages, Terra Draw
+and its MapLibre adapter, and the MaplibreX package itself), and builds the
+assets.
 
 The demo runs maplibre-gl 6, from 6.9.1, which `<.deckgl_layer>` needs on
 version 6 (library issue #11), and deck.gl 9.4 with `@deck.gl/maplibre`.
@@ -54,6 +55,12 @@ copy: `mix maplibrex.copy_worker` copies it next to `app.js` in
 `mix assets.build`, `mix assets.deploy` and `mix phx.server`, and
 `assets/js/app.js` points MapLibre at it with `setWorkerUrl` (step 4 of the
 library README's installation).
+
+The hook of `<.draw>` is not in `MapHooks`: `assets/js/app.js` adds
+`DrawHooks`, from `maplibrex/draw`, next to it (step 3 of the library
+README's installation). That entry point imports Terra Draw when the first
+`<.draw>` mounts, and esbuild's code splitting puts Terra Draw in a chunk of
+its own, which only the `draw` example loads.
 
 ## Pages
 

@@ -4,10 +4,11 @@
   "private": true,
   "description": "Front-end dependencies for the MaplibreX demo application",
   "comments": {
-    "dependencies": "MaplibreX declares these as peer dependencies and marks them external in its bundle, so the host application owns the version. The @deck.gl/* packages are only needed because this demo uses <.deckgl_layer>.",
+    "dependencies": "MaplibreX declares these as peer dependencies and marks them external in its bundle, so the host application owns the version. The @deck.gl/* packages are only needed because this demo uses <.deckgl_layer>, and terra-draw with its MapLibre adapter because it uses <.draw>.",
     "maplibrex": "Defaults to the Elixir dependency checkout at deps/maplibrex. When MAPLIBREX_PATH points at a local library checkout, `mix assets.setup` installs from there with --no-save, leaving this entry untouched.",
     "maplibre-gl": "Version 6, from 6.9.1: MaplibreX supports >=5 <7, and <.deckgl_layer> needs 6.9.1 or later on v6 (visgl/deck.gl#10700). v6 starts its worker from a separate file, which `mix maplibrex.copy_worker` copies next to app.js (see the asset aliases in mix.exs and setWorkerUrl in assets/js/app.js).",
-    "@deck.gl": "9.4 or later: <.deckgl_layer> draws with MapLibreOverlay from @deck.gl/maplibre, which deck.gl 9.4 added for maplibre-gl 5 and 6."
+    "@deck.gl": "9.4 or later: <.deckgl_layer> draws with MapLibreOverlay from @deck.gl/maplibre, which deck.gl 9.4 added for maplibre-gl 5 and 6.",
+    "terra-draw": "Terra Draw 1.40 or later and its adapter 1.5 or later, which <.draw> needs on maplibre-gl 5 and 6. Only maplibrex/draw imports them, when the first <.draw> mounts (see assets/js/app.js)."
   },
   "dependencies": {
     "@deck.gl/aggregation-layers": "^9.4.0",
@@ -15,6 +16,8 @@
     "@deck.gl/layers": "^9.4.0",
     "@deck.gl/maplibre": "^9.4.0",
     "maplibre-gl": "^6.9.1",
-    "maplibrex": "file:../deps/maplibrex"
+    "maplibrex": "file:../deps/maplibrex",
+    "terra-draw": "^1.40.0",
+    "terra-draw-maplibre-gl-adapter": "^1.5.0"
   }
 }
