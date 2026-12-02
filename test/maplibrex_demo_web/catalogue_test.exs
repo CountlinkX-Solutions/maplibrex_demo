@@ -63,7 +63,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    # Statuses on MaplibreX 0.6.0, the Hex release the demo runs, derived from
+    # Statuses on MaplibreX 0.6.1, the Hex release the demo runs, derived from
     # the library's open issues.
     test "records the statuses the library's open issues justify" do
       for component <- Catalogue.components() do
@@ -124,7 +124,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
           [28, 29, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 56, 57, 58, 59] ++
           [60, 61, 65, 66, 67, 68, 72, 74, 75, 76, 77, 78, 80, 81, 82, 91] ++
           [11, 14, 45, 94, 114, 115, 120, 121, 122, 123, 125, 131] ++
-          [136, 137, 138, 139, 140]
+          [136, 137, 138, 139, 140, 155, 156, 157, 161]
 
       for component <- Catalogue.components(), %{number: number} <- component.issues do
         refute number in closed, "#{component.name} cites closed issue ##{number}"
@@ -339,19 +339,19 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "next_release/0" do
-    test "reports 0.6.0 as published on Hex, with the issues it closes" do
+    test "reports 0.6.1 as published on Hex, with the issues it fixes" do
       release = Catalogue.next_release()
 
-      assert release.version == "0.6.0"
+      assert release.version == "0.6.1"
       assert release.state == :published
 
       assert release.items |> Enum.flat_map(& &1.issues) |> Enum.uniq() |> Enum.sort() ==
-               [136, 137, 138, 139, 140]
+               [155, 156, 157, 161]
     end
 
     test "reports the release as published once Hex has it" do
-      assert Catalogue.next_release("0.5.0").state == :merged
-      assert Catalogue.next_release("0.6.0").state == :published
+      assert Catalogue.next_release("0.6.0").state == :merged
+      assert Catalogue.next_release("0.6.1").state == :published
     end
   end
 
@@ -360,8 +360,8 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert {:ok, _version} = Version.parse(Catalogue.hex_release())
     end
 
-    test "the Hex release is 0.6.0, the one the demo depends on" do
-      assert Catalogue.hex_release() == "0.6.0"
+    test "the Hex release is 0.6.1, the one the demo depends on" do
+      assert Catalogue.hex_release() == "0.6.1"
     end
 
     test "a version ahead of the Hex release is unreleased" do

@@ -108,6 +108,15 @@ defmodule MaplibrexDemoWeb.Examples.DrawExampleTest do
     assert has_element?(view, "#assign-mode", "nil")
   end
 
+  # MaplibreX 0.6.1: dragging the midpoint of an edge adds a vertex (#155).
+  test "the hint says how to move, reshape and delete a geofence", %{conn: conn} do
+    view = mount_example(conn)
+
+    assert has_element?(view, "#example-draw-hint", "drag a geofence or its corners")
+    assert has_element?(view, "#example-draw-hint", "the middle of a polygon's edge")
+    assert has_element?(view, "#example-draw-hint", "press Delete")
+  end
+
   test "a mode the drawing does not have is ignored", %{conn: conn} do
     view = mount_example(conn)
 

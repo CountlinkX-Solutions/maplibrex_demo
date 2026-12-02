@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.6.0"
+  @hex_release "0.6.1"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -622,11 +622,12 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.6.0 changelog and
-  its closed issues: `transition` on `<.marker>` (#136), the partial updates
-  of `<.geojson_layer>` and `layer:update_data` (#137), `transition` on
-  `<.geojson_layer>` (#138), `follow` on `<.map>` (#139) and `<.trail>`
-  (#140). What 0.5.0 and earlier releases added is in their changelogs.
+  `:published` once Hex has it. Source: the library's 0.6.1 changelog and
+  its closed issues, four fixes to editing shapes in the select mode of
+  `<.draw>`: dragging the midpoint of an edge adds a vertex (#155), a vertex
+  added with a click is pushed (#156), two quick edits of a shape no longer
+  deselect it (#157), and an edit under way when `mode` changes is pushed
+  (#161). What 0.6.0 and earlier releases added is in their changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -634,45 +635,38 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.6.0"
+    version = "0.6.1"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [136],
+          issues: [155],
           text:
             gettext(
-              "`transition` on `<.marker>` moves the marker to a new `lng_lat` over that many milliseconds, in a straight line, and turns it to a new `rotation` the short way, instead of jumping; `transition_max_distance` makes a longer move a jump. Markers jump for visitors who ask for less motion."
+              "In the select mode of `<.draw>`, dragging the midpoint of an edge of a polygon or a line adds a vertex there and moves it, in one gesture, as documented; a click on the midpoint still adds one."
             )
         },
         %{
-          issues: [137],
+          issues: [156],
           text:
             gettext(
-              "New `data` for a `<.geojson_layer>` whose features have ids gives the map only the features that changed, and the `layer:update_data` push sends the layer only the features that were added, updated or removed."
+              "A vertex added by clicking the midpoint of an edge pushes `draw:updated` with the shape as it is then, like any other edit, and is no longer lost when Terra Draw starts again, as after a style change."
             )
         },
         %{
-          issues: [138],
+          issues: [157],
           text:
             gettext(
-              "`transition` on `<.geojson_layer>` moves its point features with ids to their new positions over that many milliseconds, for new `data` and pushes alike, and `transition_heading` turns a heading property with them."
+              "A shape of `features` edited a second time before the LiveView answered the first edit stays as the user left it, and selected, instead of going back to the first edit."
             )
         },
         %{
-          issues: [139],
+          issues: [161],
           text:
             gettext(
-              "`follow` on `<.map>`, the id of a marker, keeps that marker at the centre as it moves, through the user's zooming and turning, until the user drags the map; the map then pushes `map:follow_ended`."
-            )
-        },
-        %{
-          issues: [140],
-          text:
-            gettext(
-              "`<.trail>` draws the last positions of a marker, or of each point of a GeoJSON layer, as a line kept in the browser, bounded by `max_points` or `max_age`, and broken by `max_distance` where the vehicle jumps."
+              "A shape being dragged when `mode` changes pushes `draw:updated` with the shape as the drag left it; a drag that left the shape as it was pushes nothing."
             )
         }
       ]
@@ -704,7 +698,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.6.0"` for 0.6.0, as the library README
+  and its later patch releases: `"~> 0.6.1"` for 0.6.1, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.
