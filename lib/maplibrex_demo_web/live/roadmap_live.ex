@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is published on Hex.",
+              "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
