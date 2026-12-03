@@ -49,6 +49,12 @@
     </.example_group>
   </div>
 
-  <%!-- source:added and source:data keep status current. --%>
-  <.example_readout values={[imagery: @imagery, status: @status, data_events: @data_events]} />
+  <%!-- source:added and source:data keep status current; source:error
+        names the tile that failed, if any. --%>
+  <.example_readout values={[
+    imagery: @imagery,
+    status: @status,
+    data_events: @data_events,
+    failed_tile: @failed_tile || "nil"
+  ]} />
 </div>

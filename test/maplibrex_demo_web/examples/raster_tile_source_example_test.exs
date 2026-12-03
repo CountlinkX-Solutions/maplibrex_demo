@@ -71,4 +71,28 @@ defmodule MaplibrexDemoWeb.Examples.RasterTileSourceExampleTest do
 
     assert has_element?(view, ~s(#example-raster-map-error[role="alert"]), "503")
   end
+
+  # MaplibreX 0.6.2: source:error gives the tile that failed as its
+  # coordinates (#180).
+  test "source:error names the tile that failed to load", %{conn: conn} do
+    view = mount_example(conn)
+
+    assert has_element?(view, "#assign-failed_tile", "nil")
+
+    render_hook(view, "source:error", %{
+      "source_id" => "example-raster-tiles",
+      "error" => "Not Found",
+      "status" => 404,
+      "url" => "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/x/3/2/4.jpeg",
+      "tile" => %{"z" => 3, "x" => 4, "y" => 2}
+    })
+
+    assert has_element?(view, "#assign-failed_tile", "z=3 x=4 y=2")
+    assert has_element?(view, ~s(#example-raster-map-error[role="alert"]), "Not Found")
+
+    # An error that is not about one tile names none.
+    render_hook(view, "source:error", %{"source_id" => "example-raster-tiles", "error" => "503"})
+
+    assert has_element?(view, "#assign-failed_tile", "nil")
+  end
 end

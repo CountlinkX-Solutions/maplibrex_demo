@@ -25,7 +25,14 @@ defmodule MaplibrexDemoWeb.Examples.RasterTileSourceExample do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, imagery: "day", status: "waiting", data_events: 0, map_error: nil)}
+    {:ok,
+     assign(socket,
+       imagery: "day",
+       status: "waiting",
+       data_events: 0,
+       failed_tile: nil,
+       map_error: nil
+     )}
   end
 
   # A new imagery is new tile URLs, which MaplibreX hands to the source
@@ -54,8 +61,13 @@ defmodule MaplibrexDemoWeb.Examples.RasterTileSourceExample do
   # source:data without a tile: the source's metadata (its TileJSON) arriving.
   def handle_event("source:data", _payload, socket), do: {:noreply, socket}
 
-  def handle_event(event, %{"error" => message}, socket)
-      when event in ["map:error", "source:error"] do
+  # source:error names the tile that failed to load, when one did, by its
+  # coordinates (MaplibreX 0.6.2).
+  def handle_event("source:error", %{"error" => message} = payload, socket) do
+    {:noreply, assign(socket, map_error: message, failed_tile: tile_name(payload["tile"]))}
+  end
+
+  def handle_event("map:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, :map_error, message)}
   end
 
@@ -64,6 +76,9 @@ defmodule MaplibrexDemoWeb.Examples.RasterTileSourceExample do
       "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/#{@imagery[imagery]}/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg"
     ]
   end
+
+  defp tile_name(%{"z" => z, "x" => x, "y" => y}), do: "z=#{z} x=#{x} y=#{y}"
+  defp tile_name(_tile), do: nil
 
   defp imageries, do: ["day", "night"]
   defp blank_style, do: @blank_style
