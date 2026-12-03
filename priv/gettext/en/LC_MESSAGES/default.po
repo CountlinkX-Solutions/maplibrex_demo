@@ -1593,22 +1593,22 @@ msgstr ""
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr ""
 
+#: lib/maplibrex_demo_web/catalogue.ex:647
+#, elixir-autogen, elixir-format
+msgid "A `<.geojson_layer>` with `transition` no longer keeps the map from loading while its points move: `map:loaded` comes on time, a map's `curtain` no longer waits for its timeout, and the opening flight (`fly`) starts. Beginning the layer's pushes at `map:loaded`, as the library's fleet guide did in 0.6.2, is no longer needed. A layer of 1,000 moving points advances less often than before, and the moving layers of one map advance together, at the pace of the slowest."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:654
+#, elixir-autogen, elixir-format
+msgid "A `<.trail>` no longer keeps the map from loading while the marker or the points it follows move. It gives MapLibre its line together with the map's moving layers and other trails, at their pace, and the line still ends where the marker or the point stops. A layer with a trail advances as often as its trail can be written."
+msgstr ""
+
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is merged on the library's main branch but not yet published on Hex."
+msgid "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is merged on the library's main branch but not yet published on Hex."
 msgstr ""
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is published on Hex."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:648
-#, elixir-autogen, elixir-format
-msgid "`map:error` says where an error came from, when MapLibre does: `sourceId`, the source it belongs to; `status` and `url`, the HTTP status and the URL of a request that failed; and `tile`, the coordinates of a tile that could not be loaded. A LiveView can tell a style that could not load from one failed tile without reading the message."
-msgstr ""
-
-#: lib/maplibrex_demo_web/catalogue.ex:655
-#, elixir-autogen, elixir-format
-msgid "`source:error` reaches the LiveView when a tile of a vector tile source fails to load, instead of being dropped in the browser, with `tile` as the coordinates of the tile, `z`, `x` and `y`, and the `status` and `url` of the request that failed. For a raster tile source, `tile` was MapLibre's own record of the tile and is now those coordinates."
+msgid "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is published on Hex."
 msgstr ""

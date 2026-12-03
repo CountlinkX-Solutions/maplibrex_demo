@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is published on Hex.",
+              "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>

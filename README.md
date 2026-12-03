@@ -12,7 +12,7 @@ It runs locally; there is no public deployment.
 
 ## Coverage
 
-At the time of writing (MaplibreX 0.6.2, the release published on Hex), the
+At the time of writing (MaplibreX 0.6.3, the release published on Hex), the
 catalogue lists all 36 components of `MaplibreX.Components`:
 
 - 32 have an interactive example of their own.
@@ -70,7 +70,7 @@ its own, which only the `draw` example loads.
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
 | `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl`, `fleet` |
-| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.6.2 adds and fixes |
+| `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.6.3 fixes |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,
 `/heatmap`, `/buildings`, `/particles`, `/deckgl`, `/tiles`, `/ogc`) redirect
@@ -119,8 +119,8 @@ no GRIB or NetCDF decoder) and writes the images with
 
 ## Which version of MaplibreX it runs
 
-The demo runs MaplibreX 0.6.2, the release published on Hex, and its statuses
-describe that release. `mix.exs` asks for `~> 0.6.2` and `mix.lock` holds the
+The demo runs MaplibreX 0.6.3, the release published on Hex, and its statuses
+describe that release. `mix.exs` asks for `~> 0.6.3` and `mix.lock` holds the
 version. To move to a later patch release, run without `MAPLIBREX_PATH`:
 
 ```bash
