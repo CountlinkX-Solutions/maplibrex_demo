@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.6.2"
+  @hex_release "0.6.3"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -622,13 +622,12 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.6.2 changelog and
-  its closed issues: `map:error` says where an error came from (#167), and
-  `source:error` reaches the LiveView when a tile of a vector tile source
-  fails, with the tile as its coordinates (#180). The fleet guide of 0.6.2
-  also begins a layer's pushes at `map:loaded`, which avoids a fault that is
-  still open (#181), so it is not listed as a fix. What 0.6.1 and earlier
-  releases added is in their changelogs.
+  `:published` once Hex has it. Source: the library's 0.6.3 changelog and
+  its closed issues: a `<.geojson_layer>` with `transition` (#181) and a
+  `<.trail>` (#185) no longer keep the map from loading while what they draw
+  moves. The fleet guide of 0.6.3 pushes a layer's moves from mount again,
+  as before 0.6.2. What 0.6.2 and earlier releases added is in their
+  changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -636,24 +635,24 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.6.2"
+    version = "0.6.3"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [167],
+          issues: [181],
           text:
             gettext(
-              "`map:error` says where an error came from, when MapLibre does: `sourceId`, the source it belongs to; `status` and `url`, the HTTP status and the URL of a request that failed; and `tile`, the coordinates of a tile that could not be loaded. A LiveView can tell a style that could not load from one failed tile without reading the message."
+              "A `<.geojson_layer>` with `transition` no longer keeps the map from loading while its points move: `map:loaded` comes on time, a map's `curtain` no longer waits for its timeout, and the opening flight (`fly`) starts. Beginning the layer's pushes at `map:loaded`, as the library's fleet guide did in 0.6.2, is no longer needed. A layer of 1,000 moving points advances less often than before, and the moving layers of one map advance together, at the pace of the slowest."
             )
         },
         %{
-          issues: [180],
+          issues: [185],
           text:
             gettext(
-              "`source:error` reaches the LiveView when a tile of a vector tile source fails to load, instead of being dropped in the browser, with `tile` as the coordinates of the tile, `z`, `x` and `y`, and the `status` and `url` of the request that failed. For a raster tile source, `tile` was MapLibre's own record of the tile and is now those coordinates."
+              "A `<.trail>` no longer keeps the map from loading while the marker or the points it follows move. It gives MapLibre its line together with the map's moving layers and other trails, at their pace, and the line still ends where the marker or the point stops. A layer with a trail advances as often as its trail can be written."
             )
         }
       ]
@@ -685,7 +684,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.6.2"` for 0.6.2, as the library README
+  and its later patch releases: `"~> 0.6.3"` for 0.6.3, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.

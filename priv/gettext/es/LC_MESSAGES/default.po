@@ -1587,22 +1587,22 @@ msgstr "Las furgonetas son marcadores, que el mapa puede seguir. Los camiones so
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr "Elige una herramienta en la esquina superior izquierda del mapa. Un polígono lleva un clic por vértice y se cierra en el primero; un rectángulo o un círculo lleva dos clics. Con select, arrastra una geocerca o sus vértices, o el punto medio de un lado de un polígono para añadir un vértice, y pulsa Supr para quitarla."
 
+#: lib/maplibrex_demo_web/catalogue.ex:647
+#, elixir-autogen, elixir-format
+msgid "A `<.geojson_layer>` with `transition` no longer keeps the map from loading while its points move: `map:loaded` comes on time, a map's `curtain` no longer waits for its timeout, and the opening flight (`fly`) starts. Beginning the layer's pushes at `map:loaded`, as the library's fleet guide did in 0.6.2, is no longer needed. A layer of 1,000 moving points advances less often than before, and the moving layers of one map advance together, at the pace of the slowest."
+msgstr "Un `<.geojson_layer>` con `transition` ya no impide que el mapa cargue mientras se mueven sus puntos: `map:loaded` llega a tiempo, el `curtain` de un mapa ya no espera a su tiempo límite y el vuelo inicial (`fly`) empieza. Ya no hace falta empezar los envíos de la capa en `map:loaded`, como hacía la guía de flotas de la librería en 0.6.2. Una capa de 1000 puntos en movimiento avanza menos veces que antes, y las capas en movimiento de un mapa avanzan juntas, al ritmo de la más lenta."
+
+#: lib/maplibrex_demo_web/catalogue.ex:654
+#, elixir-autogen, elixir-format
+msgid "A `<.trail>` no longer keeps the map from loading while the marker or the points it follows move. It gives MapLibre its line together with the map's moving layers and other trails, at their pace, and the line still ends where the marker or the point stops. A layer with a trail advances as often as its trail can be written."
+msgstr "Un `<.trail>` ya no impide que el mapa cargue mientras se mueven el marcador o los puntos que sigue. Da a MapLibre su línea junto con las capas en movimiento y los demás rastros del mapa, a su ritmo, y la línea sigue terminando donde se detiene el marcador o el punto. Una capa con rastro avanza tantas veces como se puede escribir su rastro."
+
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is merged on the library's main branch but not yet published on Hex."
-msgstr "MaplibreX %{version} hace que map:error y source:error digan de dónde vino un error (la fuente, el estado HTTP, la URL y la tesela, cuando MapLibre los da), y source:error ahora llega al LiveView cuando falla una tesela de una fuente de teselas vectoriales. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
+msgid "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is merged on the library's main branch but not yet published on Hex."
+msgstr "MaplibreX %{version} hace que un mapa con puntos o rastros en movimiento cargue a tiempo: un geojson_layer con transition, y un trail, ya no impiden que el mapa cargue mientras se mueve lo que dibujan, así que map:loaded llega y el vuelo inicial empieza. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is published on Hex."
-msgstr "MaplibreX %{version} hace que map:error y source:error digan de dónde vino un error (la fuente, el estado HTTP, la URL y la tesela, cuando MapLibre los da), y source:error ahora llega al LiveView cuando falla una tesela de una fuente de teselas vectoriales. Está publicada en Hex."
-
-#: lib/maplibrex_demo_web/catalogue.ex:648
-#, elixir-autogen, elixir-format
-msgid "`map:error` says where an error came from, when MapLibre does: `sourceId`, the source it belongs to; `status` and `url`, the HTTP status and the URL of a request that failed; and `tile`, the coordinates of a tile that could not be loaded. A LiveView can tell a style that could not load from one failed tile without reading the message."
-msgstr "`map:error` dice de dónde vino un error, cuando MapLibre lo dice: `sourceId`, la fuente a la que pertenece; `status` y `url`, el estado HTTP y la URL de una petición que falló; y `tile`, las coordenadas de una tesela que no se pudo cargar. Un LiveView puede distinguir un estilo que no se pudo cargar de una sola tesela fallida sin leer el mensaje."
-
-#: lib/maplibrex_demo_web/catalogue.ex:655
-#, elixir-autogen, elixir-format
-msgid "`source:error` reaches the LiveView when a tile of a vector tile source fails to load, instead of being dropped in the browser, with `tile` as the coordinates of the tile, `z`, `x` and `y`, and the `status` and `url` of the request that failed. For a raster tile source, `tile` was MapLibre's own record of the tile and is now those coordinates."
-msgstr "`source:error` llega al LiveView cuando no se puede cargar una tesela de una fuente de teselas vectoriales, en lugar de perderse en el navegador, con `tile` como las coordenadas de la tesela, `z`, `x` e `y`, y el `status` y la `url` de la petición que falló. En una fuente de teselas ráster, `tile` era el registro interno de MapLibre de la tesela y ahora son esas coordenadas."
+msgid "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is published on Hex."
+msgstr "MaplibreX %{version} hace que un mapa con puntos o rastros en movimiento cargue a tiempo: un geojson_layer con transition, y un trail, ya no impiden que el mapa cargue mientras se mueve lo que dibujan, así que map:loaded llega y el vuelo inicial empieza. Está publicada en Hex."
