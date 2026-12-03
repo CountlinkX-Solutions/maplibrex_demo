@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.6.1"
+  @hex_release "0.6.2"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -622,12 +622,13 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.6.1 changelog and
-  its closed issues, four fixes to editing shapes in the select mode of
-  `<.draw>`: dragging the midpoint of an edge adds a vertex (#155), a vertex
-  added with a click is pushed (#156), two quick edits of a shape no longer
-  deselect it (#157), and an edit under way when `mode` changes is pushed
-  (#161). What 0.6.0 and earlier releases added is in their changelogs.
+  `:published` once Hex has it. Source: the library's 0.6.2 changelog and
+  its closed issues: `map:error` says where an error came from (#167), and
+  `source:error` reaches the LiveView when a tile of a vector tile source
+  fails, with the tile as its coordinates (#180). The fleet guide of 0.6.2
+  also begins a layer's pushes at `map:loaded`, which avoids a fault that is
+  still open (#181), so it is not listed as a fix. What 0.6.1 and earlier
+  releases added is in their changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -635,38 +636,24 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.6.1"
+    version = "0.6.2"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [155],
+          issues: [167],
           text:
             gettext(
-              "In the select mode of `<.draw>`, dragging the midpoint of an edge of a polygon or a line adds a vertex there and moves it, in one gesture, as documented; a click on the midpoint still adds one."
+              "`map:error` says where an error came from, when MapLibre does: `sourceId`, the source it belongs to; `status` and `url`, the HTTP status and the URL of a request that failed; and `tile`, the coordinates of a tile that could not be loaded. A LiveView can tell a style that could not load from one failed tile without reading the message."
             )
         },
         %{
-          issues: [156],
+          issues: [180],
           text:
             gettext(
-              "A vertex added by clicking the midpoint of an edge pushes `draw:updated` with the shape as it is then, like any other edit, and is no longer lost when Terra Draw starts again, as after a style change."
-            )
-        },
-        %{
-          issues: [157],
-          text:
-            gettext(
-              "A shape of `features` edited a second time before the LiveView answered the first edit stays as the user left it, and selected, instead of going back to the first edit."
-            )
-        },
-        %{
-          issues: [161],
-          text:
-            gettext(
-              "A shape being dragged when `mode` changes pushes `draw:updated` with the shape as the drag left it; a drag that left the shape as it was pushes nothing."
+              "`source:error` reaches the LiveView when a tile of a vector tile source fails to load, instead of being dropped in the browser, with `tile` as the coordinates of the tile, `z`, `x` and `y`, and the `status` and `url` of the request that failed. For a raster tile source, `tile` was MapLibre's own record of the tile and is now those coordinates."
             )
         }
       ]
@@ -698,7 +685,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.6.1"` for 0.6.1, as the library README
+  and its later patch releases: `"~> 0.6.2"` for 0.6.2, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.

@@ -1582,37 +1582,27 @@ msgstr "Dejar de seguir"
 msgid "The vans are markers, which the map can follow. The trucks are the points of one layer, which takes only their new positions from the server. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
 msgstr "Las furgonetas son marcadores, que el mapa puede seguir. Los camiones son los puntos de una capa, que recibe del servidor solo sus nuevas posiciones. Los visitantes que piden menos movimiento ven los vehículos, y el mapa que sigue a uno, saltar de un informe al siguiente."
 
-#: lib/maplibrex_demo_web/catalogue.ex:668
-#, elixir-autogen, elixir-format
-msgid "A shape being dragged when `mode` changes pushes `draw:updated` with the shape as the drag left it; a drag that left the shape as it was pushes nothing."
-msgstr "Una forma que se está arrastrando cuando cambia `mode` envía `draw:updated` con la forma como la dejó el arrastre; un arrastre que dejó la forma como estaba no envía nada."
-
-#: lib/maplibrex_demo_web/catalogue.ex:661
-#, elixir-autogen, elixir-format
-msgid "A shape of `features` edited a second time before the LiveView answered the first edit stays as the user left it, and selected, instead of going back to the first edit."
-msgstr "Una forma de `features` editada por segunda vez antes de que el LiveView respondiera a la primera edición se queda como la dejó el usuario, y seleccionada, en lugar de volver a la primera edición."
-
-#: lib/maplibrex_demo_web/catalogue.ex:654
-#, elixir-autogen, elixir-format
-msgid "A vertex added by clicking the midpoint of an edge pushes `draw:updated` with the shape as it is then, like any other edit, and is no longer lost when Terra Draw starts again, as after a style change."
-msgstr "Un vértice añadido con un clic en el punto medio de un lado envía `draw:updated` con la forma tal como queda, como cualquier otra edición, y ya no se pierde cuando Terra Draw vuelve a empezar, como tras un cambio de estilo."
-
 #: lib/maplibrex_demo_web/examples/draw_example.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr "Elige una herramienta en la esquina superior izquierda del mapa. Un polígono lleva un clic por vértice y se cierra en el primero; un rectángulo o un círculo lleva dos clics. Con select, arrastra una geocerca o sus vértices, o el punto medio de un lado de un polígono para añadir un vértice, y pulsa Supr para quitarla."
 
-#: lib/maplibrex_demo_web/catalogue.ex:647
-#, elixir-autogen, elixir-format
-msgid "In the select mode of `<.draw>`, dragging the midpoint of an edge of a polygon or a line adds a vertex there and moves it, in one gesture, as documented; a click on the midpoint still adds one."
-msgstr "En el modo select de `<.draw>`, arrastrar el punto medio de un lado de un polígono o de una línea añade ahí un vértice y lo mueve, en un solo gesto, como está documentado; un clic en el punto medio sigue añadiendo uno."
-
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:122
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is merged on the library's main branch but not yet published on Hex."
-msgstr "MaplibreX %{version} corrige la edición de formas en el modo select de draw: arrastrar el punto medio de un lado añade un vértice, un vértice añadido con un clic o un arrastre interrumpido por un cambio de modo llega al LiveView, y dos ediciones rápidas ya no deseleccionan una forma. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
+msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is merged on the library's main branch but not yet published on Hex."
+msgstr "MaplibreX %{version} hace que map:error y source:error digan de dónde vino un error (la fuente, el estado HTTP, la URL y la tesela, cuando MapLibre los da), y source:error ahora llega al LiveView cuando falla una tesela de una fuente de teselas vectoriales. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
 
 #: lib/maplibrex_demo_web/live/roadmap_live.ex:127
 #, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} fixes editing shapes in the select mode of draw: dragging the midpoint of an edge adds a vertex, a vertex added with a click or a drag ended by a new mode reaches the LiveView, and two quick edits no longer deselect a shape. It is published on Hex."
-msgstr "MaplibreX %{version} corrige la edición de formas en el modo select de draw: arrastrar el punto medio de un lado añade un vértice, un vértice añadido con un clic o un arrastre interrumpido por un cambio de modo llega al LiveView, y dos ediciones rápidas ya no deseleccionan una forma. Está publicada en Hex."
+msgid "MaplibreX %{version} makes map:error and source:error say where an error came from (the source, the HTTP status, the URL and the tile, when MapLibre gives them), and source:error now reaches the LiveView when a tile of a vector tile source fails. It is published on Hex."
+msgstr "MaplibreX %{version} hace que map:error y source:error digan de dónde vino un error (la fuente, el estado HTTP, la URL y la tesela, cuando MapLibre los da), y source:error ahora llega al LiveView cuando falla una tesela de una fuente de teselas vectoriales. Está publicada en Hex."
+
+#: lib/maplibrex_demo_web/catalogue.ex:648
+#, elixir-autogen, elixir-format
+msgid "`map:error` says where an error came from, when MapLibre does: `sourceId`, the source it belongs to; `status` and `url`, the HTTP status and the URL of a request that failed; and `tile`, the coordinates of a tile that could not be loaded. A LiveView can tell a style that could not load from one failed tile without reading the message."
+msgstr "`map:error` dice de dónde vino un error, cuando MapLibre lo dice: `sourceId`, la fuente a la que pertenece; `status` y `url`, el estado HTTP y la URL de una petición que falló; y `tile`, las coordenadas de una tesela que no se pudo cargar. Un LiveView puede distinguir un estilo que no se pudo cargar de una sola tesela fallida sin leer el mensaje."
+
+#: lib/maplibrex_demo_web/catalogue.ex:655
+#, elixir-autogen, elixir-format
+msgid "`source:error` reaches the LiveView when a tile of a vector tile source fails to load, instead of being dropped in the browser, with `tile` as the coordinates of the tile, `z`, `x` and `y`, and the `status` and `url` of the request that failed. For a raster tile source, `tile` was MapLibre's own record of the tile and is now those coordinates."
+msgstr "`source:error` llega al LiveView cuando no se puede cargar una tesela de una fuente de teselas vectoriales, en lugar de perderse en el navegador, con `tile` como las coordenadas de la tesela, `z`, `x` e `y`, y el `status` y la `url` de la petición que falló. En una fuente de teselas ráster, `tile` era el registro interno de MapLibre de la tesela y ahora son esas coordenadas."

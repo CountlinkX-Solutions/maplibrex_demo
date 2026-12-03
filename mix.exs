@@ -121,7 +121,7 @@ defmodule MaplibrexDemo.MixProject do
     end
   end
 
-  # The demo runs the MaplibreX release published on Hex, 0.6.1: its catalogue
+  # The demo runs the MaplibreX release published on Hex, 0.6.2: its catalogue
   # documents what that release does. mix.lock holds the version; move it to
   # a later patch release with `mix deps.update maplibrex`, run without
   # MAPLIBREX_PATH, together with `MaplibrexDemoWeb.Catalogue`'s Hex release.
@@ -133,7 +133,7 @@ defmodule MaplibrexDemo.MixProject do
   #
   defp maplibrex_dep do
     case System.get_env("MAPLIBREX_PATH") do
-      nil -> {:maplibrex, "~> 0.6.1"}
+      nil -> {:maplibrex, "~> 0.6.2"}
       path -> {:maplibrex, path: path}
     end
   end
