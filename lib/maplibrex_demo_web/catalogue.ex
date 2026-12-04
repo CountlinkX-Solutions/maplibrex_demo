@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.7.1"
+  @hex_release "0.8.0"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -668,16 +668,17 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.7.1 changelog and
-  its closed issues: the first drag in the select mode of `<.draw>` after a
-  change of mode interrupted one (#163), a drag that the drawing set up
-  again interrupts (#164), the toolbar of `<.draw>` (#175), `draw:started`
-  and `draw:cancelled` (#176), and touch while following on maplibre-gl 5
-  (#193). The demo shows the toolbar and the two events in the draw
-  example, and a pinch and a double tap while following in the browser
-  check of the live fleet. #197, which it closes too, fixed a test of the
-  library alone, and its changelog does not list it. What 0.7.0 and earlier
-  releases added is in their changelogs.
+  `:published` once Hex has it. Source: the library's 0.8.0 changelog and
+  the issues of its Added, Changed and Fixed sections: label points (#174),
+  `<.legend>` (#177), clusters drawn as HTML (#194), `events={:all}` of
+  `<.draw>` (#202), `<.layer_switcher>` (#206), and the focus kept on a
+  patched control (#212), with a fix that names no issue, a layer's data
+  drawn after quick changes. #168 and #179, which it closes too, are
+  documentation, as #141 was for 0.6.0. The demo shows the legend and the
+  layer switcher in examples of their own, the legend in the delivery
+  zones, the live fleet and the clustered places too, label points in the
+  delivery zones and clusters drawn as HTML in the clustered places.
+  What 0.7.1 and earlier releases added is in their changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -685,45 +686,59 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.7.1"
+    version = "0.8.0"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [163],
+          issues: [174],
           text:
             gettext(
-              "In the select mode of `<.draw>`, the first drag after `mode` changed during a drag starts afresh: it no longer moves the corner dragged before to the pointer, nor the shape after a drag of the whole shape."
+              "`label_points` on `<.geojson_layer>` keeps one point well inside each polygon, in a source of its own, `\"<id>-labels\"`, so that a `<.symbol_layer>` draws each polygon's name once and inside it."
             )
         },
         %{
-          issues: [164],
+          issues: [177],
           text:
             gettext(
-              "A shape of `features` being dragged when a map style change or a new `modes` sets the drawing up again shows as `features` hold it then, with the LiveView's changes made during the drag, and the map can be dragged again afterwards."
+              "`<.legend>` says, in a corner of the map, what its colours and symbols mean: items drawn as a square, a circle, a line or content of their own, and gradients. An item with `layers` hides and shows them, and `collapsible` folds the legend."
             )
         },
         %{
-          issues: [175],
+          issues: [194],
           text:
             gettext(
-              "`toolbar` puts a toolbar of `<.draw>`'s own on the map: a button for each of its `modes` and one that cancels the shape being drawn. Without `mode` it sets the mode in the browser and pushes `draw:mode_changed`; with `mode` it asks the LiveView for it. `toolbar_labels` translates its buttons."
+              "A `:cluster_marker` slot draws the clusters of a `<.geojson_layer cluster>` as HTML of the application's own, filled in the browser from each cluster's properties: a count, a badge, a pie drawn with CSS."
             )
         },
         %{
-          issues: [176],
+          issues: [202],
           text:
             gettext(
-              "`<.draw>` pushes `draw:started` when the user places the first point of a polygon, a line, a rectangle or a circle, and `draw:cancelled` when that shape is given up, so that a form beside the map can open and close with it. `events={:all}` leaves them out."
+              "`<.draw events={:all}>` pushes `draw:started`, `draw:cancelled` and `draw:mode_changed` too. This asks for code: a LiveView that uses `:all` adds a clause for each of the three. One that names its events, as the demo's draw example does, sees no change."
             )
         },
         %{
-          issues: [193],
+          issues: [206],
           text:
             gettext(
-              "With `follow`, a pinch, a two-finger rotation and a tap then a drag work on maplibre-gl 5 while the followed marker or feature moves; on maplibre-gl 6.20, a double tap no longer ends following."
+              "`<.layer_switcher>` lets the user choose the base map, a style of the map, and turn overlays of layers on and off, in groups, and can remember the choice in the browser. A new `style` from the LiveView wins over the base the user chose."
+            )
+        },
+        %{
+          issues: [212],
+          text:
+            gettext(
+              "A `<.control_button>`, or a focused element inside a `<.control>` or a `<.control_group>`, keeps the keyboard focus when LiveView patches it."
+            )
+        },
+        %{
+          issues: [],
+          text:
+            gettext(
+              "A `<.geojson_layer>` whose features have ids no longer goes on drawing an earlier version of its data after changes that come in quick succession, and neither does a `<.trail>` whose marker or points jump."
             )
         }
       ]
@@ -755,7 +770,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.7.1"` for 0.7.1, as the library README
+  and its later patch releases: `"~> 0.8.0"` for 0.8.0, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.

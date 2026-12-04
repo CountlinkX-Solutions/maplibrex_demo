@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} gives the drawing a toolbar of its own and tells the LiveView when a shape is started and when it is given up, fixes drags in the select mode that a change of mode or a restart interrupts, and keeps a pinch, a rotation and a double tap working while the map follows. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} helps read the map: a legend that says what its colours mean and hides and shows layers, a layer switcher for the base map and the layers, each polygon's name inside it from label points, and clusters drawn as HTML. One change asks for code: <.draw events={:all}> pushes draw:started, draw:cancelled and draw:mode_changed too. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} gives the drawing a toolbar of its own and tells the LiveView when a shape is started and when it is given up, fixes drags in the select mode that a change of mode or a restart interrupts, and keeps a pinch, a rotation and a double tap working while the map follows. It is published on Hex.",
+              "MaplibreX %{version} helps read the map: a legend that says what its colours mean and hides and shows layers, a layer switcher for the base map and the layers, each polygon's name inside it from label points, and clusters drawn as HTML. One change asks for code: <.draw events={:all}> pushes draw:started, draw:cancelled and draw:mode_changed too. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
