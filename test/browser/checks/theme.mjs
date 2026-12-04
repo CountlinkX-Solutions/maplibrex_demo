@@ -13,7 +13,7 @@ const examples = ["map", "marker", "popup", "geojson_layer", "circle_layer", "li
   "hillshade_layer", "vector_tile_source", "raster_tile_source", "raster_dem_source", "image_source",
   "image", "navigation_control", "scale_control", "attribution_control", "fullscreen_control",
   "geolocate_control", "control", "control_button", "control_group", "zoom_range", "terrain", "sky",
-  "draw", "custom_layer"]
+  "draw", "custom_layer", "legend", "layer_switcher"]
 const scenarios = ["terrain_3d", "heatmap", "buildings", "flow", "deckgl", "fleet", "zones", "clusters"]
 const ONE_STYLE = ["/components/background_layer", "/components/raster_tile_source", "/components/custom_layer",
   "/scenarios/heatmap", "/scenarios/flow", "/scenarios/deckgl"]
