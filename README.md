@@ -13,14 +13,16 @@ It runs locally; there is no public deployment.
 ## Coverage
 
 At the time of writing (MaplibreX 0.7.1, the release published on Hex), the
-catalogue lists all 36 components of `MaplibreX.Components`:
+catalogue lists all 36 components of `MaplibreX.Components`, and the two the
+next release adds, `legend` and `layer_switcher`:
 
-- 32 have an interactive example of their own.
+- 33 have an interactive example of their own.
+- `layer_switcher` has no example yet.
 - `deckgl_layer` and `flow_layer` run in scenarios only.
 - `terrain_control` runs in the `terrain` example, not in one of its own.
 - `video_source` has no running example: no openly licensed video lines up
   with four points on a map.
-- Statuses: 36 stable, 0 limited, 0 planned.
+- Statuses: 38 stable, 0 limited, 0 planned.
 
 These numbers are computed from the catalogue, and the app shows the current
 ones on `/` and `/roadmap`; trust the app over this list.

@@ -36,10 +36,10 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
   end
 
   describe "components/0" do
-    test "holds 36 components with unique names" do
+    test "holds 38 components with unique names" do
       names = Enum.map(Catalogue.components(), & &1.name)
 
-      assert length(names) == 36
+      assert length(names) == 38
       assert names == Enum.uniq(names)
     end
 
@@ -187,6 +187,23 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert Catalogue.fetch!(:image).example == MaplibrexDemoWeb.Examples.ImageExample
     end
 
+    # MaplibreX 0.8.0 adds a legend (#177) and a layer switcher (#206), with
+    # the controls, after zoom_range, where the library's README lists them.
+    test "lists the components 0.8.0 adds, stable, with the controls after zoom_range" do
+      assert %{status: :stable, issues: [], family: :controls} = Catalogue.fetch!(:legend)
+      assert %{status: :stable, issues: [], family: :controls} = Catalogue.fetch!(:layer_switcher)
+
+      assert {%Component{name: :zoom_range}, %Component{name: :layer_switcher}} =
+               Catalogue.neighbours(:legend)
+
+      assert {%Component{name: :legend}, %Component{name: :terrain}} =
+               Catalogue.neighbours(:layer_switcher)
+    end
+
+    test "the legend has its example" do
+      assert Catalogue.fetch!(:legend).example == MaplibrexDemoWeb.Examples.LegendExample
+    end
+
     test "the component 0.6.0 adds has its example" do
       assert Catalogue.fetch!(:trail).example == MaplibrexDemoWeb.Examples.TrailExample
     end
@@ -232,7 +249,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       assert layers.statuses == %{stable: 11, limited: 0, planned: 0}
       assert Enum.map(layers.components, & &1.name) |> hd() == :geojson_layer
 
-      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 36
+      assert Enum.sum(Enum.map(Catalogue.families(), & &1.count)) == 38
     end
 
     # The library's README lists `trail` with the layers, after raster_layer.
@@ -257,7 +274,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     test "adds up to the size of the catalogue" do
       counts = Catalogue.status_counts()
 
-      assert counts.stable + counts.limited + counts.planned == 36
+      assert counts.stable + counts.limited + counts.planned == 38
     end
   end
 
@@ -272,7 +289,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     end
 
     test "returns everything for a blank query" do
-      assert length(Catalogue.search("  ")) == 36
+      assert length(Catalogue.search("  ")) == 38
     end
 
     test "returns nothing when no name matches" do
