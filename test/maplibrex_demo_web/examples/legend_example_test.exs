@@ -29,12 +29,15 @@ defmodule MaplibrexDemoWeb.Examples.LegendExampleTest do
 
   defp config(view, id), do: view |> attribute("##{id}", "data-config") |> hd() |> Jason.decode!()
 
-  test "renders a legend on the example's map, titled, in the bottom-left corner", %{conn: conn} do
+  # In a top corner: at phone width MapLibre's attribution opens across the
+  # bottom of the map and covers a bottom corner (see "A long legend" in
+  # MaplibreX.Components.Legend).
+  test "renders a legend on the example's map, titled, in the top-left corner", %{conn: conn} do
     view = mount_example(conn)
 
     assert has_element?(view, ~s(#{@legend}[phx-hook="LegendHook"]))
 
-    assert %{"mapId" => "example-legend-map", "position" => "bottom-left"} =
+    assert %{"mapId" => "example-legend-map", "position" => "top-left"} =
              config(view, "example-legend")
 
     assert has_element?(view, "#{@legend}-title", "Madrid, sample map")
@@ -132,6 +135,7 @@ defmodule MaplibrexDemoWeb.Examples.LegendExampleTest do
 
       assert config(view, "example-legend")["position"] == "top-right"
       assert has_element?(view, ~s(#example-legend-position-top-right[aria-pressed="true"]))
+      refute has_element?(view, ~s(#example-legend-position-top-left[aria-pressed="true"]))
       assert has_element?(view, "#assign-position", "top-right")
 
       render_click(view, "position", %{"position" => "middle"})
