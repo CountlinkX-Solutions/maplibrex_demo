@@ -20,6 +20,10 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenario do
       `maplibrex:feature_hovered` event the window hears. Both run in the
       browser (the `HoverRow` and `HoveredRows` hooks of
       `assets/js/hover_rows.js`), with nothing sent to the server.
+    * Each zone's name is drawn once, well inside it, by a symbol layer
+      over the areas' label points (`label_points`, `"<id>-labels"`).
+    * A legend says what the outlines' colours mean: the outlines' paint
+      and the legend's lines come from one palette.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -55,6 +59,17 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenario do
   ]
   @radius 800
   @corners [1.0, 0.88, 1.06, 0.94, 1.0, 0.9]
+
+  # The outlines' palette, once: a zone at rest, one selected or under the
+  # pointer, one with an alert. The outline's paint and the legend's lines
+  # both read it.
+  @outline_colors %{zone: "#0f8b8d", lit: "#7c5cd6", alert: "#c92a2a"}
+
+  # The names' ink and halo, of the page's theme.
+  defp ink("dark"), do: "#e8e9f1"
+  defp ink("light"), do: "#1f2330"
+  defp halo("dark"), do: "#12141b"
+  defp halo("light"), do: "#ffffff"
 
   @impl true
   def mount(_params, _session, socket) do
@@ -152,18 +167,39 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenario do
       "line-color" => [
         "case",
         ["boolean", ["feature-state", "alert"], false],
-        "#c92a2a",
+        @outline_colors.alert,
         lit,
-        "#7c5cd6",
-        "#0f8b8d"
+        @outline_colors.lit,
+        @outline_colors.zone
       ],
       "line-width" => ["case", lit, 4, 2]
     }
   end
 
+  # What the legend says of each colour, in its order.
+  defp outline_entries do
+    [
+      {@outline_colors.zone, gettext("Zone")},
+      {@outline_colors.lit, gettext("Selected or under the pointer")},
+      {@outline_colors.alert, gettext("Alert")}
+    ]
+  end
+
+  # The names: the paint follows the page's theme, the halo its ground.
+  defp name_paint(theme) do
+    %{"text-color" => ink(theme), "text-halo-color" => halo(theme), "text-halo-width" => 1.5}
+  end
+
   defp feature_collection do
     %{"type" => "FeatureCollection", "features" => Enum.with_index(@zones, &feature/2)}
   end
+
+  defp zone_name("Z-1"), do: gettext("North-west")
+  defp zone_name("Z-2"), do: gettext("North")
+  defp zone_name("Z-3"), do: gettext("North-east")
+  defp zone_name("Z-4"), do: gettext("South-west")
+  defp zone_name("Z-5"), do: gettext("South")
+  defp zone_name("Z-6"), do: gettext("South-east")
 
   # A hexagon around the zone's centre, each corner at its own scale of the
   # radius, the scales turned by the zone's place in the list.
@@ -182,7 +218,7 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenario do
     %{
       "type" => "Feature",
       "geometry" => %{"type" => "Polygon", "coordinates" => [ring ++ [hd(ring)]]},
-      "properties" => %{"code" => code}
+      "properties" => %{"code" => code, "name" => zone_name(code)}
     }
   end
 
