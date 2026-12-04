@@ -13,7 +13,7 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
   A click on a vehicle makes the map follow it (`follow`) until the user
   drags the map (`map:follow_ended`): a van by its marker's id, a truck by
   the layer's id and the truck's own, `{layer_id, vehicle_id}`. The truck
-  followed is ringed through its feature state (`feature_state`).
+  followed turns purple through its feature state (`feature_state`).
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -175,21 +175,20 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
     if truck?(id), do: {"scenario-fleet-trucks", id}, else: "scenario-fleet-#{id}"
   end
 
-  # The truck followed, as feature state: its halo reads `followed`. An
+  # The truck followed, as feature state: its colour reads `followed`. An
   # empty map when no truck is followed, so the layer takes the state off.
   defp followed_truck(id) do
     if truck?(id), do: %{id => %{followed: true}}, else: %{}
   end
 
-  # A truck's icon has a halo of the page's ground, and a purple one while
-  # the map follows it.
+  # A truck is teal, and purple while the map follows it.
   defp truck_paint(theme) do
     followed? = ["boolean", ["feature-state", "followed"], false]
 
     %{
-      "icon-color" => "#0f8b8d",
-      "icon-halo-color" => ["case", followed?, "#7c5cd6", halo(theme)],
-      "icon-halo-width" => ["case", followed?, 3, 1.5]
+      "icon-color" => ["case", followed?, "#7c5cd6", "#0f8b8d"],
+      "icon-halo-color" => halo(theme),
+      "icon-halo-width" => 1.5
     }
   end
 

@@ -289,7 +289,7 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
       refute Map.has_key?(config(view, @map), "follow")
     end
 
-    test "the truck followed has the feature state followed, which its halo reads", %{
+    test "the truck followed has the feature state followed, which its colour reads", %{
       conn: conn
     } do
       view = mount_scenario(conn)
@@ -297,8 +297,7 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
 
       followed? = ["boolean", ["feature-state", "followed"], false]
       paint = config(view, @trucks)["layer"]["paint"]
-      assert ["case", ^followed?, "#7c5cd6", _halo] = paint["icon-halo-color"]
-      assert ["case", ^followed?, 3, 1.5] = paint["icon-halo-width"]
+      assert ["case", ^followed?, "#7c5cd6", "#0f8b8d"] = paint["icon-color"]
 
       click_truck(view, "TRK-4")
       assert attribute(view, @trucks, "data-feature-state") == %{"TRK-4" => %{"followed" => true}}
