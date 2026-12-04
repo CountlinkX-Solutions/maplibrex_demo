@@ -1592,12 +1592,12 @@ msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz cli
 msgid "Clear the selection"
 msgstr "Quitar la selección"
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:78
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "Alert on the selected zone"
 msgstr "Alerta en la zona seleccionada"
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:91
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:123
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr "Quitar"
@@ -1607,17 +1607,17 @@ msgstr "Quitar"
 msgid "Delivery zones"
 msgstr "Zonas de reparto"
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:103
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:135
 #, elixir-autogen, elixir-format
 msgid "Each zone is drawn by its outline. Its fill draws nothing, yet answers a click anywhere inside the zone; the outline also lights the zone from a few pixels outside it, where a click selects nothing. Point at a zone or at its row: both light up. Touch screens have no hover."
 msgstr "Cada zona se dibuja por su contorno. Su relleno no dibuja nada, pero responde a un clic en cualquier punto de la zona; el contorno también ilumina la zona desde unos píxeles fuera de ella, donde un clic no selecciona nada. Señala una zona o su fila: las dos se iluminan. Las pantallas táctiles no tienen hover."
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:84
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:116
 #, elixir-autogen, elixir-format
 msgid "Raise"
 msgstr "Activar"
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:98
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:130
 #, elixir-autogen, elixir-format
 msgid "Sample data: six made-up delivery zones around Valencia, drawn for this scenario."
 msgstr "Datos de ejemplo: seis zonas de reparto inventadas alrededor de Valencia, dibujadas para este escenario."
@@ -1627,12 +1627,13 @@ msgstr "Datos de ejemplo: seis zonas de reparto inventadas alrededor de Valencia
 msgid "Sample delivery zones drawn by their outline, picked from a list beside the map or with a click inside them, lit under the pointer and from the list, with alerts raised from the server."
 msgstr "Zonas de reparto de ejemplo dibujadas por su contorno, que se eligen en una lista junto al mapa o con un clic dentro de ellas, se iluminan bajo el puntero y desde la lista, con alertas activadas desde el servidor."
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:55
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:68
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "Zones"
 msgstr "Zonas"
 
-#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:71
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "alert"
 msgstr "alerta"
@@ -1893,3 +1894,53 @@ msgstr "Transporte"
 #, elixir-autogen, elixir-format
 msgid "Water"
 msgstr "Agua"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:184
+#, elixir-autogen, elixir-format
+msgid "Alert"
+msgstr "Alerta"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:198
+#, elixir-autogen, elixir-format
+msgid "North"
+msgstr "Norte"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:199
+#, elixir-autogen, elixir-format
+msgid "North-east"
+msgstr "Noreste"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:197
+#, elixir-autogen, elixir-format
+msgid "North-west"
+msgstr "Noroeste"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:183
+#, elixir-autogen, elixir-format
+msgid "Selected or under the pointer"
+msgstr "Seleccionada o bajo el puntero"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:201
+#, elixir-autogen, elixir-format
+msgid "South"
+msgstr "Sur"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:202
+#, elixir-autogen, elixir-format
+msgid "South-east"
+msgstr "Sureste"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:200
+#, elixir-autogen, elixir-format
+msgid "South-west"
+msgstr "Suroeste"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.ex:182
+#, elixir-autogen, elixir-format
+msgid "Zone"
+msgstr "Zona"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Zone names"
+msgstr "Nombres de las zonas"

@@ -216,7 +216,9 @@ defmodule MaplibrexDemoWeb.EventsTest do
     Scenarios.ZonesScenario => %{
       "scenario-zones-map" => @map_error,
       "scenario-zones-areas" => ["layer:feature_clicked"],
-      "scenario-zones-outlines" => []
+      "scenario-zones-outlines" => [],
+      "scenario-zones-names" => [],
+      "scenario-zones-legend" => []
     },
     Scenarios.TerrainScenario => %{
       "scenario-terrain-map" => @moved,

@@ -215,6 +215,61 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenarioTest do
     end
   end
 
+  # MaplibreX 0.8.0: label points (#174), one point well inside each zone
+  # for its name, and a legend (#177) built from the outlines' palette.
+  describe "names and legend" do
+    test "each zone has a name, drawn once and inside it from the areas' label points", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      assert %{"labelPoints" => true} = config(view, @areas)
+
+      features = view |> attribute("##{@areas}", "data-geojson") |> Jason.decode!()
+      names = Enum.map(features["features"], & &1["properties"]["name"])
+      assert Enum.all?(names, &(is_binary(&1) and &1 != ""))
+      assert "North-west" in names
+
+      assert %{
+               "sourceId" => "scenario-zones-areas-labels",
+               "layout" => %{"text-field" => ["get", "name"]}
+             } = config(view, "scenario-zones-names")
+    end
+
+    test "the names are in the page's language", %{conn: conn} do
+      {:ok, view, _html} = live_isolated(conn, ZonesScenario, session: %{"locale" => "es"})
+
+      features = view |> attribute("##{@areas}", "data-geojson") |> Jason.decode!()
+      assert "Noroeste" in Enum.map(features["features"], & &1["properties"]["name"])
+    end
+
+    test "the legend's lines are the outlines' colours, from one palette", %{conn: conn} do
+      view = mount_scenario(conn)
+
+      assert has_element?(view, ~s(#scenario-zones-legend[phx-hook="LegendHook"]))
+
+      ["case", @alert, alert, _lit, lit, zone] = config(view, @outlines)["paint"]["line-color"]
+
+      lines =
+        view
+        |> render()
+        |> LazyHTML.from_fragment()
+        |> LazyHTML.query("#scenario-zones-legend-items .maplibrex-legend-shape-line")
+        |> LazyHTML.attribute("style")
+
+      assert lines == Enum.map([zone, lit, alert], &"background-color: #{&1}")
+    end
+
+    test "the legend's names entry hides and shows the names", %{conn: conn} do
+      view = mount_scenario(conn)
+
+      assert has_element?(
+               view,
+               ~s(#scenario-zones-legend button[data-legend-layers='["scenario-zones-names"]'])
+             )
+    end
+  end
+
   test "map:error is shown over the map", %{conn: conn} do
     view = mount_scenario(conn)
 

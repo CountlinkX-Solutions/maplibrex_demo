@@ -15,13 +15,16 @@
   <%!-- The zones' areas: a fill that draws nothing at rest, yet answers a
         click anywhere inside a zone. Each zone's id is its code
         (promote_id); feature_state gives the selected one selected: true,
-        and hover gives the one under the pointer hover: true. --%>
+        and hover gives the one under the pointer hover: true. label_points
+        keeps a point well inside each zone, in "scenario-zones-areas-labels",
+        for its name. --%>
   <.geojson_layer
     id="scenario-zones-areas"
     map_id="scenario-zones-map"
     type="fill"
     data={@zones}
     promote_id="code"
+    label_points
     feature_state={selection(@selected)}
     hover
     events={["layer:feature_clicked"]}
@@ -41,6 +44,35 @@
     layout={%{"line-join" => "round"}}
     paint={outline_paint()}
   />
+
+  <%!-- Each zone's name, once, from its label point, in the page's ink. --%>
+  <.symbol_layer
+    id="scenario-zones-names"
+    map_id="scenario-zones-map"
+    source_id="scenario-zones-areas-labels"
+    layout={
+      %{
+        "text-field" => ["get", "name"],
+        "text-font" => ["Noto Sans Bold"],
+        "text-size" => 13
+      }
+    }
+    paint={name_paint(@theme)}
+  />
+
+  <%!-- What the outlines' colours mean, from their palette, and the names,
+        which the legend hides and shows. --%>
+  <.legend
+    id="scenario-zones-legend"
+    map_id="scenario-zones-map"
+    title={gettext("Zones")}
+    collapsible
+  >
+    <:item :for={{color, label} <- outline_entries()} color={color} shape={:line} label={label} />
+    <:item label={gettext("Zone names")} layers={["scenario-zones-names"]}>
+      <span class="font-sans text-[11px] leading-none font-bold">Aa</span>
+    </:item>
+  </.legend>
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
     <%!-- The list: a row selects its zone; HoverRow lights the zone as the
