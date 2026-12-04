@@ -247,6 +247,8 @@ defmodule MaplibrexDemoWeb.Scenarios.ZonesScenarioTest do
       view = mount_scenario(conn)
 
       assert has_element?(view, ~s(#scenario-zones-legend[phx-hook="LegendHook"]))
+      # A top corner: at phone width the attribution covers a bottom one.
+      assert %{"position" => "top-left"} = config(view, "scenario-zones-legend")
 
       ["case", @alert, alert, _lit, lit, zone] = config(view, @outlines)["paint"]["line-color"]
 

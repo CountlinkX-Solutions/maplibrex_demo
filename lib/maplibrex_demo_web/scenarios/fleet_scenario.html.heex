@@ -10,6 +10,7 @@
       zoom={13.2}
       style={basemap(@theme)}
       follow={follow_target(@followed)}
+      attribution_control={false}
       events={["map:loaded", "map:follow_ended", "map:error"]}
       class="h-full w-full"
     />
@@ -34,6 +35,14 @@
   </.example_frame>
 
   <.navigation_control id="scenario-fleet-navigation" map_id="scenario-fleet-map" />
+
+  <%!-- The attribution, under the zoom buttons: at phone width MapLibre's
+        own opens across the bottom of the map, over the legend. --%>
+  <.attribution_control
+    id="scenario-fleet-attribution"
+    map_id="scenario-fleet-map"
+    position="top-right"
+  />
 
   <%!-- The trucks: one symbol layer, its data assigned once. Each report
         pushes their new positions (layer:update_data); every truck has an

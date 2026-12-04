@@ -340,6 +340,12 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
     test "is on the map, collapsible, in its bottom-left corner", %{conn: conn} do
       view = mount_scenario(conn)
 
+      # The attribution goes to the top-right corner, so that at phone width
+      # it does not open over the legend; the top-left corner has the label
+      # that says what the map follows.
+      assert %{"attributionControl" => false} = config(view, @map)
+      assert %{"position" => "top-right"} = config(view, "scenario-fleet-attribution")
+
       assert has_element?(view, ~s(#scenario-fleet-legend[phx-hook="LegendHook"]))
       assert %{"position" => "bottom-left"} = config(view, "scenario-fleet-legend")
       assert has_element?(view, "#scenario-fleet-legend-title button[data-legend-toggle]")

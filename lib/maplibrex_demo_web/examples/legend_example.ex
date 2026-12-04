@@ -59,7 +59,9 @@ defmodule MaplibrexDemoWeb.Examples.LegendExample do
   def mount(_params, _session, socket) do
     socket =
       socket
-      |> assign(position: "bottom-left", toggled: nil, map_error: nil)
+      # A top corner: at phone width MapLibre's attribution opens across the
+      # bottom of the map, over a bottom corner.
+      |> assign(position: "top-left", toggled: nil, map_error: nil)
       |> assign_options(false)
       # The data, once: it never changes, so LiveView never sends it again.
       |> assign(stations: stations(), districts: districts(), depot: depot())
