@@ -22,6 +22,13 @@ import {fileURLToPath} from "node:url"
 
 export const base = (process.env.BASE_URL || process.env.BASE || "http://localhost:4003").replace(/\/+$/, "")
 
+// The path of a static file as the page names it, without the digest a
+// release adds: a production build serves /fields/currents.png as
+// /fields/currents-<md5>.png?vsn=d (mix phx.digest), a development server as
+// it is.
+export const undigested = url =>
+  typeof url === "string" ? url.replace(/-[0-9a-f]{32}(\.[a-z0-9]+)(\?vsn=d)?$/, "$1") : url
+
 // The check's name is its file's: checks/theme.mjs writes to output/theme/.
 export const name = basename(process.argv[1] || "check", ".mjs")
 const outputRoot = resolve(process.env.BROWSER_OUTPUT || fileURLToPath(new URL("../output/", import.meta.url)))

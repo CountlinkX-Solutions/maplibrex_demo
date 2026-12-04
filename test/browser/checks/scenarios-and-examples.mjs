@@ -1,7 +1,7 @@
 // Drives the D2 examples and scenarios in a browser and checks that the map
 // itself changed, not only the assigns.
 //   node test/browser/checks/scenarios-and-examples.mjs [check ...]
-import {base, outDir, launchBrowser, step, wait, waitForMap, expect, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, runChecks, finish, undigested} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -420,7 +420,7 @@ checks.flow = async () => {
     await page.click("#scenario-flow-variable-currents")
     await wait(1000)
     const c = await config()
-    expect(c.field === "/fields/currents.png" && c.colorRamp[0][1] === "#253494", JSON.stringify([c.field, c.colorRamp[0]]))
+    expect(undigested(c.field) === "/fields/currents.png" && c.colorRamp[0][1] === "#253494", JSON.stringify([c.field, c.colorRamp[0]]))
   })
   report(errors); await context.close()
 }
