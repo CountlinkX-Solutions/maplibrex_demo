@@ -283,4 +283,23 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExampleTest do
              config("example-marker-map", ~s(\\"attributionControl\\":false))
            )
   end
+
+  # The demo is public: the markers a visitor adds are kept in the LiveView,
+  # so there is a cap.
+  test "adds at most 50 markers", %{conn: conn} do
+    view = mount_example(conn)
+
+    for _ <- 1..50, do: view |> element("#example-marker-add") |> render_click()
+
+    assert has_element?(view, "#example-marker-pin-50")
+    assert has_element?(view, "#example-marker-add[disabled]")
+
+    render_click(view, "add_pin", %{})
+
+    refute has_element?(view, "#example-marker-pin-51")
+    assert has_element?(view, "#assign-pins", "50")
+
+    view |> element("#example-marker-remove") |> render_click()
+    refute has_element?(view, "#example-marker-add[disabled]")
+  end
 end

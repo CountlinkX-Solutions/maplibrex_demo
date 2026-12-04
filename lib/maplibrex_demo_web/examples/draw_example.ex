@@ -50,6 +50,9 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
     {"orange", "#d9480f"}
   ]
 
+  # The most geofences kept: each one is kept in the LiveView.
+  @max_geofences 50
+
   # Two stored geofences, as GeoJSON features under the ids a database would
   # give them. The station is stored as a centre and a radius in metres: a
   # Point of mode "circle", which the drawing shows as the circle.
@@ -153,7 +156,12 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
   # takes that id before the re-render that names it, so it never shows
   # twice, and its later events carry it.
 
-  def handle_event("draw:created", %{"feature" => feature}, socket) do
+  def handle_event(
+        "draw:created",
+        %{"feature" => feature},
+        %{assigns: %{geofences: fences}} = socket
+      )
+      when length(fences) < @max_geofences do
     id = socket.assigns.next_id
     stored = feature |> Map.put("id", id) |> named(socket.assigns.draft)
 
@@ -161,6 +169,11 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
      socket
      |> assign(next_id: id + 1, draft: nil)
      |> update(:geofences, &(&1 ++ [stored]))}
+  end
+
+  # Past the cap the shape is not stored, and keeps the id Terra Draw gave it.
+  def handle_event("draw:created", _params, socket) do
+    {:noreply, assign(socket, :draft, nil)}
   end
 
   # An edit ends: the feature as it is now, a circle with its new "center"

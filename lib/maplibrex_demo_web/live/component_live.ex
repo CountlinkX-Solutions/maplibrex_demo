@@ -58,11 +58,20 @@ defmodule MaplibrexDemoWeb.ComponentLive do
   end
 
   # Sent by MaplibrexDemoWeb.Examples.Plumbing for every library event the
-  # running example receives.
+  # running example receives. Only the component's documented events are
+  # shown, so only theirs are kept: a page that is not the demo's can send
+  # any event name.
   @impl true
   def handle_info({:example_event, event, payload}, socket) do
-    {:noreply, update(socket, :payloads, &Map.put(&1, event, payload))}
+    if documented?(socket.assigns.events, event) do
+      {:noreply, update(socket, :payloads, &Map.put(&1, event, payload))}
+    else
+      {:noreply, socket}
+    end
   end
+
+  defp documented?({:ok, events}, name), do: Enum.any?(events, &(&1.name == name))
+  defp documented?(_none, _name), do: false
 
   @impl true
   def render(assigns) do

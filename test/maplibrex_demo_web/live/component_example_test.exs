@@ -81,4 +81,25 @@ defmodule MaplibrexDemoWeb.ComponentExampleTest do
     refute has_element?(view, "#payload-map-moved-waiting")
     assert has_element?(view, "#payload-map-clicked-waiting")
   end
+
+  # The demo is public: an event the component does not document, sent by a
+  # page that is not the demo's, is not kept, however many there are. The
+  # example passes on every library event it receives (Examples.Plumbing)
+  # before its own handle_event/3, which has no clause for such an event.
+  test "keeps no payload of an event the component does not document", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/components/map?tab=events")
+
+    for n <- 1..20, do: send(view.pid, {:example_event, "made:up-#{n}", %{"n" => n}})
+
+    render_hook(example(view), "map:moved", %{
+      "center" => [0, 0],
+      "zoom" => 2,
+      "pitch" => 0,
+      "bearing" => 0
+    })
+
+    assert has_element?(view, "#payload-map-moved-code")
+    assert %{socket: %{assigns: %{payloads: payloads}}} = :sys.get_state(view.pid)
+    assert Map.keys(payloads) == ["map:moved"]
+  end
 end
