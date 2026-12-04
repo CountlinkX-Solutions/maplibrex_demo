@@ -110,6 +110,30 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       assert has_element?(view, "#attr-max_points [data-default]", "100")
     end
 
+    # MaplibreX 0.7.0: the layers set feature state (#170), light the feature
+    # under the pointer (#171) and widen their pointer target (#173); a
+    # clustered geojson layer opens a cluster on a click (#178).
+    test "lists the attributes 0.7.0 adds to the layers", %{conn: conn} do
+      pointer = ~w(feature_state hover hit_width)
+
+      added = [
+        geojson_layer: pointer ++ ~w(cluster_expand_on_click),
+        circle_layer: pointer,
+        line_layer: pointer,
+        fill_layer: pointer,
+        symbol_layer: pointer,
+        fill_extrusion_layer: pointer,
+        heatmap_layer: ~w(feature_state)
+      ]
+
+      for {name, attrs} <- added, attr <- attrs do
+        {:ok, view, _html} = live(conn, ~p"/components/#{name}?tab=attributes")
+
+        assert has_element?(view, "#attr-#{attr}"), "#{name} lists no #{attr}"
+        refute has_element?(view, "#attr-#{attr} [data-required]")
+      end
+    end
+
     test "lists the attributes of the components 0.5.0 adds", %{conn: conn} do
       added = [draw: ~w(mode modes features fill_color), image: ~w(url sdf animation)]
 
@@ -160,6 +184,13 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       {:ok, view, _html} = live(conn, ~p"/components/map?tab=events")
 
       assert has_element?(view, "#event-map-follow_ended")
+    end
+
+    # #178: the layer answers a request for the points of a cluster.
+    test "lists the event that gives the points of a cluster", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/geojson_layer?tab=events")
+
+      assert has_element?(view, "#event-layer-cluster_leaves_loaded")
     end
 
     test "says the example receives only the events it asks for", %{conn: conn} do

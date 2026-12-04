@@ -120,12 +120,12 @@ defmodule MaplibrexDemoWeb.RoadmapLive do
         >
           <%= if @next_release.state == :merged do %>
             {gettext(
-              "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is merged on the library's main branch but not yet published on Hex.",
+              "MaplibreX %{version} lets the features of a layer answer the pointer and the LiveView: feature state set from an assign or a push, the feature under the pointer lit in the browser, a wider pointer target for thin lines, a feature of a layer followed by the camera, and clusters that open on a click and give their points. It is merged on the library's main branch but not yet published on Hex.",
               version: @next_release.version
             )}
           <% else %>
             {gettext(
-              "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is published on Hex.",
+              "MaplibreX %{version} lets the features of a layer answer the pointer and the LiveView: feature state set from an assign or a push, the feature under the pointer lit in the browser, a wider pointer target for thin lines, a feature of a layer followed by the camera, and clusters that open on a click and give their points. It is published on Hex.",
               version: @next_release.version
             )}
           <% end %>
