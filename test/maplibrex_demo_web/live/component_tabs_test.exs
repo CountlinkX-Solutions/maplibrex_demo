@@ -134,6 +134,16 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       end
     end
 
+    # MaplibreX 0.7.1 (#175): the drawing's own toolbar, and its labels.
+    test "lists the attributes 0.7.1 adds to the drawing", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/draw?tab=attributes")
+
+      for attr <- ~w(toolbar toolbar_labels) do
+        assert has_element?(view, "#attr-#{attr}"), "draw lists no #{attr}"
+        refute has_element?(view, "#attr-#{attr} [data-required]")
+      end
+    end
+
     test "lists the attributes of the components 0.5.0 adds", %{conn: conn} do
       added = [draw: ~w(mode modes features fill_color), image: ~w(url sdf animation)]
 
@@ -191,6 +201,16 @@ defmodule MaplibrexDemoWeb.ComponentTabsTest do
       {:ok, view, _html} = live(conn, ~p"/components/geojson_layer?tab=events")
 
       assert has_element?(view, "#event-layer-cluster_leaves_loaded")
+    end
+
+    # #176: a shape started and given up; #175: the mode the toolbar set or
+    # asks for.
+    test "lists the events 0.7.1 adds to the drawing", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/components/draw?tab=events")
+
+      for name <- ~w(draw-started draw-cancelled draw-mode_changed) do
+        assert has_element?(view, "#event-#{name}"), "draw lists no #{name}"
+      end
     end
 
     test "says the example receives only the events it asks for", %{conn: conn} do
