@@ -13,7 +13,11 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
   A click on a vehicle makes the map follow it (`follow`) until the user
   drags the map (`map:follow_ended`): a van by its marker's id, a truck by
   the layer's id and the truck's own, `{layer_id, vehicle_id}`. The truck
-  followed turns purple through its feature state (`feature_state`).
+  followed turns orange through its feature state (`feature_state`).
+
+  A legend says what the vans, the trucks and their trails are. The
+  fleet's palette is written once: the markers, the layer's paint, the
+  trails and the legend's entries all read it.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -41,6 +45,10 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
   # A move longer than this many metres would be a jump, and break the
   # trail: a vehicle that reappears far away does not fly across the map.
   @max_move 1_000
+
+  # The fleet's palette, once: a van, a truck, the truck followed. The
+  # vehicles, their trails and the legend all read it.
+  @palette %{van: "#7c5cd6", truck: "#0f8b8d", followed: "#d9480f"}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -181,18 +189,65 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
     if truck?(id), do: %{id => %{followed: true}}, else: %{}
   end
 
-  # A truck is teal, and purple while the map follows it.
+  # A truck is teal, and orange while the map follows it.
   defp truck_paint(theme) do
     followed? = ["boolean", ["feature-state", "followed"], false]
 
     %{
-      "icon-color" => ["case", followed?, "#7c5cd6", "#0f8b8d"],
+      "icon-color" => ["case", followed?, @palette.followed, @palette.truck],
       "icon-halo-color" => halo(theme),
       "icon-halo-width" => 1.5
     }
   end
 
   defp vehicle_ids, do: Enum.map(Fleet.vehicles(0), & &1.id)
+
+  defp palette(name), do: Map.fetch!(@palette, name)
+
+  # The trucks' trail, in their colour; a van's, in its colour, fading
+  # towards its tail.
+  defp truck_trail_paint do
+    %{"line-color" => @palette.truck, "line-width" => 2, "line-opacity" => 0.6}
+  end
+
+  defp van_trail_gradient do
+    [
+      "interpolate",
+      ["linear"],
+      ["line-progress"],
+      0,
+      rgba(@palette.van, 0),
+      1,
+      rgba(@palette.van, 0.9)
+    ]
+  end
+
+  # "#7c5cd6" and 0.9 as "rgba(124, 92, 214, 0.9)".
+  defp rgba("#" <> hex, alpha) do
+    [r, g, b] = for <<pair::binary-2 <- hex>>, do: String.to_integer(pair, 16)
+    "rgba(#{r}, #{g}, #{b}, #{alpha})"
+  end
+
+  defp van_trail_ids(vans), do: Enum.map(vans, &"scenario-fleet-#{&1.id}-trail")
+
+  # A vehicle, its nose to the north: a van's marker, and the swatches of
+  # the legend.
+  attr :color, :string, required: true
+  attr :class, :string, default: "size-6"
+
+  defp vehicle_icon(assigns) do
+    ~H"""
+    <svg viewBox="0 0 48 48" class={@class} style={"color: #{@color}"} aria-hidden="true">
+      <path
+        d="M24 4 39 42 24 34 9 42Z"
+        fill="currentColor"
+        stroke="#ffffff"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </svg>
+    """
+  end
 
   # Each truck is a feature whose `vehicle_id` the layer takes as its id
   # (promote_id), so that a push, a move and a trail all find it by that.

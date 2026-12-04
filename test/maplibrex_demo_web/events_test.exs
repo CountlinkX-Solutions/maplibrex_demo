@@ -206,7 +206,8 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "scenario-fleet-trucks" => ["layer:feature_clicked"],
       "scenario-fleet-VAN-1" => ["marker:clicked"],
       "scenario-fleet-VAN-2" => ["marker:clicked"],
-      "scenario-fleet-VAN-3" => ["marker:clicked"]
+      "scenario-fleet-VAN-3" => ["marker:clicked"],
+      "scenario-fleet-legend" => []
     },
     Scenarios.ClustersScenario => %{
       "scenario-clusters-map" => @map_error,

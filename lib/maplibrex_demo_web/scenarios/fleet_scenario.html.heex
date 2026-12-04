@@ -84,7 +84,7 @@
     before_id="scenario-fleet-trucks"
     max_points={30}
     max_distance={max_move()}
-    paint={%{"line-color" => "#0f8b8d", "line-width" => 2, "line-opacity" => 0.6}}
+    paint={truck_trail_paint()}
   />
 
   <%!-- The vans: markers drawn as an arrow, turned to their heading, which
@@ -109,15 +109,7 @@
         @followed == van.id && "bg-white/85 ring-2 ring-[#7c5cd6]"
       ]}
     >
-      <svg viewBox="0 0 48 48" class="size-6" style="color: #7c5cd6" aria-hidden="true">
-        <path
-          d="M24 4 39 42 24 34 9 42Z"
-          fill="currentColor"
-          stroke="#ffffff"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <.vehicle_icon color={palette(:van)} />
     </span>
   </.marker>
 
@@ -133,19 +125,43 @@
     paint={
       %{
         "line-width" => 3,
-        "line-gradient" => [
-          "interpolate",
-          ["linear"],
-          ["line-progress"],
-          0,
-          "rgba(124, 92, 214, 0)",
-          1,
-          "rgba(124, 92, 214, 0.9)"
-        ]
+        "line-gradient" => van_trail_gradient()
       }
     }
     layout={%{"line-cap" => "round", "line-join" => "round"}}
   />
+
+  <%!-- What the map shows, from the fleet's palette. The vehicles' entries
+        draw them as the map does; the trucks' and the trails' entries hide
+        and show their layers. --%>
+  <.legend
+    id="scenario-fleet-legend"
+    map_id="scenario-fleet-map"
+    title={gettext("Fleet")}
+    collapsible
+  >
+    <:item label={gettext("Van, a marker")}>
+      <.vehicle_icon color={palette(:van)} class="size-4" />
+    </:item>
+    <:item label={gettext("Truck, a point of the layer")} layers={["scenario-fleet-trucks"]}>
+      <.vehicle_icon color={palette(:truck)} class="size-4" />
+    </:item>
+    <:item label={gettext("Truck followed")}>
+      <.vehicle_icon color={palette(:followed)} class="size-4" />
+    </:item>
+    <:item
+      color={palette(:van)}
+      shape={:line}
+      label={gettext("Van trails")}
+      layers={van_trail_ids(@vans)}
+    />
+    <:item
+      color={palette(:truck)}
+      shape={:line}
+      label={gettext("Truck trails")}
+      layers={["scenario-fleet-truck-trails"]}
+    />
+  </.legend>
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
     <div class="flex flex-wrap gap-x-8 gap-y-4">
