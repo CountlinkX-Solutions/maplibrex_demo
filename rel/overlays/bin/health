@@ -1,0 +1,10 @@
+#!/bin/bash
+# The image's health check: succeeds when the demo answers GET /healthz with
+# 200 on its own port, PORT, inside the container. Bash's /dev/tcp does the
+# request, so the image needs no HTTP client.
+set -eu
+
+exec 3<>"/dev/tcp/127.0.0.1/${PORT:-4000}"
+printf 'GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+IFS= read -r -t 5 status <&3
+[[ "$status" == "HTTP/1.1 200"* ]]

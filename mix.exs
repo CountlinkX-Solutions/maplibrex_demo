@@ -9,8 +9,16 @@ defmodule MaplibrexDemo.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
-      deps: deps()
+      deps: deps(),
+      releases: releases()
     ]
+  end
+
+  # The release the Dockerfile builds. A release strips the documentation
+  # chunk from every module by default; the catalogue reads MaplibreX's at
+  # run time (MaplibrexDemoWeb.LibraryDocs), so it is kept.
+  defp releases do
+    [maplibrex_demo: [strip_beams: [keep: ["Docs"]]]]
   end
 
   # Configuration for the OTP application.
