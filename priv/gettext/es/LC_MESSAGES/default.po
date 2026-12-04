@@ -546,7 +546,7 @@ msgstr "Ver sus atributos"
 
 #: lib/maplibrex_demo_web/examples/attribution_control_example.html.heex:40
 #: lib/maplibrex_demo_web/examples/background_layer_example.html.heex:45
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:44
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:45
 #: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:33
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:31
@@ -1089,11 +1089,6 @@ msgstr "Reproducir"
 msgid "Sample data: radar images from the MapLibre GL JS documentation, placed where its examples place them. They are not current weather."
 msgstr "Datos de ejemplo: imágenes de radar de la documentación de MapLibre GL JS, colocadas donde las colocan sus ejemplos. No son el tiempo actual."
 
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:67
-#, elixir-autogen, elixir-format
-msgid "A point per country, from MapLibre's demo tiles. Click one."
-msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz clic en uno."
-
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Amsterdam's water from OpenStreetMap, in OpenFreeMap's tiles. Click the water."
@@ -1606,3 +1601,13 @@ msgstr "Las furgonetas son marcadores. Los camiones son los puntos de una capa, 
 #, elixir-autogen, elixir-format
 msgid "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one. With a hit_width, a click beside a road reaches it too: the pointer shows where."
 msgstr "Carreteras principales de OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en una. Con un hit_width, un clic junto a una carretera también la alcanza: el puntero muestra dónde."
+
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "A point per country, from MapLibre's demo tiles. Click one to select it: its feature state rings it. The point under the pointer is lit."
+msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz clic en uno para seleccionarlo: su estado de entidad (feature state) lo rodea con un anillo. El punto bajo el puntero se ilumina."
+
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "Clear the selection"
+msgstr "Quitar la selección"

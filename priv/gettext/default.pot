@@ -552,7 +552,7 @@ msgstr ""
 
 #: lib/maplibrex_demo_web/examples/attribution_control_example.html.heex:40
 #: lib/maplibrex_demo_web/examples/background_layer_example.html.heex:45
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:44
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:45
 #: lib/maplibrex_demo_web/examples/fill_extrusion_layer_example.html.heex:33
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:31
@@ -1095,11 +1095,6 @@ msgstr ""
 msgid "Sample data: radar images from the MapLibre GL JS documentation, placed where its examples place them. They are not current weather."
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:67
-#, elixir-autogen, elixir-format
-msgid "A point per country, from MapLibre's demo tiles. Click one."
-msgstr ""
-
 #: lib/maplibrex_demo_web/examples/fill_layer_example.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Amsterdam's water from OpenStreetMap, in OpenFreeMap's tiles. Click the water."
@@ -1611,4 +1606,14 @@ msgstr ""
 #: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one. With a hit_width, a click beside a road reaches it too: the pointer shows where."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "A point per country, from MapLibre's demo tiles. Click one to select it: its feature state rings it. The point under the pointer is lit."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/circle_layer_example.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "Clear the selection"
 msgstr ""
