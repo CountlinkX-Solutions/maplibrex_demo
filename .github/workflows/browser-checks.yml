@@ -171,26 +171,42 @@ jobs:
 
       - run: mix compile
 
-      # --with-deps runs apt-get update and apt-get install as root. When the
-      # runner's Ubuntu mirror does not answer, apt has hung there, printing
-      # nothing, until the job's 30 minutes ran out; the step takes about
-      # 16 s otherwise. So each try gets 5 minutes, and there are two.
+      # The browser alone, from the cache or Playwright's download, without
+      # apt: the runner's Ubuntu mirror has stalled apt-get update and served
+      # packages at 50 KB/s. The runner image has the libraries the browser
+      # needs; --with-deps only added fonts the checks do not use. Playwright
+      # checks those libraries when it launches the browser, so apt runs only
+      # when that fails: two tries of 5 minutes, and what the first started
+      # as root through sudo outlives timeout and keeps dpkg's lock, so it is
+      # stopped, and dpkg's work finished, before the second.
       - name: Install the browser checks
         working-directory: demo/test/browser
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: |
           npm ci --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+          if node -e 'require("playwright-core").chromium.launch().then(b => b.close())'; then
+            exit 0
+          fi
           for try in 1 2; do
-            if timeout --kill-after=30s 5m npx playwright-core install --with-deps chromium-headless-shell; then
+            if timeout --kill-after=30s 5m npx playwright-core install-deps chromium-headless-shell; then
               exit 0
             fi
-            echo "::warning::installing the browser and its system libraries failed or took over 5 minutes (try $try of 2)"
+            echo "::warning::installing the browser's system libraries failed or took over 5 minutes (try $try of 2)"
+            sudo pkill -x 'apt-get|dpkg' || true
+            for _ in $(seq 20); do pgrep -x 'apt-get|dpkg' > /dev/null || break; sleep 1; done
+            sudo pkill -KILL -x 'apt-get|dpkg' || true
+            sudo pkill -KILL -f '^/usr/lib/apt/methods/' || true
+            for _ in $(seq 10); do pgrep -x 'apt-get|dpkg' > /dev/null || break; sleep 1; done
+            sudo dpkg --configure -a
           done
           exit 1
 
       # The checks run against the development server, as they do locally;
-      # its live reload needs inotify-tools to start.
+      # its live reload needs inotify-tools to start. A small download, but
+      # through the same mirror.
       - name: Install inotify-tools
+        timeout-minutes: 5
         run: sudo apt-get install -y --no-install-recommends inotify-tools
 
       - name: Run ${{ matrix.check }}
