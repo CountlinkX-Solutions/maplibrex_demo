@@ -4,7 +4,7 @@
 // by the component whose layer it is (#11), and <.flow_layer> moves
 // particles along a real field and reports the flow at a clicked point (#86).
 //   node test/browser/checks/release-0-4-0.mjs [events] [sky] [deckgl] [flow]
-import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish} from "../support/harness.mjs"
+import {base, outDir, launchBrowser, step, wait, waitForMap, expect, json, runChecks, finish, undigested} from "../support/harness.mjs"
 
 const browser = await launchBrowser()
 
@@ -368,7 +368,7 @@ checks.flow = async () => {
   const layer = () => page.evaluate(id => {
     const l = window.__liveHook(id)._maplibrex_flow_layer
     return {shown: l.shown ? l.shown.url : null, loading: l.loading || null}
-  }, FLOW)
+  }, FLOW).then(l => ({...l, shown: undigested(l.shown)}))
   const field = () => config(page, FLOW).then(c => ({url: c.field, bounds: c.bounds, uRange: c.uRange, vRange: c.vRange}))
   const differ = (boxes = []) => mapEval(page, FLOW_MAP, "return window.__differ(map, arg)", boxes)
   const opacity = async value => {
