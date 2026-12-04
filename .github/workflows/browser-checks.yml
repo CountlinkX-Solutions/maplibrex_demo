@@ -171,11 +171,22 @@ jobs:
 
       - run: mix compile
 
+      # --with-deps runs apt-get update and apt-get install as root. When the
+      # runner's Ubuntu mirror does not answer, apt has hung there, printing
+      # nothing, until the job's 30 minutes ran out; the step takes about
+      # 16 s otherwise. So each try gets 5 minutes, and there are two.
       - name: Install the browser checks
         working-directory: demo/test/browser
+        timeout-minutes: 12
         run: |
           npm ci --no-audit --no-fund
-          npx playwright-core install --with-deps chromium-headless-shell
+          for try in 1 2; do
+            if timeout --kill-after=30s 5m npx playwright-core install --with-deps chromium-headless-shell; then
+              exit 0
+            fi
+            echo "::warning::installing the browser and its system libraries failed or took over 5 minutes (try $try of 2)"
+          done
+          exit 1
 
       # The checks run against the development server, as they do locally;
       # its live reload needs inotify-tools to start.
