@@ -1552,12 +1552,12 @@ msgstr "Dejar de seguir"
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr "Elige una herramienta en la esquina superior izquierda del mapa. Un polígono lleva un clic por vértice y se cierra en el primero; un rectángulo o un círculo lleva dos clics. Con select, arrastra una geocerca o sus vértices, o el punto medio de un lado de un polígono para añadir un vértice, y pulsa Supr para quitarla."
 
-#: lib/maplibrex_demo_web/catalogue.ex:647
+#: lib/maplibrex_demo_web/catalogue.ex:659
 #, elixir-autogen, elixir-format
 msgid "A `<.geojson_layer>` with `transition` no longer keeps the map from loading while its points move: `map:loaded` comes on time, a map's `curtain` no longer waits for its timeout, and the opening flight (`fly`) starts. Beginning the layer's pushes at `map:loaded`, as the library's fleet guide did in 0.6.2, is no longer needed. A layer of 1,000 moving points advances less often than before, and the moving layers of one map advance together, at the pace of the slowest."
 msgstr "Un `<.geojson_layer>` con `transition` ya no impide que el mapa cargue mientras se mueven sus puntos: `map:loaded` llega a tiempo, el `curtain` de un mapa ya no espera a su tiempo límite y el vuelo inicial (`fly`) empieza. Ya no hace falta empezar los envíos de la capa en `map:loaded`, como hacía la guía de flotas de la librería en 0.6.2. Una capa de 1000 puntos en movimiento avanza menos veces que antes, y las capas en movimiento de un mapa avanzan juntas, al ritmo de la más lenta."
 
-#: lib/maplibrex_demo_web/catalogue.ex:654
+#: lib/maplibrex_demo_web/catalogue.ex:666
 #, elixir-autogen, elixir-format
 msgid "A `<.trail>` no longer keeps the map from loading while the marker or the points it follows move. It gives MapLibre its line together with the map's moving layers and other trails, at their pace, and the line still ends where the marker or the point stops. A layer with a trail advances as often as its trail can be written."
 msgstr "Un `<.trail>` ya no impide que el mapa cargue mientras se mueven el marcador o los puntos que sigue. Da a MapLibre su línea junto con las capas en movimiento y los demás rastros del mapa, a su ritmo, y la línea sigue terminando donde se detiene el marcador o el punto. Una capa con rastro avanza tantas veces como se puede escribir su rastro."
@@ -1611,3 +1611,48 @@ msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz cli
 #, elixir-autogen, elixir-format
 msgid "Clear the selection"
 msgstr "Quitar la selección"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "Alert on the selected zone"
+msgstr "Alerta en la zona seleccionada"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:91
+#, elixir-autogen, elixir-format
+msgid "Clear"
+msgstr "Quitar"
+
+#: lib/maplibrex_demo_web/catalogue.ex:594
+#, elixir-autogen, elixir-format
+msgid "Delivery zones"
+msgstr "Zonas de reparto"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:103
+#, elixir-autogen, elixir-format
+msgid "Each zone is drawn by its outline. Its fill draws nothing, yet answers a click anywhere inside the zone; the outline also lights the zone from a few pixels outside it, where a click selects nothing. Point at a zone or at its row: both light up. Touch screens have no hover."
+msgstr "Cada zona se dibuja por su contorno. Su relleno no dibuja nada, pero responde a un clic en cualquier punto de la zona; el contorno también ilumina la zona desde unos píxeles fuera de ella, donde un clic no selecciona nada. Señala una zona o su fila: las dos se iluminan. Las pantallas táctiles no tienen hover."
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Raise"
+msgstr "Activar"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:98
+#, elixir-autogen, elixir-format
+msgid "Sample data: six made-up delivery zones around Valencia, drawn for this scenario."
+msgstr "Datos de ejemplo: seis zonas de reparto inventadas alrededor de Valencia, dibujadas para este escenario."
+
+#: lib/maplibrex_demo_web/catalogue.ex:596
+#, elixir-autogen, elixir-format
+msgid "Sample delivery zones drawn by their outline, picked from a list beside the map or with a click inside them, lit under the pointer and from the list, with alerts raised from the server."
+msgstr "Zonas de reparto de ejemplo dibujadas por su contorno, que se eligen en una lista junto al mapa o con un clic dentro de ellas, se iluminan bajo el puntero y desde la lista, con alertas activadas desde el servidor."
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Zones"
+msgstr "Zonas"
+
+#: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "alert"
+msgstr "alerta"

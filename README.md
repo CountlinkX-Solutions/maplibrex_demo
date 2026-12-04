@@ -69,7 +69,7 @@ its own, which only the `draw` example loads.
 | `/components` | Every component by family, with its status |
 | `/components/:name` | One component: Preview, HEEx (`?tab=heex`), Events (`?tab=events`) and Attributes (`?tab=attributes`) |
 | `/scenarios` | The scenarios |
-| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl`, `fleet` |
+| `/scenarios/:id` | One scenario above its source: `terrain_3d`, `heatmap`, `buildings`, `flow`, `deckgl`, `fleet`, `zones` |
 | `/roadmap` | Every limited or planned component with its issues, and what MaplibreX 0.6.3 fixes |
 
 The pages of earlier versions of the demo (`/map`, `/markers`, `/terrain`,

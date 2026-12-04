@@ -1,0 +1,111 @@
+<div id="zones-scenario">
+  <.example_frame error={@map_error} error_id="scenario-zones-map-error" tall>
+    <.map
+      id="scenario-zones-map"
+      center={centre()}
+      zoom={12.8}
+      style={basemap(@theme)}
+      events={["map:error"]}
+      class="h-full w-full"
+    />
+  </.example_frame>
+
+  <.navigation_control id="scenario-zones-navigation" map_id="scenario-zones-map" />
+
+  <%!-- The zones' areas: a fill that draws nothing at rest, yet answers a
+        click anywhere inside a zone. Each zone's id is its code
+        (promote_id); feature_state gives the selected one selected: true,
+        and hover gives the one under the pointer hover: true. --%>
+  <.geojson_layer
+    id="scenario-zones-areas"
+    map_id="scenario-zones-map"
+    type="fill"
+    data={@zones}
+    promote_id="code"
+    feature_state={selection(@selected)}
+    hover
+    events={["layer:feature_clicked"]}
+    cursor="pointer"
+    paint={area_paint()}
+  />
+
+  <%!-- The outlines: a line layer over the areas' source, which reads the
+        state set on it. hover lights a zone within 8 px of its outline too
+        (hit_width), where a click, outside the fill, selects nothing. --%>
+  <.line_layer
+    id="scenario-zones-outlines"
+    map_id="scenario-zones-map"
+    source_id="scenario-zones-areas-source"
+    hover
+    hit_width={8}
+    layout={%{"line-join" => "round"}}
+    paint={outline_paint()}
+  />
+
+  <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
+    <%!-- The list: a row selects its zone; HoverRow lights the zone as the
+          pointer enters the row (GeoJSONLayer.hover/2) and takes it off as
+          it leaves (unhover/1); HoveredRows lights the row of the zone under
+          the pointer, from maplibrex:feature_hovered. --%>
+    <div
+      id="scenario-zones-list"
+      phx-hook="HoveredRows"
+      data-layers="scenario-zones-areas scenario-zones-outlines"
+    >
+      <.example_group id="scenario-zones-rows" label={gettext("Zones")}>
+        <.example_button
+          :for={%{"properties" => %{"code" => code}} <- @zones["features"]}
+          id={"scenario-zones-row-#{code}"}
+          code
+          pressed={@selected == code}
+          phx-click="select"
+          phx-value-code={code}
+          phx-hook="HoverRow"
+          data-feature-id={code}
+          data-hover={GeoJSONLayer.hover("scenario-zones-areas", code)}
+          data-unhover={GeoJSONLayer.unhover("scenario-zones-areas")}
+        >
+          {code}
+          <span :if={code in @alerts} data-alert class="inline-flex text-danger">
+            <.icon name="hero-exclamation-triangle-micro" class="size-4" />
+            <span class="sr-only">{gettext("alert")}</span>
+          </span>
+        </.example_button>
+      </.example_group>
+    </div>
+
+    <%!-- An alert on the selected zone: pushed as layer:set_feature_state. --%>
+    <.example_group id="scenario-zones-alerts" label={gettext("Alert on the selected zone")}>
+      <.example_button
+        id="scenario-zones-raise"
+        phx-click="raise_alert"
+        disabled={!@selected or @selected in @alerts}
+      >
+        {gettext("Raise")}
+      </.example_button>
+      <.example_button
+        id="scenario-zones-clear"
+        phx-click="clear_alert"
+        disabled={@selected not in @alerts}
+      >
+        {gettext("Clear")}
+      </.example_button>
+    </.example_group>
+  </div>
+
+  <div class="space-y-2 px-4 pb-4">
+    <.example_note id="scenario-zones-sample-data">
+      {gettext(
+        "Sample data: six made-up delivery zones around Valencia, drawn for this scenario."
+      )}
+    </.example_note>
+    <.example_note id="scenario-zones-how" icon="hero-information-circle-micro">
+      {gettext(
+        "Each zone is drawn by its outline. Its fill draws nothing, yet answers a click anywhere inside the zone; the outline also lights the zone from a few pixels outside it, where a click selects nothing. Point at a zone or at its row: both light up. Touch screens have no hover."
+      )}
+    </.example_note>
+  </div>
+
+  <%!-- feature_state follows selected; the pushes follow alerts. --%>
+  <.example_readout values={[selected: @selected || "—", alerts: alerts_label(@alerts)]} />
+</div>

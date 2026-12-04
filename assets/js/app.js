@@ -13,6 +13,7 @@ import {DrawHooks} from "maplibrex/draw"
 import {initTheme, effectiveTheme, ExampleTheme} from "./theme"
 import {initShell} from "./shell"
 import {PageRail} from "./page_rail"
+import {HoverRow, HoveredRows} from "./hover_rows"
 
 // maplibre-gl 6 starts its worker from maplibre-gl-worker.mjs, which
 // `mix maplibrex.copy_worker` copies next to app.js. Left to itself, MapLibre
@@ -27,7 +28,7 @@ let liveSocket = new LiveSocket("/live", Socket, {
   // A function, so every LiveView that joins, an example included, gets the
   // theme in effect at that moment: its basemap starts in the right theme.
   params: () => ({_csrf_token: csrfToken, theme: effectiveTheme()}),
-  hooks: {...MapHooks, ...DrawHooks, PageRail, ExampleTheme}
+  hooks: {...MapHooks, ...DrawHooks, PageRail, ExampleTheme, HoverRow, HoveredRows}
 })
 
 // Show progress bar on live navigation and form submits, in the accent colour.
