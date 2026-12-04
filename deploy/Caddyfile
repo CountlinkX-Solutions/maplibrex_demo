@@ -1,0 +1,33 @@
+# Caddy in front of the demo (compose.yaml): HTTPS for PHX_HOST, with a
+# certificate from Let's Encrypt that Caddy gets and renews by itself, plain
+# HTTP redirected to HTTPS, and every request passed on to the demo, LiveView's
+# WebSocket included. PHX_HOST comes from the .env file.
+#
+# No Content-Security-Policy is added: see "Deploying the demo" in the README.
+
+{$PHX_HOST} {
+	# zstd or gzip, as the browser takes them. What the demo already sends
+	# compressed, the digested assets, is passed on as it is.
+	encode zstd gzip
+
+	header {
+		# HSTS comes from the demo (force_ssl in config/prod.exs), and so do
+		# X-Frame-Options and the rest of Phoenix's headers on its pages.
+		# These cover the static files too.
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy strict-origin-when-cross-origin
+		-Server
+		defer
+	}
+
+	# esbuild names the chunks app.js imports after their content
+	# (--chunk-names in config/config.exs), and the demo serves them without a
+	# digest: a chunk that changes gets a new name, so a browser can keep one
+	# for a year instead of asking again on every page.
+	@chunks path /assets/js/chunks/*
+	header @chunks Cache-Control "public, max-age=31536000, immutable" {
+		defer
+	}
+
+	reverse_proxy demo:4000
+}

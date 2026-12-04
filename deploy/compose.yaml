@@ -1,0 +1,71 @@
+# The demo on a server: the release, and Caddy in front of it, which gets
+# and renews the HTTPS certificate for PHX_HOST by itself and passes every
+# request on to the demo, LiveView's WebSocket included.
+#
+#   cp .env.example .env              # then fill it in
+#   docker compose pull && docker compose up -d
+#
+# See "Deploying the demo" in the README.
+
+name: maplibrex-demo
+
+# Docker's default log driver keeps every line forever: each container keeps
+# five files of 10 MB at most.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  demo:
+    # Built and published by .github/workflows/image.yml. DEMO_TAG pins a
+    # build, sha-<commit>; latest is the last one from main.
+    image: ghcr.io/countlinkx-solutions/maplibrex_demo:${DEMO_TAG:-latest}
+    restart: unless-stopped
+    # An init process reaps the processes the VM starts and leaves.
+    init: true
+    # SECRET_KEY_BASE and PHX_HOST (see .env.example).
+    env_file: .env
+    # No published port: only Caddy, on this Compose network, reaches the
+    # demo, on its port 4000.
+    expose:
+      - "4000"
+    # About 90 MB at rest and well under 1 MB per open tab (README), so 1 GB
+    # leaves room for some thousands of visitors at once. Over it the
+    # container is restarted, not the server's other services starved.
+    mem_limit: 1g
+    memswap_limit: 1g
+    healthcheck:
+      test: ["CMD", "/app/bin/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
+
+  caddy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      # The site address of the Caddyfile.
+      PHX_HOST: ${PHX_HOST:?set PHX_HOST in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # The certificates and the ACME account: kept across restarts and new
+      # images, so Caddy does not ask Let's Encrypt for them again.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      demo:
+        condition: service_healthy
+    mem_limit: 256m
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
