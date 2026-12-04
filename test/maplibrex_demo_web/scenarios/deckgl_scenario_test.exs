@@ -146,4 +146,19 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenarioTest do
     assert has_element?(view, ~s(#scenario-deckgl-map-error[role="alert"]), "map.transform")
     assert has_element?(view, "#assign-status", "error")
   end
+
+  # The demo is public: a layer the scenario does not have, reported by a
+  # page that is not the demo's, is not kept.
+  test "deckgl:layer_loaded of a layer the scenario does not have is ignored", %{conn: conn} do
+    view = mount_scenario(conn)
+
+    for n <- 1..20,
+        do: render_hook(view, "deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-x#{n}"})
+
+    render_hook(view, "deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-arcs"})
+
+    assert has_element?(view, "#assign-status", "loaded")
+    assert %{socket: %{assigns: %{loaded: loaded}}} = :sys.get_state(view.pid)
+    assert loaded == MapSet.new(["arcs"])
+  end
 end

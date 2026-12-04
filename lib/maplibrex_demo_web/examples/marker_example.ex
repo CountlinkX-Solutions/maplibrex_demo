@@ -40,6 +40,9 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   @transitions 0..3000
   @max_distances [nil, 1000]
 
+  # The most markers the buttons add: each one is kept in the LiveView.
+  @max_pins 50
+
   @impl true
   def mount(_params, _session, socket) do
     socket =
@@ -119,12 +122,15 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   # Markers added and removed from the server: each one is an element in the
   # template, so adding or removing one is a change to a list.
 
-  def handle_event("add_pin", _params, socket) do
-    id = "example-marker-pin-#{length(socket.assigns.pins) + 1}"
+  def handle_event("add_pin", _params, %{assigns: %{pins: pins}} = socket)
+      when length(pins) < @max_pins do
+    id = "example-marker-pin-#{length(pins) + 1}"
     pin = %{id: id, lng_lat: socket.assigns.view_center}
 
     {:noreply, update(socket, :pins, &(&1 ++ [pin]))}
   end
+
+  def handle_event("add_pin", _params, socket), do: {:noreply, socket}
 
   def handle_event("remove_pin", _params, socket) do
     {:noreply, update(socket, :pins, &Enum.drop(&1, -1))}
@@ -164,6 +170,7 @@ defmodule MaplibrexDemoWeb.Examples.MarkerExample do
   defp colors, do: @colors
 
   defp max_distances, do: @max_distances
+  defp max_pins, do: @max_pins
 
   defp shown_metres(nil), do: "nil"
   defp shown_metres(metres), do: Integer.to_string(metres)

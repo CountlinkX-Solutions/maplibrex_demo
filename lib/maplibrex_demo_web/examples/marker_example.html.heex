@@ -150,7 +150,11 @@
 
       <%!-- Markers added and removed by the server, at the map's centre. --%>
       <.example_group id="example-marker-list" label={gettext("Add and remove markers")}>
-        <.example_button id="example-marker-add" phx-click="add_pin">
+        <.example_button
+          id="example-marker-add"
+          phx-click="add_pin"
+          disabled={length(@pins) >= max_pins()}
+        >
           {gettext("Add at the centre")}
         </.example_button>
         <.example_button id="example-marker-remove" phx-click="remove_pin" disabled={@pins == []}>

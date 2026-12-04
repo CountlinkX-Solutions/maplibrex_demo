@@ -102,7 +102,9 @@ defmodule MaplibrexDemoWeb.Scenarios.DeckglScenario do
   # without @deck.gl/maplibre installed).
 
   def handle_event("deckgl:layer_loaded", %{"layerId" => "scenario-deckgl-" <> layer}, socket) do
-    {:noreply, update(socket, :loaded, &MapSet.put(&1, layer))}
+    if List.keymember?(@layers, layer, 0),
+      do: {:noreply, update(socket, :loaded, &MapSet.put(&1, layer))},
+      else: {:noreply, socket}
   end
 
   def handle_event("deckgl:click", %{"object" => object} = payload, socket) do

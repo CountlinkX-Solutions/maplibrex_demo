@@ -11,8 +11,24 @@ defmodule MaplibrexDemoWeb.Endpoint do
     same_site: "Lax"
   ]
 
+  # Every visitor holds a WebSocket open. Its limits, measured against the
+  # release (see "Deploying the demo" in the README):
+  #
+  #   * max_frame_size: the largest message a page may send. Of the 1,976
+  #     messages the browser checks sent, all but three were under 8 KB, and
+  #     the largest, 62 KB, a road clicked with its geometry
+  #     (layer:feature_clicked). Without the option WebSockAdapter accepts
+  #     10 MB.
+  #   * fullsweep_after: 0, a full garbage collection every time for the
+  #     connection process. It copies each reply into its heap to encode it,
+  #     the first one the whole page, and a generational collection kept
+  #     that garbage: about 670 KB per open tab, down to under 60 KB.
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
+    websocket: [
+      connect_info: [session: @session_options],
+      max_frame_size: 256 * 1024,
+      fullsweep_after: 0
+    ],
     longpoll: [connect_info: [session: @session_options]]
 
   # GET /healthz, for the container's health check: before the request log

@@ -338,4 +338,26 @@ defmodule MaplibrexDemoWeb.Examples.DrawExampleTest do
 
     assert has_element?(view, ~s(#example-draw-map-error[role="alert"]), "Failed to fetch")
   end
+
+  # The demo is public: the geofences a visitor draws are kept in the
+  # LiveView, so there is a cap. The two given ones count.
+  test "stores at most 50 geofences", %{conn: conn} do
+    view = mount_example(conn)
+
+    for n <- 1..48 do
+      render_hook(view, "draw:created", %{
+        "draw_id" => "example-draw",
+        "feature" => drawn("d#{n}")
+      })
+    end
+
+    assert length(features(view)) == 50
+    assert has_element?(view, "#example-draw-fence-50")
+
+    render_hook(view, "draw:created", %{"draw_id" => "example-draw", "feature" => drawn("d49")})
+
+    assert length(features(view)) == 50
+    refute has_element?(view, "#example-draw-fence-51")
+    assert has_element?(view, "#assign-geofences", "50")
+  end
 end
