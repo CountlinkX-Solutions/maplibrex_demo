@@ -146,6 +146,12 @@ has landed and pushed its `map:moved`. Record a page's events from before
 `goto`, count them from the page's start, and wait for the one the step
 asserts.
 
+A step that tells a flight from a jump cannot count frames either: a CI
+runner can draw two frames in a three-second flight. MapLibre times a camera
+animation by the clock, however few frames it draws, while a jump starts and
+ends in the same task: check how long the movement lasts, and that the
+frames drawn during it, however few, are on the way (see `globe.mjs`).
+
 ## In CI
 
 `.github/workflows/browser-checks.yml` runs one job per check: it builds the
