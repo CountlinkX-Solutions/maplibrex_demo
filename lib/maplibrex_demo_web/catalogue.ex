@@ -366,7 +366,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         example: MaplibrexDemoWeb.Examples.DrawExample,
         summary:
           gettext(
-            "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
+            "Lets the user draw and edit shapes on the map, such as geofences, from a toolbar of its own or the application's buttons, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
           ),
         status: :stable
       },

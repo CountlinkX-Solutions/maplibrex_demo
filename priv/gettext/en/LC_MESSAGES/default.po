@@ -1425,27 +1425,22 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:368
-#, elixir-autogen, elixir-format
-msgid "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
-msgstr ""
-
-#: lib/maplibrex_demo_web/examples/draw_example.ex:132
+#: lib/maplibrex_demo_web/examples/draw_example.ex:228
 #, elixir-autogen, elixir-format
 msgid "Draw a circle"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:130
+#: lib/maplibrex_demo_web/examples/draw_example.ex:226
 #, elixir-autogen, elixir-format
 msgid "Draw a polygon"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:131
+#: lib/maplibrex_demo_web/examples/draw_example.ex:227
 #, elixir-autogen, elixir-format
 msgid "Draw a rectangle"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:133
+#: lib/maplibrex_demo_web/examples/draw_example.ex:229
 #, elixir-autogen, elixir-format
 msgid "Select, move, reshape and delete geofences"
 msgstr ""
@@ -1555,7 +1550,7 @@ msgstr ""
 msgid "Stop following"
 msgstr ""
 
-#: lib/maplibrex_demo_web/examples/draw_example.html.heex:77
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:177
 #, elixir-autogen, elixir-format
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr ""
@@ -1723,4 +1718,69 @@ msgstr ""
 #: lib/maplibrex_demo_web/catalogue.ex:679
 #, elixir-autogen, elixir-format
 msgid "`hover` lights the feature under the pointer in the browser, with nothing pushed: it has the feature state `hover`. The layer's element dispatches `maplibrex:feature_hovered`, so a row beside the map can light up with it, and `hover/2` and `unhover/1` light a feature from outside the map."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:139
+#, elixir-autogen, elixir-format
+msgid "A %{mode} under way. Finish it on the map, or press Escape to give it up."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:223
+#, elixir-autogen, elixir-format
+msgid "Give up the shape being drawn"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:197
+#, elixir-autogen, elixir-format
+msgid "Its toolbar"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:134
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:116
+#, elixir-autogen, elixir-format
+msgid "New geofence"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:119
+#, elixir-autogen, elixir-format
+msgid "Start a shape on the map, and a form for its name opens here."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:198
+#, elixir-autogen, elixir-format
+msgid "The LiveView, asked by its toolbar"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:199
+#, elixir-autogen, elixir-format
+msgid "The LiveView, from the page's buttons"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:215
+#, elixir-autogen, elixir-format
+msgid "The drawing has no toolbar: the page's own buttons set mode, as before MaplibreX had one."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "The mode is set by"
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:209
+#, elixir-autogen, elixir-format
+msgid "With mode given, a button of the toolbar asks for its mode with draw:mode_changed, and the LiveView sets it."
+msgstr ""
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:203
+#, elixir-autogen, elixir-format
+msgid "With no mode given, the drawing's toolbar sets it in the browser, and tells the LiveView with draw:mode_changed."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:368
+#, elixir-autogen, elixir-format
+msgid "Lets the user draw and edit shapes on the map, such as geofences, from a toolbar of its own or the application's buttons, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
 msgstr ""
