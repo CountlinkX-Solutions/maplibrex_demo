@@ -223,13 +223,107 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
       refute has_element?(view, "[data-followed]")
     end
 
-    test "a click on anything but a van follows nothing", %{conn: conn} do
+    test "a click on anything but a vehicle follows nothing", %{conn: conn} do
       view = mount_scenario(conn)
 
       render_hook(view, "marker:clicked", %{"markerId" => "elsewhere", "lngLat" => [0, 0]})
-      render_click(view, "follow", %{"van" => "TRK-1"})
+      render_click(view, "follow", %{"vehicle" => "TRK-9"})
+
+      render_hook(view, "layer:feature_clicked", %{
+        "layer_id" => "elsewhere",
+        "feature" => %{"properties" => %{"vehicle_id" => "TRK-1"}}
+      })
 
       refute Map.has_key?(config(view, @map), "follow")
+    end
+  end
+
+  # MaplibreX 0.7.0: `follow` takes a feature of a <.geojson_layer> too,
+  # as {layer_id, feature_id} (#172), and map:follow_ended then names the
+  # layer and the feature. The truck followed is marked with feature state
+  # (#170), and the small icons answer the pointer a little around them (#173).
+  describe "following a truck" do
+    defp click_truck(view, id) do
+      render_hook(view, "layer:feature_clicked", %{
+        "layer_id" => @trucks,
+        "feature" => %{"id" => id, "properties" => %{"vehicle_id" => id, "heading" => 90}},
+        "lngLat" => [-0.36, 39.48],
+        "point" => [10, 20]
+      })
+    end
+
+    test "the trucks' layer reports a click on a truck, with a pointer and a wider target", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      assert %{"events" => ["layer:feature_clicked"], "cursor" => "pointer", "hitWidth" => 10} =
+               config(view, @trucks)
+    end
+
+    test "a click on a truck follows it, by the layer's id and the truck's vehicle_id", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      click_truck(view, "TRK-2")
+
+      assert config(view, @map)["follow"] == %{"layerId" => @trucks, "featureId" => "TRK-2"}
+      assert has_element?(view, ~s(#scenario-fleet-following[data-following="true"]), "TRK-2")
+      assert has_element?(view, ~s(#scenario-fleet-follow-TRK-2[aria-pressed="true"]))
+      assert has_element?(view, "#assign-followed", ~s({"#{@trucks}", "TRK-2"}))
+    end
+
+    test "a button follows a truck, and another a van, as markers and features take turns", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      view |> element("#scenario-fleet-follow-TRK-5") |> render_click()
+      assert config(view, @map)["follow"] == %{"layerId" => @trucks, "featureId" => "TRK-5"}
+
+      view |> element("#scenario-fleet-follow-VAN-1") |> render_click()
+      assert config(view, @map)["follow"] == van("VAN-1")
+
+      view |> element("#scenario-fleet-stop") |> render_click()
+      refute Map.has_key?(config(view, @map), "follow")
+    end
+
+    test "the truck followed has the feature state followed, which its halo reads", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+      assert attribute(view, @trucks, "data-feature-state") == %{}
+
+      followed? = ["boolean", ["feature-state", "followed"], false]
+      paint = config(view, @trucks)["layer"]["paint"]
+      assert ["case", ^followed?, "#7c5cd6", _halo] = paint["icon-halo-color"]
+      assert ["case", ^followed?, 3, 1.5] = paint["icon-halo-width"]
+
+      click_truck(view, "TRK-4")
+      assert attribute(view, @trucks, "data-feature-state") == %{"TRK-4" => %{"followed" => true}}
+
+      view |> element("#scenario-fleet-follow-VAN-2") |> render_click()
+      assert attribute(view, @trucks, "data-feature-state") == %{}
+    end
+
+    test "map:follow_ended for a truck clears following and says the user took the map", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+      view |> element("#scenario-fleet-follow-TRK-1") |> render_click()
+
+      render_hook(view, "map:follow_ended", %{
+        "mapId" => @map,
+        "layerId" => @trucks,
+        "featureId" => "TRK-1",
+        "reason" => "user"
+      })
+
+      refute Map.has_key?(config(view, @map), "follow")
+      assert attribute(view, @trucks, "data-feature-state") == %{}
+      assert has_element?(view, ~s(#scenario-fleet-following[data-following="false"]))
+      assert has_element?(view, "#assign-follow_ended", "user")
     end
   end
 

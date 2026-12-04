@@ -5,12 +5,15 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
   a sample fleet that stands in for a real one's reports.
 
   The vans are markers: each moves and turns to its new position over the
-  interval (`transition`), leaves a trail, and a click on it makes the map
-  follow it (`follow`) until the user drags the map (`map:follow_ended`).
-  The trucks are the points of one symbol layer, assigned once, at mount:
-  each report pushes their new positions alone (`layer:update_data`), and
-  the layer moves them and turns their icons over the interval too, with
-  one trail for all of them.
+  interval (`transition`) and leaves a trail. The trucks are the points of
+  one symbol layer, assigned once, at mount: each report pushes their new
+  positions alone (`layer:update_data`), and the layer moves them and turns
+  their icons over the interval too, with one trail for all of them.
+
+  A click on a vehicle makes the map follow it (`follow`) until the user
+  drags the map (`map:follow_ended`): a van by its marker's id, a truck by
+  the layer's id and the truck's own, `{layer_id, vehicle_id}`. The truck
+  followed is ringed through its feature state (`feature_state`).
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -84,14 +87,27 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
     end
   end
 
-  # A click on a van, or its button, follows it; dragging the map ends it.
+  # A click on a van or a truck, or its button, follows it; dragging the map
+  # ends it.
   def handle_event("marker:clicked", %{"markerId" => "scenario-fleet-" <> id}, socket) do
     {:noreply, follow(socket, id)}
   end
 
   def handle_event("marker:clicked", _params, socket), do: {:noreply, socket}
 
-  def handle_event("follow", %{"van" => id}, socket), do: {:noreply, follow(socket, id)}
+  # A click on a truck carries its feature, whose vehicle_id is its id in
+  # the layer (promote_id).
+  def handle_event(
+        "layer:feature_clicked",
+        %{"layer_id" => "scenario-fleet-trucks", "feature" => feature},
+        socket
+      ) do
+    {:noreply, follow(socket, feature["properties"]["vehicle_id"])}
+  end
+
+  def handle_event("layer:feature_clicked", _params, socket), do: {:noreply, socket}
+
+  def handle_event("follow", %{"vehicle" => id}, socket), do: {:noreply, follow(socket, id)}
 
   def handle_event("stop_following", _params, socket) do
     {:noreply, assign(socket, :followed, nil)}
@@ -143,10 +159,41 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
   end
 
   defp follow(socket, id) do
-    if Enum.any?(socket.assigns.vans, &(&1.id == id)),
+    if van?(id) or truck?(id),
       do: assign(socket, :followed, id),
       else: socket
   end
+
+  defp van?(id), do: Enum.any?(Fleet.vans(0), &(&1.id == id))
+  defp truck?(id), do: Enum.any?(Fleet.trucks(0), &(&1.id == id))
+
+  # What `follow` takes: the id of a van's marker, or, for a truck, the id
+  # of its layer and the truck's id in it.
+  defp follow_target(nil), do: nil
+
+  defp follow_target(id) do
+    if truck?(id), do: {"scenario-fleet-trucks", id}, else: "scenario-fleet-#{id}"
+  end
+
+  # The truck followed, as feature state: its halo reads `followed`. An
+  # empty map when no truck is followed, so the layer takes the state off.
+  defp followed_truck(id) do
+    if truck?(id), do: %{id => %{followed: true}}, else: %{}
+  end
+
+  # A truck's icon has a halo of the page's ground, and a purple one while
+  # the map follows it.
+  defp truck_paint(theme) do
+    followed? = ["boolean", ["feature-state", "followed"], false]
+
+    %{
+      "icon-color" => "#0f8b8d",
+      "icon-halo-color" => ["case", followed?, "#7c5cd6", halo(theme)],
+      "icon-halo-width" => ["case", followed?, 3, 1.5]
+    }
+  end
+
+  defp vehicle_ids, do: Enum.map(Fleet.vehicles(0), & &1.id)
 
   # Each truck is a feature whose `vehicle_id` the layer takes as its id
   # (promote_id), so that a push, a move and a trail all find it by that.
@@ -162,8 +209,10 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenario do
     }
   end
 
-  defp marker_id(nil), do: nil
-  defp marker_id(id), do: "scenario-fleet-#{id}"
+  # The readout shows `follow` as the map gets it.
+  defp shown(nil), do: "nil"
+  defp shown(marker_id) when is_binary(marker_id), do: marker_id
+  defp shown(feature), do: inspect(feature)
 
   defp intervals, do: @intervals
   defp max_move, do: @max_move

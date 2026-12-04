@@ -1,20 +1,20 @@
 <div id="fleet-scenario">
   <.example_frame error={@map_error} error_id="scenario-fleet-map-error" tall>
-    <%!-- follow: the id of the van the camera keeps at the centre as it
-          moves; zooming and turning the map keep following, dragging it
-          ends it, and the map pushes map:follow_ended. map:loaded starts
-          the reports. --%>
+    <%!-- follow: what the camera keeps at the centre as it moves: the id of
+          a van's marker, or a truck as {layer_id, feature_id}. Zooming and
+          turning the map keep following, dragging it ends it, and the map
+          pushes map:follow_ended. map:loaded starts the reports. --%>
     <.map
       id="scenario-fleet-map"
       center={Fleet.centre()}
       zoom={13.2}
       style={basemap(@theme)}
-      follow={marker_id(@followed)}
+      follow={follow_target(@followed)}
       events={["map:loaded", "map:follow_ended", "map:error"]}
       class="h-full w-full"
     />
 
-    <%!-- Whether the map follows a van, over the map. --%>
+    <%!-- Whether the map follows a vehicle, over the map. --%>
     <p
       id="scenario-fleet-following"
       data-following={to_string(@followed != nil)}
@@ -23,10 +23,12 @@
     >
       <%= if @followed do %>
         <.icon name="hero-viewfinder-circle-mini" class="size-4 shrink-0 text-accent-ink" />
-        <span>{gettext("Following %{van}. Drag the map to stop.", van: @followed)}</span>
+        <span>
+          {gettext("Following %{vehicle}. Drag the map to stop.", vehicle: @followed)}
+        </span>
       <% else %>
         <.icon name="hero-cursor-arrow-rays-mini" class="size-4 shrink-0 text-ink-subtle" />
-        <span class="text-ink-muted">{gettext("Click a van to follow it.")}</span>
+        <span class="text-ink-muted">{gettext("Click a van or a truck to follow it.")}</span>
       <% end %>
     </p>
   </.example_frame>
@@ -36,7 +38,10 @@
   <%!-- The trucks: one symbol layer, its data assigned once. Each report
         pushes their new positions (layer:update_data); every truck has an
         id, its vehicle_id, so the layer moves it there over the interval
-        and turns its heading, which icon-rotate reads, with it. --%>
+        and turns its heading, which icon-rotate reads, with it.
+        A click on a truck pushes layer:feature_clicked, within 10 px of its
+        small icon (hit_width), and the map follows it. The truck followed
+        has the feature state followed, which its halo reads. --%>
   <.image
     id="scenario-fleet-truck"
     map_id="scenario-fleet-map"
@@ -64,9 +69,11 @@
         "icon-allow-overlap" => true
       }
     }
-    paint={
-      %{"icon-color" => "#0f8b8d", "icon-halo-color" => halo(@theme), "icon-halo-width" => 1.5}
-    }
+    paint={truck_paint(@theme)}
+    feature_state={followed_truck(@followed)}
+    events={["layer:feature_clicked"]}
+    cursor="pointer"
+    hit_width={10}
   />
 
   <%!-- One trail for every truck of the layer, under the icons. --%>
@@ -171,16 +178,16 @@
       </.example_group>
     </div>
 
-    <.example_group id="scenario-fleet-follow" label={gettext("Follow a van")}>
+    <.example_group id="scenario-fleet-follow" label={gettext("Follow a vehicle")}>
       <.example_button
-        :for={van <- @vans}
-        id={"scenario-fleet-follow-#{van.id}"}
+        :for={id <- vehicle_ids()}
+        id={"scenario-fleet-follow-#{id}"}
         code
-        pressed={@followed == van.id}
+        pressed={@followed == id}
         phx-click="follow"
-        phx-value-van={van.id}
+        phx-value-vehicle={id}
       >
-        {van.id}
+        {id}
       </.example_button>
       <.example_button id="scenario-fleet-stop" phx-click="stop_following" disabled={!@followed}>
         {gettext("Stop following")}
@@ -196,16 +203,17 @@
     </.example_note>
     <.example_note id="scenario-fleet-how" icon="hero-information-circle-micro">
       {gettext(
-        "The vans are markers, which the map can follow. The trucks are the points of one layer, which takes only their new positions from the server. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
+        "The vans are markers. The trucks are the points of one layer, which takes only their new positions from the server. The map follows either: a van by its marker's id, a truck by the layer's id and the truck's. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
       )}
     </.example_note>
   </div>
 
+  <%!-- followed is what follow gets; map:follow_ended sets follow_ended. --%>
   <.example_readout values={[
     interval: @interval,
     playing: @playing,
     reports: @reports,
-    followed: marker_id(@followed) || "nil",
+    followed: shown(follow_target(@followed)),
     follow_ended: @follow_ended || "nil"
   ]} />
 </div>
