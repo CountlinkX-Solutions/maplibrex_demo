@@ -8,6 +8,20 @@ import Config
 config :maplibrex_demo, MaplibrexDemoWeb.Endpoint,
   cache_static_manifest: "priv/static/cache_manifest.json"
 
+# The demo runs behind a reverse proxy that terminates HTTPS (deploy/Caddyfile)
+# and talks plain HTTP to it. force_ssl takes the scheme the proxy received
+# from its X-Forwarded-Proto header, redirects plain HTTP to HTTPS and sets
+# the strict-transport-security header (HSTS). /healthz is left out: the
+# container's health check asks it over plain HTTP. localhost and 127.0.0.1
+# are Plug.SSL's own exclusions, kept for a request made on the server itself.
+# force_ssl is read at compile time, so it is set here, not in runtime.exs.
+config :maplibrex_demo, MaplibrexDemoWeb.Endpoint,
+  force_ssl: [
+    rewrite_on: [:x_forwarded_proto],
+    hsts: true,
+    exclude: [hosts: ["localhost", "127.0.0.1"], paths: ["/healthz"]]
+  ]
+
 # Do not print debug messages in production
 config :logger, level: :info
 
