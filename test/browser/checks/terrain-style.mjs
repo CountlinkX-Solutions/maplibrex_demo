@@ -1097,11 +1097,16 @@ const moves = page => page.evaluate(() => window.__moves)
 checks.globe = async () => {
   const p = await open("/components/map", MAP_G, {}, {settleMap: false})
   const {page} = p
-  const t00 = Date.now()
+  // The opening flight starts on the map's first idle, not when open()
+  // returns: when the page's requests leave no quiet half second before the
+  // flight's own tiles, page.goto's networkidle comes after the flight has
+  // landed and pushed its map:moved (#165). So every map:moved this page has
+  // pushed counts (the map never reports its starting camera), and the step
+  // waits for the one it asserts.
   await step("globe: the opening flight lands at Madrid, zoom 11, on the globe; its map:moved says 11", async () => {
     const c = await rest(page, "landed", c => atPlace(c, MADRID, 11))
-    await wait(1000)
-    const m = moved(p, t00)
+    let m = moved(p, 0)
+    await until("the flight's map:moved", async () => (m = moved(p, 0)).length >= 1 && m.at(-1).zoom === 11).catch(() => {})
     note(`${json(c)}; map:moved ${json(m)}`)
     expect(c.projection === "globe" && m.length >= 1 && m.at(-1).zoom === 11, json({c, m}))
   })

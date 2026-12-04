@@ -139,6 +139,13 @@ time: a CI runner draws the 3D terrain at a frame every few seconds. Wait
 for what the behaviour produces (positions between start and end, frames
 after everything has loaded) with a long timeout, and fail on the timeout.
 
+What a page does as it loads can come before `page.goto` returns:
+`networkidle` waits for half a second without a request, and on a slow
+network the first such half second can come after the map's opening flight
+has landed and pushed its `map:moved`. Record a page's events from before
+`goto`, count them from the page's start, and wait for the one the step
+asserts.
+
 ## In CI
 
 `.github/workflows/browser-checks.yml` runs one job per check: it builds the
