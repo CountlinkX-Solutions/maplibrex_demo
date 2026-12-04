@@ -335,6 +335,27 @@ defmodule MaplibrexDemoWeb.Catalogue do
         summary: gettext("Shows its content only between a minimum and a maximum zoom level."),
         status: :stable
       },
+      %Component{
+        name: :legend,
+        family: :controls,
+        module: Lib.Legend,
+        example: MaplibrexDemoWeb.Examples.LegendExample,
+        summary:
+          gettext(
+            "Says what the colours and symbols of the map mean, in a corner of the map, and hides and shows layers from its entries."
+          ),
+        status: :stable
+      },
+      %Component{
+        name: :layer_switcher,
+        family: :controls,
+        module: Lib.LayerSwitcher,
+        summary:
+          gettext(
+            "A button in a corner of the map that opens a panel to choose the base map and turn overlays on and off."
+          ),
+        status: :stable
+      },
 
       # 3D
       %Component{

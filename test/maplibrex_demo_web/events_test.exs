@@ -93,6 +93,16 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-image-radar" => ["source:added", "source:error"],
       "example-image-layer" => []
     },
+    Examples.LegendExample => %{
+      "example-legend-map" => @map_error,
+      "example-legend-osm" => @source_error,
+      "example-legend-parks" => [],
+      "example-legend-rail" => [],
+      "example-legend-districts" => [],
+      "example-legend-stations" => [],
+      "example-legend-depot" => [],
+      "example-legend" => ["legend:layer_toggled"]
+    },
     Examples.LineLayerExample => %{
       "example-line-map" => @map_error,
       "example-line-osm" => @source_error,
