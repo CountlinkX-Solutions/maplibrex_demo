@@ -52,8 +52,9 @@ if config_env() == :prod do
     # The reverse proxy in front terminates HTTPS on port 443 and talks plain
     # HTTP to `port`: the app's links are https://host/...
     url: [host: host, port: 443, scheme: "https"],
-    # LiveView's WebSocket only from the demo's own pages.
-    check_origin: ["https://" <> host],
+    # LiveView's WebSocket only from the demo's own pages, by host alone:
+    # the proxy decides the scheme and the port.
+    check_origin: ["//" <> host],
     http: [
       # Enable IPv6 and bind on all interfaces.
       # Set it to  {0, 0, 0, 0, 0, 0, 0, 1} for local network only access.
