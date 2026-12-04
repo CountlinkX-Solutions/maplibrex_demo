@@ -53,10 +53,11 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
   end
 
   # 32 examples, draw and image (MaplibreX 0.5.0) and trail (0.6.0) among
-  # them, and 7 scenarios, the live fleet (0.6.0) and the delivery zones
-  # (0.7.0) among them: the pages test/browser/checks/theme.mjs visits.
+  # them, and 8 scenarios, the live fleet (0.6.0), the delivery zones and
+  # the clustered places (0.7.0) among them: the pages
+  # test/browser/checks/theme.mjs visits.
   test "there is an example or scenario for every theme check" do
-    assert length(modules()) == 39
+    assert length(modules()) == 40
     assert Enum.all?(@one_style, &(&1 in modules()))
   end
 

@@ -1,0 +1,139 @@
+<div id="clusters-scenario">
+  <.example_frame error={@map_error} error_id="scenario-clusters-map-error" tall>
+    <.map
+      id="scenario-clusters-map"
+      center={centre()}
+      zoom={12.2}
+      style={basemap(@theme)}
+      events={["map:error"]}
+      class="h-full w-full"
+    />
+  </.example_frame>
+
+  <.navigation_control id="scenario-clusters-navigation" map_id="scenario-clusters-map" />
+
+  <%!-- The places, clustered: cluster_expand_on_click opens a cluster on a
+        click, in the browser, and layer:feature_clicked names it, with
+        cluster_id and point_count. Each place's id is its place_id
+        (promote_id). --%>
+  <.geojson_layer
+    id="scenario-clusters-places"
+    map_id="scenario-clusters-map"
+    type="circle"
+    data={@places}
+    promote_id="place_id"
+    cluster
+    cluster_expand_on_click
+    events={["layer:feature_clicked"]}
+    cursor="pointer"
+    paint={paint()}
+  />
+
+  <%!-- Each cluster's count, from the layer's source: MapLibre gives a
+        cluster point_count and point_count_abbreviated. --%>
+  <.symbol_layer
+    id="scenario-clusters-counts"
+    map_id="scenario-clusters-map"
+    source_id="scenario-clusters-places-source"
+    filter={["has", "point_count"]}
+    layout={
+      %{
+        "text-field" => ["get", "point_count_abbreviated"],
+        "text-font" => ["Noto Sans Bold"],
+        "text-size" => 12,
+        "text-allow-overlap" => true
+      }
+    }
+    paint={%{"text-color" => "#ffffff"}}
+  />
+
+  <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
+    <%!-- The places of the cluster clicked, as layer:cluster_leaves_loaded
+          gives them, or the place clicked. --%>
+    <div id="scenario-clusters-list" role="group" aria-labelledby="scenario-clusters-list-label">
+      <p id="scenario-clusters-list-label" class="mb-2 text-label font-bold text-ink-subtle">
+        {gettext("Places listed")}
+        <span
+          :if={@cluster}
+          id="scenario-clusters-listing"
+          class="ml-1.5 font-mono font-normal tabular-nums"
+        >
+          {listing(@cluster)}
+        </span>
+      </p>
+
+      <p
+        :if={@error}
+        id="scenario-clusters-error"
+        role="status"
+        class="flex items-start gap-1.5 text-ui text-ink-muted"
+      >
+        <.icon name="hero-exclamation-circle-mini" class="mt-px size-4 shrink-0 text-danger" />
+        <span>
+          {gettext("The layer could not list that cluster:")}
+          <span class="font-mono text-label">{@error}</span>
+          {gettext("Click it again.")}
+        </span>
+      </p>
+
+      <p :if={@listed == [] and !@error} class="text-ui text-ink-muted">
+        {gettext("Click a cluster to list its places, or a place to list it alone.")}
+      </p>
+
+      <ol :if={@listed != []} class="grid gap-x-6 sm:grid-cols-2">
+        <li
+          :for={place <- @listed}
+          id={"scenario-clusters-place-#{place.id}"}
+          class="flex items-baseline justify-between gap-3 border-b border-line py-1.5 font-mono text-label"
+        >
+          <span class="text-ink">{place.id}</span>
+          <span class="text-ink-subtle tabular-nums">{place.lng_lat}</span>
+        </li>
+      </ol>
+    </div>
+
+    <%!-- Paging: each page is one more layer:cluster_leaves, with offset. --%>
+    <.example_group id="scenario-clusters-pages" label={gettext("Page through the cluster")}>
+      <.example_button
+        id="scenario-clusters-previous"
+        phx-click="page"
+        phx-value-to="previous"
+        disabled={first_page?(@cluster)}
+      >
+        <.icon name="hero-chevron-left-mini" class="size-4" />
+        {gettext("Previous")}
+      </.example_button>
+      <.example_button
+        id="scenario-clusters-next"
+        phx-click="page"
+        phx-value-to="next"
+        disabled={last_page?(@cluster)}
+      >
+        {gettext("Next")}
+        <.icon name="hero-chevron-right-mini" class="size-4" />
+      </.example_button>
+    </.example_group>
+  </div>
+
+  <div class="space-y-2 px-4 pb-4">
+    <.example_note id="scenario-clusters-sample-data">
+      {gettext(
+        "Sample data: 400 places generated around five parts of Lisbon, with a fixed seed. They are not real places."
+      )}
+    </.example_note>
+    <.example_note id="scenario-clusters-how" icon="hero-information-circle-micro">
+      {gettext(
+        "A click on a cluster zooms in to where it breaks apart, in the browser, and the server asks the layer for the places it held, ten at a time."
+      )}
+    </.example_note>
+  </div>
+
+  <%!-- The cluster clicked, and the request that asked for its places. --%>
+  <.example_readout values={[
+    cluster_id: cluster_value(@cluster, :id),
+    point_count: cluster_value(@cluster, :count),
+    offset: cluster_value(@cluster, :offset),
+    request: @request,
+    listed: length(@listed)
+  ]} />
+</div>
