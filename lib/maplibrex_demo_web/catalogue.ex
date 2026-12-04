@@ -350,6 +350,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         name: :layer_switcher,
         family: :controls,
         module: Lib.LayerSwitcher,
+        example: MaplibrexDemoWeb.Examples.LayerSwitcherExample,
         summary:
           gettext(
             "A button in a corner of the map that opens a panel to choose the base map and turn overlays on and off."

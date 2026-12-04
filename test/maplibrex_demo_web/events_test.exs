@@ -93,6 +93,18 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "example-image-radar" => ["source:added", "source:error"],
       "example-image-layer" => []
     },
+    Examples.LayerSwitcherExample => %{
+      "example-layer-switcher-map" => @map_error,
+      "example-layer-switcher-osm" => @source_error,
+      "example-layer-switcher-water" => [],
+      "example-layer-switcher-buildings" => [],
+      "example-layer-switcher-roads" => [],
+      "example-layer-switcher-rail" => [],
+      "example-layer-switcher" => [
+        "layer_switcher:base_changed",
+        "layer_switcher:overlay_toggled"
+      ]
+    },
     Examples.LegendExample => %{
       "example-legend-map" => @map_error,
       "example-legend-osm" => @source_error,

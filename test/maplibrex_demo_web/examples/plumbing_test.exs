@@ -52,12 +52,12 @@ defmodule MaplibrexDemoWeb.Examples.PlumbingTest do
     Jason.decode!(config)["style"]
   end
 
-  # 33 examples, draw and image (MaplibreX 0.5.0), trail (0.6.0) and the
-  # legend (0.8.0) among them, and 8 scenarios, the live fleet (0.6.0), the
-  # delivery zones and the clustered places (0.7.0) among them: the pages
-  # test/browser/checks/theme.mjs visits.
+  # 34 examples, draw and image (MaplibreX 0.5.0), trail (0.6.0), the
+  # legend and the layer switcher (0.8.0) among them, and 8 scenarios, the
+  # live fleet (0.6.0), the delivery zones and the clustered places (0.7.0)
+  # among them: the pages test/browser/checks/theme.mjs visits.
   test "there is an example or scenario for every theme check" do
-    assert length(modules()) == 41
+    assert length(modules()) == 42
     assert Enum.all?(@one_style, &(&1 in modules()))
   end
 

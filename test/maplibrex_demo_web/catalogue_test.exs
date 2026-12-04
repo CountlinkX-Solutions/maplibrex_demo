@@ -200,8 +200,11 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
                Catalogue.neighbours(:layer_switcher)
     end
 
-    test "the legend has its example" do
+    test "the legend and the layer switcher have their examples" do
       assert Catalogue.fetch!(:legend).example == MaplibrexDemoWeb.Examples.LegendExample
+
+      assert Catalogue.fetch!(:layer_switcher).example ==
+               MaplibrexDemoWeb.Examples.LayerSwitcherExample
     end
 
     test "the component 0.6.0 adds has its example" do
