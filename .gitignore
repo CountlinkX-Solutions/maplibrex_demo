@@ -34,6 +34,11 @@ maplibrex_demo-*.tar
 /priv/static/*.gz
 /priv/static/**/*.gz
 
+# The Compose stack's settings on a server, with its secret key
+# (deploy/.env.example), and the override for running it locally (README).
+/deploy/.env
+/deploy/compose.local.yaml
+
 # In case you use Node.js/npm, you want to ignore these.
 npm-debug.log
 /assets/node_modules/
