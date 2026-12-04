@@ -15,7 +15,12 @@
   <%!-- The places, clustered: cluster_expand_on_click opens a cluster on a
         click, in the browser, and layer:feature_clicked names it, with
         cluster_id and point_count. Each place's id is its place_id
-        (promote_id). --%>
+        (promote_id). cluster_properties sums each cluster's cafés and new
+        places. With the :cluster_marker slot, the browser draws each
+        cluster as a copy of its HTML, filled from those properties:
+        data-cluster-text sets a text, data-cluster-show shows an element
+        only when its property is not zero, and each property is a CSS
+        custom property, --cluster-cafes, for the pie. --%>
   <.geojson_layer
     id="scenario-clusters-places"
     map_id="scenario-clusters-map"
@@ -23,15 +28,36 @@
     data={@places}
     promote_id="place_id"
     cluster
+    cluster_properties={cluster_properties()}
     cluster_expand_on_click
     events={["layer:feature_clicked"]}
     cursor="pointer"
     paint={paint()}
-  />
+  >
+    <:cluster_marker :if={@drawn == "html"}>
+      <div
+        class="relative grid size-10 cursor-pointer place-items-center rounded-full shadow-[0_0_0_2px_#ffffff]"
+        style={pie_style()}
+        aria-label={gettext("{point_count} places, {cafes} cafés, {new} new")}
+      >
+        <span
+          class="grid size-7 place-items-center rounded-full bg-white font-sans text-label font-bold text-map-ink"
+          data-cluster-text="point_count_abbreviated"
+        ></span>
+        <span
+          class="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full px-1 font-sans text-[10px] leading-none font-bold text-white"
+          style={"background-color: #{new_color()}"}
+          data-cluster-show="new"
+          data-cluster-text="new"
+        ></span>
+      </div>
+    </:cluster_marker>
+  </.geojson_layer>
 
   <%!-- Each cluster's count, from the layer's source: MapLibre gives a
         cluster point_count and point_count_abbreviated. --%>
   <.symbol_layer
+    :if={@drawn == "paint"}
     id="scenario-clusters-counts"
     map_id="scenario-clusters-map"
     source_id="scenario-clusters-places-source"
@@ -46,6 +72,30 @@
     }
     paint={%{"text-color" => "#ffffff"}}
   />
+
+  <%!-- What the colours mean, from the palette the layer and the HTML read:
+        it follows how the clusters are drawn. --%>
+  <.legend
+    id="scenario-clusters-legend"
+    map_id="scenario-clusters-map"
+    position="top-left"
+    title={gettext("Places")}
+    collapsible
+  >
+    <:item :for={{kind, color} <- kinds()} color={color} shape={:circle} label={kind_label(kind)} />
+    <:item
+      :if={@drawn == "paint"}
+      color={cluster_color()}
+      shape={:circle}
+      label={gettext("A cluster")}
+    />
+    <:item :if={@drawn == "html"} label={gettext("A cluster: its cafés and shops")}>
+      <span class="block size-3 rounded-full" style={pie_style_of(3, 5)}></span>
+    </:item>
+    <:item :if={@drawn == "html"} label={gettext("New places in a cluster")}>
+      <span class="block size-3 rounded-full" style={"background-color: #{new_color()}"}></span>
+    </:item>
+  </.legend>
 
   <div class="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 lg:grid-cols-[1fr_auto]">
     <%!-- The places of the cluster clicked, as layer:cluster_leaves_loaded
@@ -92,27 +142,43 @@
       </ol>
     </div>
 
-    <%!-- Paging: each page is one more layer:cluster_leaves, with offset. --%>
-    <.example_group id="scenario-clusters-pages" label={gettext("Page through the cluster")}>
-      <.example_button
-        id="scenario-clusters-previous"
-        phx-click="page"
-        phx-value-to="previous"
-        disabled={first_page?(@cluster)}
-      >
-        <.icon name="hero-chevron-left-mini" class="size-4" />
-        {gettext("Previous")}
-      </.example_button>
-      <.example_button
-        id="scenario-clusters-next"
-        phx-click="page"
-        phx-value-to="next"
-        disabled={last_page?(@cluster)}
-      >
-        {gettext("Next")}
-        <.icon name="hero-chevron-right-mini" class="size-4" />
-      </.example_button>
-    </.example_group>
+    <div class="space-y-4">
+      <%!-- How the clusters are drawn: the layer's paint, or the slot. --%>
+      <.example_group id="scenario-clusters-drawn" label={gettext("Clusters drawn by")}>
+        <.example_button
+          :for={drawn <- drawings()}
+          id={"scenario-clusters-drawn-#{drawn}"}
+          code
+          pressed={@drawn == drawn}
+          phx-click="drawn"
+          phx-value-drawn={drawn}
+        >
+          {drawing_label(drawn)}
+        </.example_button>
+      </.example_group>
+
+      <%!-- Paging: each page is one more layer:cluster_leaves, with offset. --%>
+      <.example_group id="scenario-clusters-pages" label={gettext("Page through the cluster")}>
+        <.example_button
+          id="scenario-clusters-previous"
+          phx-click="page"
+          phx-value-to="previous"
+          disabled={first_page?(@cluster)}
+        >
+          <.icon name="hero-chevron-left-mini" class="size-4" />
+          {gettext("Previous")}
+        </.example_button>
+        <.example_button
+          id="scenario-clusters-next"
+          phx-click="page"
+          phx-value-to="next"
+          disabled={last_page?(@cluster)}
+        >
+          {gettext("Next")}
+          <.icon name="hero-chevron-right-mini" class="size-4" />
+        </.example_button>
+      </.example_group>
+    </div>
   </div>
 
   <div class="space-y-2 px-4 pb-4">
@@ -130,6 +196,7 @@
 
   <%!-- The cluster clicked, and the request that asked for its places. --%>
   <.example_readout values={[
+    drawn: @drawn,
     cluster_id: cluster_value(@cluster, :id),
     point_count: cluster_value(@cluster, :count),
     offset: cluster_value(@cluster, :offset),

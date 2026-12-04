@@ -367,7 +367,7 @@ msgid "Nairobi"
 msgstr ""
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:142
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:112
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "Next"
 msgstr ""
@@ -459,7 +459,7 @@ msgid "Preview"
 msgstr ""
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:131
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:104
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "Previous"
 msgstr ""
@@ -1644,17 +1644,17 @@ msgstr ""
 msgid "alert"
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:125
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "A click on a cluster zooms in to where it breaks apart, in the browser, and the server asks the layer for the places it held, ten at a time."
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:80
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "Click a cluster to list its places, or a place to list it alone."
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:75
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Click it again."
 msgstr ""
@@ -1664,17 +1664,17 @@ msgstr ""
 msgid "Clustered places"
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:96
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "Page through the cluster"
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:55
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "Places listed"
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:120
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "Sample data: 400 places generated around five parts of Lisbon, with a fixed seed. They are not real places."
 msgstr ""
@@ -1684,7 +1684,7 @@ msgstr ""
 msgid "Sample places drawn as clusters where they are close together on the screen: a click opens a cluster, and the places it held are listed beside the map, ten at a time."
 msgstr ""
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:73
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "The layer could not list that cluster:"
 msgstr ""
@@ -1979,4 +1979,44 @@ msgstr ""
 #: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:143
 #, elixir-autogen, elixir-format
 msgid "Van, a marker"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "A cluster"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "A cluster: its cafés and shops"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.ex:214
+#, elixir-autogen, elixir-format
+msgid "Café"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:149
+#, elixir-autogen, elixir-format
+msgid "Clusters drawn by"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "New places in a cluster"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Places"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.ex:215
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "{point_count} places, {cafes} cafés, {new} new"
 msgstr ""
