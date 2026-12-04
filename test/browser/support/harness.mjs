@@ -8,6 +8,10 @@
 //                   check.log (default test/browser/output, git-ignored)
 //   LIVE=1          print each step as it starts, and the page's console as
 //                   it comes (the checks that support it)
+//   CPU_THROTTLE    slow every page's main thread down this many times
+//                   (DevTools' CPU throttling), as on a slow CI runner
+//   NET_LATENCY     add this many ms to every request of every page
+//                   (DevTools' network conditions)
 //
 // A check exits 0 only when at least one step ran and none failed; any FAIL
 // line, an unknown check name or an uncaught error makes it exit 1.
@@ -83,15 +87,35 @@ function pageHelpers() {
   }
 }
 
+// CPU_THROTTLE and NET_LATENCY, put on a page before it loads anything.
+const cpuThrottle = Number(process.env.CPU_THROTTLE || 1)
+const netLatency = Number(process.env.NET_LATENCY || 0)
+async function slowDown(context, page) {
+  if (cpuThrottle <= 1 && netLatency <= 0) return
+  const cdp = await context.newCDPSession(page)
+  if (cpuThrottle > 1) await cdp.send("Emulation.setCPUThrottlingRate", {rate: cpuThrottle})
+  if (netLatency > 0) {
+    await cdp.send("Network.enable")
+    await cdp.send("Network.emulateNetworkConditions", {offline: false, latency: netLatency, downloadThroughput: -1, uploadThroughput: -1})
+  }
+}
+
 let launched = null
 export async function launchBrowser(options = {}) {
   launched = await chromium.launch({...options, args: [...SWIFTSHADER_ARGS, ...(options.args || [])]})
+  if (cpuThrottle > 1 || netLatency > 0) console.log(`pages slowed down: CPU ${cpuThrottle} times, ${netLatency} ms added to each request`)
   // Every context the checks open (browser.newPage opens one too) gives its
-  // pages the helpers above.
+  // pages the helpers above, and the slowing down asked for.
   const newContext = launched.newContext.bind(launched)
   launched.newContext = async (...args) => {
     const context = await newContext(...args)
     await context.addInitScript(pageHelpers)
+    const newPage = context.newPage.bind(context)
+    context.newPage = async (...args) => {
+      const page = await newPage(...args)
+      await slowDown(context, page)
+      return page
+    }
     return context
   }
   return launched

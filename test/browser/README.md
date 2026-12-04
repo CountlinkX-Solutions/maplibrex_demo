@@ -61,6 +61,8 @@ node checks/theme.mjs /components/marker /scenarios/heatmap
 | `BASE_URL` | `http://localhost:4003` | The demo the checks open (`BASE` is read too) |
 | `BROWSER_OUTPUT` | `test/browser/output` | Where each check writes `<check>/`: its screenshots and `check.log`; `--serve` adds `server.log` |
 | `LIVE` | unset | `1` prints each step as it starts and the page's console as it comes (the checks that support it) |
+| `CPU_THROTTLE` | unset | Slows every page's main thread down this many times (DevTools' CPU throttling), as on a slow CI runner: `CPU_THROTTLE=6 npm run check -- globe` |
+| `NET_LATENCY` | unset | Adds this many milliseconds to every request of every page (DevTools' network conditions) |
 | `SERVE_TIMEOUT` | `600` | Seconds `npm run serve` waits for the server to answer |
 
 `output/` is git-ignored.
