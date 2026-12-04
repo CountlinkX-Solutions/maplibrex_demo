@@ -2,7 +2,10 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExample do
   @moduledoc """
   The example of `<.line_layer>`: the main roads of OpenStreetMap, from
   OpenFreeMap's vector tiles, drawn over the basemap. Colour, width and
-  dashes are paint set from the assigns.
+  dashes are paint set from the assigns. `hit_width` widens the roads'
+  pointer target, so that a thin road is clicked without aiming at it: a
+  pointer cursor shows where a click reaches, and the readout counts the
+  clicks that arrive.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -25,11 +28,16 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExample do
     {"red", "#c92a2a"}
   ]
 
+  # How far from a road, in pixels, the layer answers the pointer: nil
+  # answers exactly over the line it draws.
+  @hit_widths [nil, 8, 16]
+
   @impl true
   def mount(_params, _session, socket) do
     socket =
       socket
       |> assign(color: "#7c5cd6", selected: nil, map_error: nil)
+      |> assign(hit_width: nil, clicks: 0)
       |> assign_options(3, false)
 
     {:ok, socket}
@@ -51,10 +59,20 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExample do
     end
   end
 
-  # A click on a road carries its feature; OpenMapTiles names its kind
-  # "class".
+  def handle_event("hit_width", %{"width" => width}, socket) do
+    case Enum.find(@hit_widths, :none, &(hit_width_label(&1) == width)) do
+      :none -> {:noreply, socket}
+      hit_width -> {:noreply, assign(socket, :hit_width, hit_width)}
+    end
+  end
+
+  # A click on a road, or within hit_width of one, carries its feature;
+  # OpenMapTiles names its kind "class".
   def handle_event("layer:feature_clicked", %{"feature" => feature}, socket) do
-    {:noreply, assign(socket, :selected, feature["properties"]["class"])}
+    {:noreply,
+     socket
+     |> assign(:selected, feature["properties"]["class"])
+     |> update(:clicks, &(&1 + 1))}
   end
 
   def handle_event(event, %{"error" => message}, socket)
@@ -78,4 +96,9 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExample do
   end
 
   defp colors, do: @colors
+
+  defp hit_widths, do: @hit_widths
+
+  defp hit_width_label(nil), do: "nil"
+  defp hit_width_label(width), do: Integer.to_string(width)
 end

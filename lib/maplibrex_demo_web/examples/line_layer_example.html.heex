@@ -18,7 +18,9 @@
     events={["source:error"]}
   />
 
-  <%!-- The filter keeps the main roads of the "transportation" layer. --%>
+  <%!-- The filter keeps the main roads of the "transportation" layer.
+        hit_width: the layer answers the pointer within that many pixels of
+        a road, for its click and its cursor; nil, exactly over the line. --%>
   <.line_layer
     id="example-line-roads"
     map_id="example-line-map"
@@ -28,6 +30,8 @@
     layout={%{"line-cap" => "round", "line-join" => "round"}}
     paint={paint(@color, @width, @dashed)}
     events={["layer:feature_clicked"]}
+    cursor="pointer"
+    hit_width={@hit_width}
   />
 
   <div class="space-y-3 border-t border-line px-4 py-4">
@@ -54,16 +58,34 @@
       </.form>
     </.example_group>
 
+    <%!-- hit_width: how far from a road a click still reaches it. --%>
+    <.example_group id="example-line-hit-width" label="hit_width" code>
+      <.example_button
+        :for={hit_width <- hit_widths()}
+        id={"example-line-hit-width-#{hit_width_label(hit_width)}"}
+        code
+        pressed={@hit_width == hit_width}
+        phx-click="hit_width"
+        phx-value-width={hit_width_label(hit_width)}
+      >
+        {hit_width_label(hit_width)}
+      </.example_button>
+    </.example_group>
+
     <.example_note id="example-line-data" icon="hero-cursor-arrow-rays-micro">
-      {gettext("Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one.")}
+      {gettext(
+        "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one. With a hit_width, a click beside a road reaches it too: the pointer shows where."
+      )}
     </.example_note>
   </div>
 
-  <%!-- layer:feature_clicked sets selected. --%>
+  <%!-- layer:feature_clicked sets selected and counts the click. --%>
   <.example_readout values={[
     color: @color,
     width: @width,
     dashed: @dashed,
-    selected: @selected || "—"
+    hit_width: hit_width_label(@hit_width),
+    selected: @selected || "—",
+    clicks: @clicks
   ]} />
 </div>
