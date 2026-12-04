@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+    # A tag gets its own image, after the same checks (the image job below).
+    tags: ["*"]
 
 permissions:
   contents: read
@@ -62,3 +64,52 @@ jobs:
     uses: ./.github/workflows/browser-checks.yml
     with:
       demo-repository: ${{ github.repository }}
+
+  # The image the server runs (Dockerfile, deploy/compose.yaml), published to
+  # the GitHub container registry once the checks above pass: for a push to
+  # main, tagged sha-<commit> and latest; for a tag, sha-<commit> and the
+  # tag. Never for a pull request, so a fork's code never gets the token that
+  # writes packages; never in a fork of the repository either.
+  image:
+    name: Publish the image
+    needs: [precommit, browser]
+    if: github.event_name == 'push' && github.repository == 'CountlinkX-Solutions/maplibrex_demo'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # ghcr.io/countlinkx-solutions/maplibrex_demo: the action lowercases
+      # the repository's name, as the registry needs.
+      - name: Name the image's tags
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=sha,prefix=sha-
+            type=ref,event=tag
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      # For linux/amd64, the server's platform. The layers are cached in
+      # GitHub Actions' cache between runs.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
