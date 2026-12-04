@@ -552,7 +552,7 @@ msgstr "Ver sus atributos"
 #: lib/maplibrex_demo_web/examples/geojson_layer_example.html.heex:31
 #: lib/maplibrex_demo_web/examples/geolocate_control_example.html.heex:33
 #: lib/maplibrex_demo_web/examples/hillshade_layer_example.html.heex:35
-#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:34
+#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:38
 #: lib/maplibrex_demo_web/examples/map_example.html.heex:47
 #: lib/maplibrex_demo_web/examples/marker_example.html.heex:73
 #: lib/maplibrex_demo_web/examples/navigation_control_example.html.heex:42
@@ -1099,11 +1099,6 @@ msgstr "Un punto por país, de las teselas de demostración de MapLibre. Haz cli
 msgid "Amsterdam's water from OpenStreetMap, in OpenFreeMap's tiles. Click the water."
 msgstr "El agua de Ámsterdam según OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en el agua."
 
-#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:58
-#, elixir-autogen, elixir-format
-msgid "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one."
-msgstr "Carreteras principales de OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en una."
-
 #: lib/maplibrex_demo_web/examples/symbol_layer_example.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Points of interest in Vienna from OpenStreetMap, in OpenFreeMap's tiles. Click a label."
@@ -1606,3 +1601,8 @@ msgstr "Furgonetas y camiones de ejemplo que informan de su posición desde el s
 #, elixir-autogen, elixir-format
 msgid "The vans are markers. The trucks are the points of one layer, which takes only their new positions from the server. The map follows either: a van by its marker's id, a truck by the layer's id and the truck's. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
 msgstr "Las furgonetas son marcadores. Los camiones son los puntos de una capa, que recibe del servidor solo sus nuevas posiciones. El mapa sigue a unos y otros: una furgoneta por el id de su marcador, un camión por el id de la capa y el del camión. Los visitantes que piden menos movimiento ven los vehículos, y el mapa que sigue a uno, saltar de un informe al siguiente."
+
+#: lib/maplibrex_demo_web/examples/line_layer_example.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Main roads from OpenStreetMap, in OpenFreeMap's tiles. Click one. With a hit_width, a click beside a road reaches it too: the pointer shows where."
+msgstr "Carreteras principales de OpenStreetMap, en las teselas de OpenFreeMap. Haz clic en una. Con un hit_width, un clic junto a una carretera también la alcanza: el puntero muestra dónde."

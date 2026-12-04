@@ -61,6 +61,62 @@ defmodule MaplibrexDemoWeb.Examples.LineLayerExampleTest do
     assert has_element?(view, "#assign-selected", "primary")
   end
 
+  # MaplibreX 0.7.0 (#173): with hit_width, the layer answers the pointer
+  # within that many pixels of what it draws: its clicks and its cursor.
+  describe "the pointer target" do
+    test "the roads answer exactly over what they draw until hit_width is set", %{conn: conn} do
+      view = mount_example(conn)
+
+      refute has_element?(view, layer("hitWidth"))
+      assert has_element?(view, ~s(#example-line-hit-width-nil[aria-pressed="true"]))
+      assert has_element?(view, "#assign-hit_width", "nil")
+    end
+
+    test "a hit_width button widens the target, and nil takes it off", %{conn: conn} do
+      view = mount_example(conn)
+
+      view |> element("#example-line-hit-width-16") |> render_click()
+
+      assert has_element?(view, layer(~s("hitWidth":16)))
+      assert has_element?(view, ~s(#example-line-hit-width-16[aria-pressed="true"]))
+      assert has_element?(view, "#assign-hit_width", "16")
+
+      view |> element("#example-line-hit-width-nil") |> render_click()
+
+      refute has_element?(view, layer("hitWidth"))
+      assert has_element?(view, "#assign-hit_width", "nil")
+    end
+
+    test "a width the example does not offer is ignored", %{conn: conn} do
+      view = mount_example(conn)
+
+      render_click(view, "hit_width", %{"width" => "-4"})
+
+      refute has_element?(view, layer("hitWidth"))
+    end
+
+    test "a pointer cursor over the roads shows where a click reaches", %{conn: conn} do
+      view = mount_example(conn)
+
+      assert has_element?(view, layer(~s("cursor":"pointer")))
+    end
+
+    test "every click that arrives is counted", %{conn: conn} do
+      view = mount_example(conn)
+      assert has_element?(view, "#assign-clicks", "0")
+
+      for class <- ~w(primary trunk) do
+        render_hook(view, "layer:feature_clicked", %{
+          "layer_id" => "example-line-roads",
+          "feature" => %{"properties" => %{"class" => class}}
+        })
+      end
+
+      assert has_element?(view, "#assign-clicks", "2")
+      assert has_element?(view, "#assign-selected", "trunk")
+    end
+  end
+
   test "source:error is shown over the map", %{conn: conn} do
     view = mount_example(conn)
 
