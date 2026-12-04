@@ -19,21 +19,22 @@ defmodule MaplibrexDemo.LibraryCheckoutTest do
     end
 
     # The overview's install steps follow the library README of this release,
-    # 0.7.0: only the lines to add to the esbuild profile, the
+    # 0.7.1: only the lines to add to the esbuild profile, the
     # `mix maplibrex.copy_worker` task in the asset aliases (#48), deckgl_layer
     # on maplibre-gl 6 from 6.9.1 (#11), and the `events` attribute with no
-    # catch-all clause (#45). 0.7.0 changes none of them: its README differs
-    # from 0.6.3's in the version it asks for, and in what it says of the
-    # features of a layer, feature state (#170), hover (#171), hit_width
-    # (#173), a feature of a layer followed (#172) and clusters (#178), with
-    # their events in its table; 0.6.3's differed from 0.6.2's only in the
-    # version. 0.6.0 made `TrailHook`, the hook of <.trail> (#140), one more
+    # catch-all clause (#45). 0.7.1 changes none of them: its README differs
+    # from 0.7.0's in the version it asks for, in what it says of the toolbar
+    # of `draw` (#175), and in its table of events, which gains draw:started
+    # and draw:cancelled (#176) and draw:mode_changed, which `events={:all}`
+    # leaves out; 0.7.0's differed from 0.6.3's in the version and in what it
+    # says of the features of a layer (#170 to #173, #178). 0.6.0 made
+    # `TrailHook`, the hook of <.trail> (#140), one more
     # of `MapHooks`, and 0.5.0 added Terra Draw and `DrawHooks` for an
     # application that draws (#121), as optional as deck.gl, which the
     # overview leaves to the README too. When the lock moves on, check those
     # steps against the README and move this with it.
     test "locks MaplibreX at the release the overview's install steps follow" do
-      assert {:hex, :maplibrex, "0.7.0", _hash, _managers, _deps, "hexpm", _outer} =
+      assert {:hex, :maplibrex, "0.7.1", _hash, _managers, _deps, "hexpm", _outer} =
                maplibrex_lock()
     end
   end
