@@ -297,7 +297,7 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
 
       followed? = ["boolean", ["feature-state", "followed"], false]
       paint = config(view, @trucks)["layer"]["paint"]
-      assert ["case", ^followed?, "#7c5cd6", "#0f8b8d"] = paint["icon-color"]
+      assert ["case", ^followed?, "#d9480f", "#0f8b8d"] = paint["icon-color"]
 
       click_truck(view, "TRK-4")
       assert attribute(view, @trucks, "data-feature-state") == %{"TRK-4" => %{"followed" => true}}
@@ -323,6 +323,63 @@ defmodule MaplibrexDemoWeb.Scenarios.FleetScenarioTest do
       assert attribute(view, @trucks, "data-feature-state") == %{}
       assert has_element?(view, ~s(#scenario-fleet-following[data-following="false"]))
       assert has_element?(view, "#assign-follow_ended", "user")
+    end
+  end
+
+  # MaplibreX 0.8.0 (#177): a legend, built from the fleet's palette, which
+  # the vehicles, their trails and the legend's entries all read.
+  describe "the legend" do
+    defp legend_styles(view, selector) do
+      view
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("#scenario-fleet-legend-items #{selector}")
+      |> LazyHTML.attribute("style")
+    end
+
+    test "is on the map, collapsible, in its bottom-left corner", %{conn: conn} do
+      view = mount_scenario(conn)
+
+      assert has_element?(view, ~s(#scenario-fleet-legend[phx-hook="LegendHook"]))
+      assert %{"position" => "bottom-left"} = config(view, "scenario-fleet-legend")
+      assert has_element?(view, "#scenario-fleet-legend-title button[data-legend-toggle]")
+    end
+
+    test "draws the van, the truck and the truck followed in the colours the map draws them",
+         %{conn: conn} do
+      view = mount_scenario(conn)
+
+      icons = legend_styles(view, "svg")
+      assert icons == ["color: #7c5cd6", "color: #0f8b8d", "color: #d9480f"]
+
+      ["case", _followed?, followed, truck] =
+        config(view, @trucks)["layer"]["paint"]["icon-color"]
+
+      assert {truck, followed} == {"#0f8b8d", "#d9480f"}
+      assert has_element?(view, ~s(##{van("VAN-1")} svg[style="color: #7c5cd6"]))
+    end
+
+    test "draws the trails in their colours, and each trail entry hides and shows them", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      assert legend_styles(view, ".maplibrex-legend-shape-line") == [
+               "background-color: #7c5cd6",
+               "background-color: #0f8b8d"
+             ]
+
+      assert %{"line-color" => "#0f8b8d"} =
+               config(view, "scenario-fleet-truck-trails")["paint"]
+
+      vans = Jason.encode!(for id <- ~w(VAN-1 VAN-2 VAN-3), do: "#{van(id)}-trail")
+
+      assert has_element?(view, ~s(#scenario-fleet-legend button[data-legend-layers='#{vans}']))
+
+      assert has_element?(
+               view,
+               ~s(#scenario-fleet-legend button[data-legend-layers='["scenario-fleet-truck-trails"]'])
+             )
     end
   end
 
