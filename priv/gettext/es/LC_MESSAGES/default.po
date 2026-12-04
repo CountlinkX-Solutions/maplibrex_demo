@@ -1419,27 +1419,22 @@ msgstr "Dibujo"
 msgid "Images"
 msgstr "Imágenes"
 
-#: lib/maplibrex_demo_web/catalogue.ex:368
-#, elixir-autogen, elixir-format
-msgid "Lets the user draw and edit shapes on the map, such as geofences, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
-msgstr "Permite al usuario dibujar y editar formas en el mapa, como geocercas, las envía al LiveView como GeoJSON y muestra las formas que el LiveView le da."
-
-#: lib/maplibrex_demo_web/examples/draw_example.ex:132
+#: lib/maplibrex_demo_web/examples/draw_example.ex:228
 #, elixir-autogen, elixir-format
 msgid "Draw a circle"
 msgstr "Dibujar un círculo"
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:130
+#: lib/maplibrex_demo_web/examples/draw_example.ex:226
 #, elixir-autogen, elixir-format
 msgid "Draw a polygon"
 msgstr "Dibujar un polígono"
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:131
+#: lib/maplibrex_demo_web/examples/draw_example.ex:227
 #, elixir-autogen, elixir-format
 msgid "Draw a rectangle"
 msgstr "Dibujar un rectángulo"
 
-#: lib/maplibrex_demo_web/examples/draw_example.ex:133
+#: lib/maplibrex_demo_web/examples/draw_example.ex:229
 #, elixir-autogen, elixir-format
 msgid "Select, move, reshape and delete geofences"
 msgstr "Seleccionar, mover, reformar y borrar geocercas"
@@ -1549,7 +1544,7 @@ msgstr "Datos de ejemplo: furgonetas y camiones inventados que recorren circuito
 msgid "Stop following"
 msgstr "Dejar de seguir"
 
-#: lib/maplibrex_demo_web/examples/draw_example.html.heex:77
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:177
 #, elixir-autogen, elixir-format
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr "Elige una herramienta en la esquina superior izquierda del mapa. Un polígono lleva un clic por vértice y se cierra en el primero; un rectángulo o un círculo lleva dos clics. Con select, arrastra una geocerca o sus vértices, o el punto medio de un lado de un polígono para añadir un vértice, y pulsa Supr para quitarla."
@@ -1718,3 +1713,68 @@ msgstr "`hit_width` hace que una capa responda al puntero a esa cantidad de píx
 #, elixir-autogen, elixir-format
 msgid "`hover` lights the feature under the pointer in the browser, with nothing pushed: it has the feature state `hover`. The layer's element dispatches `maplibrex:feature_hovered`, so a row beside the map can light up with it, and `hover/2` and `unhover/1` light a feature from outside the map."
 msgstr "`hover` ilumina el elemento bajo el puntero en el navegador, sin enviar nada: tiene el estado de elemento `hover`. El elemento de la capa emite `maplibrex:feature_hovered`, así que una fila junto al mapa puede iluminarse con él, y `hover/2` y `unhover/1` iluminan un elemento desde fuera del mapa."
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:139
+#, elixir-autogen, elixir-format
+msgid "A %{mode} under way. Finish it on the map, or press Escape to give it up."
+msgstr "Forma en curso: %{mode}. Termínala en el mapa, o pulsa Escape para abandonarla."
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:223
+#, elixir-autogen, elixir-format
+msgid "Give up the shape being drawn"
+msgstr "Abandonar la forma que se está dibujando"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:197
+#, elixir-autogen, elixir-format
+msgid "Its toolbar"
+msgstr "Su barra de herramientas"
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:134
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr "Nombre"
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:116
+#, elixir-autogen, elixir-format
+msgid "New geofence"
+msgstr "Nueva geocerca"
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:119
+#, elixir-autogen, elixir-format
+msgid "Start a shape on the map, and a form for its name opens here."
+msgstr "Empieza una forma en el mapa y aquí se abre un formulario para su nombre."
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:198
+#, elixir-autogen, elixir-format
+msgid "The LiveView, asked by its toolbar"
+msgstr "El LiveView, a petición de su barra de herramientas"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:199
+#, elixir-autogen, elixir-format
+msgid "The LiveView, from the page's buttons"
+msgstr "El LiveView, desde los botones de la página"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:215
+#, elixir-autogen, elixir-format
+msgid "The drawing has no toolbar: the page's own buttons set mode, as before MaplibreX had one."
+msgstr "El dibujo no tiene barra de herramientas: los botones de la propia página fijan mode, como antes de que MaplibreX tuviera una."
+
+#: lib/maplibrex_demo_web/examples/draw_example.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "The mode is set by"
+msgstr "El modo lo fija"
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:209
+#, elixir-autogen, elixir-format
+msgid "With mode given, a button of the toolbar asks for its mode with draw:mode_changed, and the LiveView sets it."
+msgstr "Con mode, un botón de la barra de herramientas pide su modo con draw:mode_changed, y el LiveView lo fija."
+
+#: lib/maplibrex_demo_web/examples/draw_example.ex:203
+#, elixir-autogen, elixir-format
+msgid "With no mode given, the drawing's toolbar sets it in the browser, and tells the LiveView with draw:mode_changed."
+msgstr "Sin mode, la barra de herramientas del dibujo fija el modo en el navegador, y se lo dice al LiveView con draw:mode_changed."
+
+#: lib/maplibrex_demo_web/catalogue.ex:368
+#, elixir-autogen, elixir-format
+msgid "Lets the user draw and edit shapes on the map, such as geofences, from a toolbar of its own or the application's buttons, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
+msgstr "Permite al usuario dibujar y editar formas en el mapa, como geocercas, desde una barra de herramientas propia o los botones de la aplicación, las envía al LiveView como GeoJSON y muestra las formas que el LiveView le da."

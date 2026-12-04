@@ -124,7 +124,11 @@ checks.draw = async () => {
   })
   await page.screenshot({path: `${outDir}draw-given.png`})
 
+  // Since MaplibreX 0.7.1 the example opens on the drawing's own toolbar
+  // (#175); the page's buttons, which 0.5.0 drew, are one choice away.
   await step("draw: the polygon tool sets the mode, and its button shows as active", async () => {
+    await page.click(`#${DRAW}-setter-buttons`)
+    await page.waitForSelector(`#${DRAW}-tool-polygon-button`)
     await page.click(`#${DRAW}-tool-polygon-button`)
     await until("mode polygon", async () => (await config(page, DRAW)).mode === "polygon" && (await drawMode(page)) === "polygon")
     const active = await page.$eval(`#${DRAW}-tool-polygon-button`, el => el.classList.contains("maplibregl-ctrl-active"))
@@ -146,7 +150,9 @@ checks.draw = async () => {
       await wait(300)
     }
     await until("draw:created pushed", async () => (await pushedSince(page, t0)).includes("draw:created"), 30000)
-    const pushed = (await pushedSince(page, t0)).filter(e => e.startsWith("draw:"))
+    // The events 0.5.0 has: draw:started, which 0.7.1 adds (#176), comes
+    // before draw:created, and is checked by release-0-7-1.mjs.
+    const pushed = (await pushedSince(page, t0)).filter(e => ["draw:created", "draw:updated", "draw:deleted"].includes(e))
     console.log(`     pushed ${json(pushed)}`)
     expect(json(pushed) === json(["draw:created"]), `pushed ${json(pushed)}`)
   })

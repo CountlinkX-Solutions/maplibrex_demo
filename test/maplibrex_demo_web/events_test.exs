@@ -34,7 +34,14 @@ defmodule MaplibrexDemoWeb.EventsTest do
     Examples.ControlGroupExample => %{"example-control-group-map" => @moved},
     Examples.DrawExample => %{
       "example-draw-map" => @map_error,
-      "example-draw" => ["draw:created", "draw:updated", "draw:deleted"]
+      "example-draw" => [
+        "draw:created",
+        "draw:updated",
+        "draw:deleted",
+        "draw:started",
+        "draw:cancelled",
+        "draw:mode_changed"
+      ]
     },
     Examples.FillExtrusionLayerExample => %{
       "example-extrusion-map" => @map_error,

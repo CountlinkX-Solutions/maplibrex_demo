@@ -1,11 +1,27 @@
 defmodule MaplibrexDemoWeb.Examples.DrawExample do
   @moduledoc """
-  The example of `<.draw>`: a geofence editor. A toolbar of
-  `<.control_button>`s in a `<.control_group>` sets the mode the drawing
-  follows; two geofences, a polygon and a circle given by its centre and
-  radius, come from `features` under integer ids; a shape the user draws is
-  stored under the next id, which the reply to `draw:created` gives it on the
-  map; edits and deletions come back as `draw:updated` and `draw:deleted`.
+  The example of `<.draw>`: a geofence editor. Two geofences, a polygon and
+  a circle given by its centre and radius, come from `features` under
+  integer ids; a shape the user draws is stored under the next id, which the
+  reply to `draw:created` gives it on the map; edits and deletions come back
+  as `draw:updated` and `draw:deleted`.
+
+  Who sets the mode is the visitor's choice:
+
+    * the drawing's own toolbar (`toolbar`), with no `mode` given: it sets
+      the mode in the browser and tells the LiveView with
+      `draw:mode_changed`;
+    * the LiveView, with `mode`: the toolbar asks for a mode with
+      `draw:mode_changed`, and the LiveView sets it;
+    * the LiveView, from the page's own toolbar of `<.control_button>`s in a
+      `<.control_group>`, with no toolbar on the drawing.
+
+  The toolbar's labels follow the page's language (`toolbar_labels`).
+
+  A form for the new geofence's name opens with `draw:started`, as the first
+  point of a shape is placed, and closes with `draw:created`, which stores
+  the shape under that name, or `draw:cancelled`, when the shape is given
+  up.
   """
   use MaplibrexDemoWeb, :live_view
 
@@ -23,6 +39,10 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
 
   # The modes the toolbar offers, in its order: the drawing sets up these.
   @draw_modes ~w(polygon rectangle circle select)
+
+  # Who sets the mode: the drawing's toolbar, the LiveView asked by that
+  # toolbar, or the LiveView from the page's own buttons.
+  @setters ~w(toolbar toolbar_mode buttons)
 
   @colors [
     {"purple", "#7c5cd6"},
@@ -63,24 +83,45 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
   def mount(_params, _session, socket) do
     {:ok,
      assign(socket,
+       set_by: "toolbar",
        mode: nil,
        geofences: @geofences,
        next_id: 3,
        fill_color: "#7c5cd6",
+       draft: nil,
+       cancelled: 0,
        map_error: nil
      )}
   end
 
-  # From the toolbar: a tool sets the mode, and a second click on the active
-  # one stops drawing. The guard keeps a mode the drawing does not have, sent
-  # by a crafted click, from reaching it: <.draw> raises on one.
-
+  # Who sets the mode. Each starts with none, as a drawing without `mode`
+  # does.
   @impl true
+  def handle_event("set_by", %{"setter" => setter}, socket) when setter in @setters do
+    {:noreply, assign(socket, set_by: setter, mode: nil)}
+  end
+
+  def handle_event("set_by", _params, socket), do: {:noreply, socket}
+
+  # From the page's own toolbar: a tool sets the mode, and a second click on
+  # the active one stops drawing. The guard keeps a mode the drawing does not
+  # have, sent by a crafted click, from reaching it: <.draw> raises on one.
+
   def handle_event("draw_mode", %{"mode" => mode}, socket) when mode in @draw_modes do
     {:noreply, assign(socket, :mode, if(socket.assigns.mode == mode, do: nil, else: mode))}
   end
 
   def handle_event("draw_mode", _params, socket), do: {:noreply, socket}
+
+  # From the drawing's toolbar: the mode it set, or, with `mode` given, the
+  # mode it asks for, nil for none. Either way @mode follows it; with `mode`
+  # given, that is what sets the mode.
+  def handle_event("draw:mode_changed", %{"mode" => mode}, socket)
+      when mode in @draw_modes or is_nil(mode) do
+    {:noreply, assign(socket, :mode, mode)}
+  end
+
+  def handle_event("draw:mode_changed", _params, socket), do: {:noreply, socket}
 
   def handle_event("fill_color", %{"color" => color}, socket) do
     if Enum.any?(@colors, fn {_name, hex} -> hex == color end) do
@@ -90,19 +131,35 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
     end
   end
 
+  # A shape is under way: the form for its name opens. It closes when the
+  # shape is finished (draw:created) or given up (draw:cancelled).
+  def handle_event("draw:started", %{"mode" => mode}, socket) do
+    {:noreply, assign(socket, :draft, %{mode: mode, name: ""})}
+  end
+
+  def handle_event("draw:cancelled", _params, socket) do
+    {:noreply, socket |> assign(:draft, nil) |> update(:cancelled, &(&1 + 1))}
+  end
+
+  def handle_event("draft", %{"name" => name}, %{assigns: %{draft: %{} = draft}} = socket) do
+    {:noreply, assign(socket, :draft, %{draft | name: name})}
+  end
+
+  def handle_event("draft", _params, socket), do: {:noreply, socket}
+
   # Events from the drawing. A shape the user drew arrives with an id of
   # Terra Draw's; the reply gives it the next id of the LiveView's, under
-  # which it is stored. The shape on the map takes that id before the
-  # re-render that names it, so it never shows twice, and its later events
-  # carry it.
+  # which it is stored, with the name the form gave it. The shape on the map
+  # takes that id before the re-render that names it, so it never shows
+  # twice, and its later events carry it.
 
   def handle_event("draw:created", %{"feature" => feature}, socket) do
     id = socket.assigns.next_id
-    stored = Map.put(feature, "id", id)
+    stored = feature |> Map.put("id", id) |> named(socket.assigns.draft)
 
     {:reply, %{id: id},
      socket
-     |> assign(:next_id, id + 1)
+     |> assign(next_id: id + 1, draft: nil)
      |> update(:geofences, &(&1 ++ [stored]))}
   end
 
@@ -120,20 +177,61 @@ defmodule MaplibrexDemoWeb.Examples.DrawExample do
     {:noreply, assign(socket, :map_error, message)}
   end
 
+  defp named(feature, %{name: name}) do
+    case String.trim(name) do
+      "" -> feature
+      name -> put_in(feature, ["properties", "name"], name)
+    end
+  end
+
+  defp named(feature, nil), do: feature
+
   defp replace(fences, id, feature) do
     Enum.map(fences, fn fence -> if fence["id"] == id, do: feature, else: fence end)
   end
 
   defp draw_modes, do: @draw_modes
   defp colors, do: @colors
+  defp setters, do: @setters
+
+  defp setter_label("toolbar"), do: gettext("Its toolbar")
+  defp setter_label("toolbar_mode"), do: gettext("The LiveView, asked by its toolbar")
+  defp setter_label("buttons"), do: gettext("The LiveView, from the page's buttons")
+
+  defp setter_note("toolbar"),
+    do:
+      gettext(
+        "With no mode given, the drawing's toolbar sets it in the browser, and tells the LiveView with draw:mode_changed."
+      )
+
+  defp setter_note("toolbar_mode"),
+    do:
+      gettext(
+        "With mode given, a button of the toolbar asks for its mode with draw:mode_changed, and the LiveView sets it."
+      )
+
+  defp setter_note("buttons"),
+    do:
+      gettext(
+        "The drawing has no toolbar: the page's own buttons set mode, as before MaplibreX had one."
+      )
+
+  # The toolbar's labels, in the page's language: the accessible name and
+  # tooltip of each button.
+  defp toolbar_labels do
+    labels = for mode <- @draw_modes, into: %{}, do: {mode, tooltip(mode)}
+    Map.put(labels, "cancel", gettext("Give up the shape being drawn"))
+  end
 
   defp tooltip("polygon"), do: gettext("Draw a polygon")
   defp tooltip("rectangle"), do: gettext("Draw a rectangle")
   defp tooltip("circle"), do: gettext("Draw a circle")
   defp tooltip("select"), do: gettext("Select, move, reshape and delete geofences")
 
-  # What the readout says of a geofence: its mode, and a circle's radius.
+  # What the readout says of a geofence: its name, its mode, and a circle's
+  # radius.
   defp kind(fence), do: fence["properties"]["mode"]
+  defp name(fence), do: fence["properties"]["name"]
 
   defp radius(%{"properties" => %{"radius" => radius}}) when is_number(radius),
     do: "#{round(radius)} m"
