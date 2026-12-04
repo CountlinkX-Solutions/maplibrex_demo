@@ -582,7 +582,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
         title: gettext("Live fleet"),
         summary:
           gettext(
-            "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, vans to follow with the camera, and trucks pushed to their layer alone."
+            "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, the trucks pushed to their layer alone, and any of them to follow with the camera."
           ),
         components: [:map, :marker, :geojson_layer, :image, :trail, :navigation_control],
         sample_data: true,

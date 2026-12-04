@@ -174,7 +174,7 @@ defmodule MaplibrexDemoWeb.EventsTest do
     Scenarios.FleetScenario => %{
       "scenario-fleet-map" => ["map:loaded", "map:follow_ended", "map:error"],
       "scenario-fleet-truck" => [],
-      "scenario-fleet-trucks" => [],
+      "scenario-fleet-trucks" => ["layer:feature_clicked"],
       "scenario-fleet-VAN-1" => ["marker:clicked"],
       "scenario-fleet-VAN-2" => ["marker:clicked"],
       "scenario-fleet-VAN-3" => ["marker:clicked"]

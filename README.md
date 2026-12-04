@@ -90,9 +90,10 @@ The `fleet` scenario runs a sample fleet, `MaplibrexDemo.Fleet`
 made-up loops around Valencia. Where each vehicle is depends only on the
 time, so every visit sees the same fleet. The scenario's LiveView reports
 the fleet on a clock of its own, every second, two or five, from the moment
-its map has loaded: the vans are markers that move over the interval and
-that the map can follow, and the trucks are the points of one layer, which
-takes their new positions as `layer:update_data` pushes. Each has a trail.
+its map has loaded: the vans are markers that move over the interval, and
+the trucks are the points of one layer, which takes their new positions as
+`layer:update_data` pushes. Each has a trail, and the map can follow any of
+them: a van by its marker, a truck as a feature of the layer.
 
 ## Wind and currents
 

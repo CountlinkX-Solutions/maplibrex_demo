@@ -1040,12 +1040,12 @@ msgstr "África"
 msgid "Asia"
 msgstr "Asia"
 
-#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:71
+#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:86
 #, elixir-autogen, elixir-format
 msgid "Blue Marble"
 msgstr "Blue Marble"
 
-#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:72
+#: lib/maplibrex_demo_web/examples/raster_tile_source_example.ex:87
 #, elixir-autogen, elixir-format
 msgid "City lights, 2012"
 msgstr "Luces de las ciudades, 2012"
@@ -1072,14 +1072,14 @@ msgstr "América del Sur"
 
 #: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #: lib/maplibrex_demo_web/examples/trail_example.html.heex:93
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:152
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:159
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "Pausar"
 
 #: lib/maplibrex_demo_web/examples/image_source_example.html.heex:52
 #: lib/maplibrex_demo_web/examples/trail_example.html.heex:93
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:152
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:159
 #, elixir-autogen, elixir-format
 msgid "Play"
 msgstr "Reproducir"
@@ -1532,55 +1532,30 @@ msgstr "Un paso"
 msgid "Sample route: a courier going round twelve corners in the centre of Porto, made up for this example. Visitors who ask for less motion see it jump from corner to corner, and the trail joins the corners."
 msgstr "Ruta de ejemplo: un repartidor que recorre doce esquinas en el centro de Oporto, inventadas para este ejemplo. Los visitantes que piden menos movimiento lo ven saltar de esquina en esquina, y el rastro une las esquinas."
 
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "Click a van to follow it."
-msgstr "Haz clic en una furgoneta para seguirla."
-
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:174
-#, elixir-autogen, elixir-format
-msgid "Follow a van"
-msgstr "Seguir una furgoneta"
-
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:26
-#, elixir-autogen, elixir-format
-msgid "Following %{van}. Drag the map to stop."
-msgstr "Siguiendo a %{van}. Arrastra el mapa para dejar de seguirla."
-
 #: lib/maplibrex_demo_web/catalogue.ex:582
 #, elixir-autogen, elixir-format
 msgid "Live fleet"
 msgstr "Flota en vivo"
 
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:155
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:162
 #, elixir-autogen, elixir-format
 msgid "One report"
 msgstr "Un informe"
 
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:146
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "Reports"
 msgstr "Informes"
 
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:193
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:200
 #, elixir-autogen, elixir-format
 msgid "Sample data: made-up vans and trucks going round made-up loops around Valencia, faster than city traffic, in straight lines between the corners of each loop."
 msgstr "Datos de ejemplo: furgonetas y camiones inventados que recorren circuitos inventados alrededor de Valencia, más rápido que el tráfico de la ciudad, en línea recta entre las esquinas de cada circuito."
 
-#: lib/maplibrex_demo_web/catalogue.ex:584
-#, elixir-autogen, elixir-format
-msgid "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, vans to follow with the camera, and trucks pushed to their layer alone."
-msgstr "Furgonetas y camiones de ejemplo que informan de su posición desde el servidor y se mueven entre un informe y el siguiente, con rastros detrás, furgonetas que seguir con la cámara y camiones enviados solos a su capa."
-
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:186
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "Stop following"
 msgstr "Dejar de seguir"
-
-#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:198
-#, elixir-autogen, elixir-format
-msgid "The vans are markers, which the map can follow. The trucks are the points of one layer, which takes only their new positions from the server. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
-msgstr "Las furgonetas son marcadores, que el mapa puede seguir. Los camiones son los puntos de una capa, que recibe del servidor solo sus nuevas posiciones. Los visitantes que piden menos movimiento ven los vehículos, y el mapa que sigue a uno, saltar de un informe al siguiente."
 
 #: lib/maplibrex_demo_web/examples/draw_example.html.heex:77
 #, elixir-autogen, elixir-format
@@ -1606,3 +1581,28 @@ msgstr "MaplibreX %{version} hace que un mapa con puntos o rastros en movimiento
 #, elixir-autogen, elixir-format
 msgid "MaplibreX %{version} lets a map with moving points or trails load on time: a geojson_layer with transition, and a trail, no longer keep the map from loading while what they draw moves, so map:loaded comes and the opening flight starts. It is published on Hex."
 msgstr "MaplibreX %{version} hace que un mapa con puntos o rastros en movimiento cargue a tiempo: un geojson_layer con transition, y un trail, ya no impiden que el mapa cargue mientras se mueve lo que dibujan, así que map:loaded llega y el vuelo inicial empieza. Está publicada en Hex."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "Click a van or a truck to follow it."
+msgstr "Haz clic en una furgoneta o en un camión para seguirlo."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:181
+#, elixir-autogen, elixir-format
+msgid "Follow a vehicle"
+msgstr "Seguir un vehículo"
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Following %{vehicle}. Drag the map to stop."
+msgstr "Siguiendo a %{vehicle}. Arrastra el mapa para dejar de seguirlo."
+
+#: lib/maplibrex_demo_web/catalogue.ex:584
+#, elixir-autogen, elixir-format
+msgid "Sample vans and trucks that report their positions from the server and move between reports, with trails behind them, the trucks pushed to their layer alone, and any of them to follow with the camera."
+msgstr "Furgonetas y camiones de ejemplo que informan de su posición desde el servidor y se mueven entre un informe y el siguiente, con rastros detrás, los camiones enviados solos a su capa, y cualquiera de ellos que seguir con la cámara."
+
+#: lib/maplibrex_demo_web/scenarios/fleet_scenario.html.heex:205
+#, elixir-autogen, elixir-format
+msgid "The vans are markers. The trucks are the points of one layer, which takes only their new positions from the server. The map follows either: a van by its marker's id, a truck by the layer's id and the truck's. Visitors who ask for less motion see the vehicles, and the map that follows one, jump from one report to the next."
+msgstr "Las furgonetas son marcadores. Los camiones son los puntos de una capa, que recibe del servidor solo sus nuevas posiciones. El mapa sigue a unos y otros: una furgoneta por el id de su marcador, un camión por el id de la capa y el del camión. Los visitantes que piden menos movimiento ven los vehículos, y el mapa que sigue a uno, saltar de un informe al siguiente."
