@@ -8,7 +8,8 @@ to the library issue that explains it. Each one that works has an example: the
 running map next to the HEEx and Elixir source that produce it. Scenarios
 combine several components into one map.
 
-It runs locally; there is no public deployment.
+It runs locally, or on a server from a Docker image: see
+[Deploying the demo](#deploying-the-demo).
 
 ## Coverage
 
@@ -183,7 +184,220 @@ npm run check -- theme            # one check, against the server on port 4003
 
 `test/browser/README.md` lists the checks and the options. CI
 (`.github/workflows/ci.yml`) runs `mix precommit` and every browser check, one
-job each, on pull requests and pushes to `main`.
+job each, on pull requests, pushes to `main` and tags; after a push to `main`
+or a tag it also publishes the image (see
+[Deploying the demo](#deploying-the-demo)).
+
+## Deploying the demo
+
+The demo runs on a server as a release in a Docker image, behind
+[Caddy](https://caddyserver.com), which gets and renews the HTTPS certificate
+by itself. The files are in the repository:
+
+| File | What it is |
+| --- | --- |
+| `Dockerfile` | The image: the release built with `mix release`, run as `nobody` on Debian slim |
+| `rel/` | What the release adds: `bin/server`, `bin/health` (the image's health check) and `env.sh.eex` |
+| `deploy/compose.yaml` | The stack for the server: the demo and Caddy |
+| `deploy/Caddyfile` | Caddy's site: HTTPS, compression, a few headers, the proxy to the demo |
+| `deploy/.env.example` | The settings the stack needs, to copy to `deploy/.env` on the server |
+
+### The image
+
+CI builds it once `mix precommit` and the browser checks pass, and publishes
+it to the GitHub container registry as
+`ghcr.io/countlinkx-solutions/maplibrex_demo`, for linux/amd64:
+
+- after a push to `main`, tagged `sha-<commit>` and `latest`;
+- after a tag is pushed, tagged `sha-<commit>` and the tag's name.
+
+To build it yourself:
+
+```bash
+docker build -t maplibrex_demo .
+```
+
+The build fetches the Elixir dependencies, installs the JavaScript ones with
+`npm ci` from `assets/package-lock.json` (Node.js comes from the official
+image of the same Debian release), compiles, and runs `mix assets.deploy`:
+Tailwind and esbuild minified, maplibre-gl's worker copied, and every file
+digested. The release keeps the documentation of the modules, which the
+Events and Attributes tabs read from MaplibreX at run time (`releases/0` in
+`mix.exs`). Erlang distribution, which `bin/maplibrex_demo remote` uses,
+listens on the container's loopback interface only (`rel/env.sh.eex`).
+
+The image holds no secret. It takes its settings from the environment when
+it starts:
+
+| Variable | What it is |
+| --- | --- |
+| `PHX_HOST` | Required. The host name the demo is served at, `maplibrex.countlinkxsolutions.com`: the demo writes its links with it and accepts LiveView's WebSocket only from pages of that host |
+| `SECRET_KEY_BASE` | Required. Signs the session cookie and LiveView's tokens. Generate one with `mix phx.gen.secret` |
+| `PORT` | Optional: the port the demo listens on inside the container, 4000 by default |
+
+To try the image alone:
+
+```bash
+docker run --rm --init -p 4000:4000 \
+  -e SECRET_KEY_BASE="$(mix phx.gen.secret)" -e PHX_HOST=localhost \
+  maplibrex_demo
+```
+
+<http://localhost:4000> then serves the demo: `localhost` is left out of the
+redirect to HTTPS.
+
+### On the server
+
+The server needs Docker with the Compose plugin, ports 80 and 443 free, and
+a DNS record (A, and AAAA if it has IPv6) that points the host name at it:
+Caddy asks Let's Encrypt for the certificate as it starts, and Let's Encrypt
+checks the name over port 80 or 443.
+
+Copy `deploy/compose.yaml`, `deploy/Caddyfile` and `deploy/.env.example` to
+a directory of the server, then:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+# Fill in PHX_HOST and SECRET_KEY_BASE (mix phx.gen.secret, or
+# openssl rand -base64 48).
+docker compose pull && docker compose up -d
+```
+
+`docker compose ps` shows the demo `healthy` once it answers `GET /healthz`;
+Caddy starts after it. Both start again by themselves when they stop, and
+when Docker starts with the server (`restart: unless-stopped`). The
+certificates are kept in the `caddy_data` volume, so a restart does not ask
+Let's Encrypt again.
+
+The image is public only once its package on GitHub is: the first time CI
+publishes it, set the package's visibility to public in its settings
+(Packages, `maplibrex_demo`, Package settings). Until then the server needs
+`docker login ghcr.io` with a token that can read packages.
+
+### A new version, after a MaplibreX release
+
+1. In the demo, follow the release (see
+   [Which version of MaplibreX it runs](#which-version-of-maplibrex-it-runs)),
+   with its pull request; merging it into `main` publishes a new image as
+   `latest` and `sha-<commit>`.
+2. On the server, in the directory of `compose.yaml`:
+
+   ```bash
+   docker compose pull && docker compose up -d
+   ```
+
+   Compose replaces the demo's container; the pages open at the time
+   reconnect by themselves.
+
+To run a given build, or to go back to the one before, set `DEMO_TAG` in
+`.env` to its `sha-<commit>` tag and run the same command.
+
+### What the production configuration does
+
+- HTTPS ends at Caddy, which redirects plain HTTP and passes the scheme on
+  in `X-Forwarded-Proto`. `force_ssl` in `config/prod.exs` trusts that
+  header, sets HSTS on every response and redirects any request that did
+  not arrive over HTTPS, except `/healthz`.
+- `GET /healthz` answers `200 ok` from the top of the endpoint
+  (`MaplibrexDemoWeb.Plugs.Health`): no session, no line in the log.
+- LiveView's WebSocket is accepted only from pages of `PHX_HOST`
+  (`check_origin` in `config/runtime.exs`).
+- The log is at info level: two lines for each page requested and a few
+  for each WebSocket connected, without addresses (the demo sees Caddy's);
+  static files and `/healthz` are not logged. Docker keeps five files of
+  10 MB at most per container; Caddy writes no access log.
+- Caddy compresses with zstd or gzip, sets `X-Content-Type-Options` and
+  `Referrer-Policy` where the demo has not, and lets browsers keep the
+  JavaScript chunks for a year: esbuild names them after their content.
+  The digested assets carry their own year-long `Cache-Control`.
+
+There is no `Content-Security-Policy` beyond Phoenix's own
+(`base-uri 'self'; frame-ancestors 'self'`). One that restricts scripts and
+connections would have to list every tile, style, glyph and imagery host
+the examples use (OpenFreeMap and whatever its styles name, MapLibre's demo
+tiles, Mapterhorn, NASA GIBS), allow the workers MapLibre starts and the
+inline styles the pages and the map libraries set; it would break a page
+whenever an example gains a source, for little gain on a site with no
+accounts, no forms that store anything and nothing a visitor writes that
+another one sees.
+
+### What a visitor costs
+
+Each open tab holds a WebSocket, a process for it, and one LiveView process
+for the page and one for its example or scenario. Measured on the image, the
+VM at rest takes 86 MB (Docker counts 150 MB for the container); with 200
+tabs open, joined over the WebSocket by a script as the browser's LiveView
+does:
+
+| 200 tabs of | The VM's memory | Per tab | Schedulers busy |
+| --- | --- | --- | --- |
+| `/components/map` | 101 MB | 75 KB: the connection 3 KB, the page 48 KB, the example 9 KB | 0.01 % of 16 |
+| `/scenarios/fleet`, reporting every 2 s | 149 MB | 320 KB: the connection 54 KB, the page 44 KB, the fleet 190 KB | 0.1 % of 16 |
+
+Back to 86 MB once they close. The fleet is each tab's own: a clock in the
+scenario's LiveView, from the moment its map has loaded, and positions
+computed from the time (`MaplibrexDemo.Fleet`), so 200 fleets cost 100
+small reports a second and nothing is shared between visitors.
+
+Nothing a visitor does writes to disk or makes the server call another
+service: the tiles, styles and imagery come straight from their hosts to
+the browser, and Req is only used by `mix demo.fields`. What a visitor's
+events can make the server keep is bounded, and goes with the tab:
+
+- A message over the WebSocket is 256 KB at most; a larger one closes the
+  connection (1009). The browser checks send 1,976 messages, all but three
+  under 8 KB, the largest 62 KB (a road clicked with its geometry).
+- The connection process collects its garbage with a full sweep each time
+  (`fullsweep_after: 0`): it kept the garbage of encoding the first page,
+  about 670 KB per tab, nearly 1 MB per fleet tab in all before.
+- The component page keeps the last payload of documented events only, the
+  deck.gl scenario the layers it has, the marker example 50 markers and the
+  draw example 50 geofences at most.
+
+What was not limited, and why:
+
+- Connections: at these costs the 1 GB of the container holds thousands of
+  tabs, and a cap on connections would send the ones past it to LiveView's
+  long-polling fallback, which holds the same processes without a
+  connection.
+- Events: one script sending events as fast as it could, 45,000 a second,
+  kept six tenths of one scheduler busy; the server answered every one with
+  nothing queued and no memory kept, and 20 fleets open at the same time got
+  every report on time. A few such scripts would take a small server's CPU,
+  as they would with any limit per connection, since more connections are
+  free to open.
+- Idle tabs: a fleet left open keeps reporting, at the cost above.
+
+### Running the stack locally
+
+The same stack runs on a workstation with a `.localhost` host name, for which
+Caddy uses a certificate of its own local authority instead of Let's
+Encrypt's, and an override file, kept out of the repository, that runs the
+image built here and moves Caddy to high ports:
+
+```yaml
+# compose.local.yaml
+services:
+  demo:
+    image: maplibrex_demo
+  caddy:
+    ports: !override
+      - "127.0.0.1:18080:80"
+      - "127.0.0.1:18443:443"
+```
+
+```bash
+cd deploy
+cp .env.example .env    # PHX_HOST=maplibrex.localhost, and a SECRET_KEY_BASE
+docker compose -f compose.yaml -f compose.local.yaml up -d
+curl -k --resolve maplibrex.localhost:18443:127.0.0.1 https://maplibrex.localhost:18443/healthz
+```
+
+A browser warns about the certificate until Caddy's root, in the
+`caddy_data` volume (`/data/caddy/pki/authorities/local/root.crt`), is
+trusted. `docker compose -f compose.yaml -f compose.local.yaml down -v`
+removes the stack and its volumes.
 
 ## How the catalogue stays in step with the library
 
