@@ -49,8 +49,10 @@ defmodule MaplibrexDemo.ProdConfigTest do
              ]
     end
 
-    test "accepts LiveView's WebSocket only from pages of that host, over HTTPS" do
-      assert runtime_endpoint()[:check_origin] == ["https://maplibrex.example.org"]
+    # By host alone: the proxy decides the scheme and the port, and a port
+    # in the allowed origin would have to match the page's own.
+    test "accepts LiveView's WebSocket only from pages of that host" do
+      assert runtime_endpoint()[:check_origin] == ["//maplibrex.example.org"]
     end
 
     test "refuses to start without PHX_HOST" do
