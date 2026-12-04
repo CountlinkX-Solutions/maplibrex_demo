@@ -14,29 +14,30 @@
     />
   </.example_frame>
 
-  <%!-- MapLibre's demo tiles: a point per country in the "centroids" layer. --%>
+  <%!-- MapLibre's demo tiles: a point per country in the "centroids" layer.
+        promote_id: each point's id is its NAME, which feature state finds
+        it by. --%>
   <.vector_tile_source
     id="example-circle-countries"
     map_id="example-circle-map"
     tiles={["https://demotiles.maplibre.org/tiles/{z}/{x}/{y}.pbf"]}
     max_zoom={6}
     attribution="Natural Earth, MapLibre demo tiles"
+    promote_id="NAME"
     events={["source:error"]}
   />
 
+  <%!-- feature_state: the selected country's point has selected: true, and
+        hover lights the point under the pointer, in the browser. The ring's
+        paint reads both with ["feature-state", ...]. --%>
   <.circle_layer
     id="example-circle-layer"
     map_id="example-circle-map"
     source_id="example-circle-countries"
     source_layer="centroids"
-    paint={
-      %{
-        "circle-color" => @color,
-        "circle-radius" => @radius,
-        "circle-stroke-color" => "#ffffff",
-        "circle-stroke-width" => 1.5
-      }
-    }
+    paint={paint(@color, @radius, @theme)}
+    feature_state={selection(@selected)}
+    hover
     events={["layer:feature_clicked"]}
   />
 
@@ -63,8 +64,16 @@
       </.form>
     </.example_group>
 
+    <.example_group id="example-circle-selection" label="feature_state" code>
+      <.example_button id="example-circle-clear" phx-click="clear" disabled={!@selected}>
+        {gettext("Clear the selection")}
+      </.example_button>
+    </.example_group>
+
     <.example_note id="example-circle-data" icon="hero-cursor-arrow-rays-micro">
-      {gettext("A point per country, from MapLibre's demo tiles. Click one.")}
+      {gettext(
+        "A point per country, from MapLibre's demo tiles. Click one to select it: its feature state rings it. The point under the pointer is lit."
+      )}
     </.example_note>
   </div>
 
