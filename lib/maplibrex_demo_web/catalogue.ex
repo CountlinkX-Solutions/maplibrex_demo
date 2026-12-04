@@ -600,6 +600,18 @@ defmodule MaplibrexDemoWeb.Catalogue do
         sample_data: true,
         module: MaplibrexDemoWeb.Scenarios.ZonesScenario,
         notes: []
+      },
+      %{
+        id: :clusters,
+        title: gettext("Clustered places"),
+        summary:
+          gettext(
+            "Sample places drawn as clusters where they are close together on the screen: a click opens a cluster, and the places it held are listed beside the map, ten at a time."
+          ),
+        components: [:map, :geojson_layer, :symbol_layer, :navigation_control],
+        sample_data: true,
+        module: MaplibrexDemoWeb.Scenarios.ClustersScenario,
+        notes: []
       }
     ]
   end

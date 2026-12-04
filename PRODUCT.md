@@ -50,8 +50,8 @@ The map is declared in HEEx and driven from the server: assigns change the map, 
 
 ## Evidence on Hand
 
-- A catalogue of the 36 components at `/components`, 32 of them with an interactive example, and seven scenarios at `/scenarios` (3D terrain, heatmap, buildings, wind and ocean currents, deck.gl, live fleet, delivery zones). The nine old pages are gone; their URLs redirect to the catalogue and the scenarios.
-- Sample data on `/scenarios/heatmap`, `/scenarios/buildings`, `/scenarios/deckgl`, `/scenarios/fleet` and `/scenarios/zones` is generated, not real; it must be labelled as sample data and never described as real measurements. The live fleet's vehicles and loops are made up (`MaplibrexDemo.Fleet`) and move faster than city traffic; so are the delivery zones around Valencia.
+- A catalogue of the 36 components at `/components`, 32 of them with an interactive example, and eight scenarios at `/scenarios` (3D terrain, heatmap, buildings, wind and ocean currents, deck.gl, live fleet, delivery zones, clustered places). The nine old pages are gone; their URLs redirect to the catalogue and the scenarios.
+- Sample data on `/scenarios/heatmap`, `/scenarios/buildings`, `/scenarios/deckgl`, `/scenarios/fleet`, `/scenarios/zones` and `/scenarios/clusters` is generated, not real; it must be labelled as sample data and never described as real measurements. The live fleet's vehicles and loops are made up (`MaplibrexDemo.Fleet`) and move faster than city traffic; so are the delivery zones around Valencia and the clustered places around Lisbon.
 - The wind and currents on `/scenarios/flow` are real NOAA data (a GFS forecast, CoastWatch's currents from satellite altimetry), shown with their time, source and licence. They are files of the demo, not live: `mix demo.fields` downloads them again.
 - There are no testimonials, usage numbers, benchmarks or customer names; none may be invented.
 

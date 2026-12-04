@@ -319,7 +319,7 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
 
     test "every scenario of the old pages is rebuilt, and the later ones follow them" do
       assert Enum.map(Catalogue.scenarios(), & &1.id) ==
-               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl, :fleet, :zones]
+               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl, :fleet, :zones, :clusters]
 
       for scenario <- Catalogue.scenarios() do
         assert scenario.module, "#{scenario.id} has no page"
@@ -346,6 +346,16 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     assert zones.module == MaplibrexDemoWeb.Scenarios.ZonesScenario
     assert zones.sample_data
     assert [:map, :geojson_layer, :line_layer] -- zones.components == []
+  end
+
+  # The clustered places show what MaplibreX 0.7.0 adds to clusters (#178),
+  # on sample places.
+  test "the clustered places use the layer and a symbol layer over its source, on sample data" do
+    {:ok, clusters} = Catalogue.fetch_scenario("clusters")
+
+    assert clusters.module == MaplibrexDemoWeb.Scenarios.ClustersScenario
+    assert clusters.sample_data
+    assert [:map, :geojson_layer, :symbol_layer] -- clusters.components == []
   end
 
   describe "next_release/0" do

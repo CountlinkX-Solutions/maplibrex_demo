@@ -366,6 +366,7 @@ msgid "Nairobi"
 msgstr ""
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:142
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Next"
 msgstr ""
@@ -457,6 +458,7 @@ msgid "Preview"
 msgstr ""
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:131
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "Previous"
 msgstr ""
@@ -1558,12 +1560,12 @@ msgstr ""
 msgid "Choose a tool in the map's top-left corner. A polygon takes a click per corner and closes on its first one; a rectangle or a circle takes two clicks. With select, drag a geofence or its corners, or the middle of a polygon's edge to add a corner, and press Delete to remove it."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:659
+#: lib/maplibrex_demo_web/catalogue.ex:671
 #, elixir-autogen, elixir-format
 msgid "A `<.geojson_layer>` with `transition` no longer keeps the map from loading while its points move: `map:loaded` comes on time, a map's `curtain` no longer waits for its timeout, and the opening flight (`fly`) starts. Beginning the layer's pushes at `map:loaded`, as the library's fleet guide did in 0.6.2, is no longer needed. A layer of 1,000 moving points advances less often than before, and the moving layers of one map advance together, at the pace of the slowest."
 msgstr ""
 
-#: lib/maplibrex_demo_web/catalogue.ex:666
+#: lib/maplibrex_demo_web/catalogue.ex:678
 #, elixir-autogen, elixir-format
 msgid "A `<.trail>` no longer keeps the map from loading while the marker or the points it follows move. It gives MapLibre its line together with the map's moving layers and other trails, at their pace, and the line still ends where the marker or the point stops. A layer with a trail advances as often as its trail can be written."
 msgstr ""
@@ -1661,4 +1663,49 @@ msgstr ""
 #: lib/maplibrex_demo_web/scenarios/zones_scenario.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "alert"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:125
+#, elixir-autogen, elixir-format
+msgid "A click on a cluster zooms in to where it breaks apart, in the browser, and the server asks the layer for the places it held, ten at a time."
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:80
+#, elixir-autogen, elixir-format
+msgid "Click a cluster to list its places, or a place to list it alone."
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Click it again."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:606
+#, elixir-autogen, elixir-format
+msgid "Clustered places"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:96
+#, elixir-autogen, elixir-format
+msgid "Page through the cluster"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Places listed"
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:120
+#, elixir-autogen, elixir-format
+msgid "Sample data: 400 places generated around five parts of Lisbon, with a fixed seed. They are not real places."
+msgstr ""
+
+#: lib/maplibrex_demo_web/catalogue.ex:608
+#, elixir-autogen, elixir-format
+msgid "Sample places drawn as clusters where they are close together on the screen: a click opens a cluster, and the places it held are listed beside the map, ten at a time."
+msgstr ""
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "The layer could not list that cluster:"
 msgstr ""
