@@ -13,6 +13,11 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
       `layer:cluster_leaves_loaded`. Each request carries a `ref`, which the
       answer gives back, so that an answer to an earlier request is dropped.
     * A click on a single place lists it alone, from its feature.
+    * The clusters are drawn by the layer's paint, or, with a
+      `:cluster_marker` slot, as HTML of the page's own: the count, a badge
+      of the new places it holds, and a pie of its cafés and shops, filled
+      in the browser from each cluster's properties, which
+      `cluster_properties` sums.
 
   The places are generated with a fixed seed, so every visit draws the same
   map. They are not real places.
@@ -36,6 +41,15 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
   # How many places a request asks for, and the page of the list.
   @limit 10
 
+  # The palette, once: a café, a shop, and a cluster drawn by paint. The
+  # layer's paint, the HTML clusters and the legend all read it.
+  @kinds [{"cafe", "#7c5cd6"}, {"shop", "#0f8b8d"}]
+  @cluster_color "#d9480f"
+  @new_color "#c92a2a"
+
+  # How the clusters are drawn: by the layer's paint, or as HTML.
+  @drawings ~w(paint html)
+
   # Centre and spread, in degrees, of each part of Lisbon the sample places
   # gather around.
   @hotspots [
@@ -51,6 +65,7 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
     socket =
       socket
       |> assign(cluster: nil, listed: [], request: 0, error: nil, map_error: nil)
+      |> assign(:drawn, "paint")
       # The places, once: they never change, so LiveView never sends them again.
       |> assign(:places, sample_places())
 
@@ -103,6 +118,14 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
 
   def handle_event("page", _params, socket), do: {:noreply, socket}
 
+  # How the clusters are drawn. The layer keeps its source: only the slot
+  # comes and goes.
+  def handle_event("drawn", %{"drawn" => drawn}, socket) when drawn in @drawings do
+    {:noreply, assign(socket, :drawn, drawn)}
+  end
+
+  def handle_event("drawn", _params, socket), do: {:noreply, socket}
+
   def handle_event("map:error", %{"error" => message}, socket) do
     {:noreply, assign(socket, :map_error, message)}
   end
@@ -144,7 +167,7 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
     cluster? = ["has", "point_count"]
 
     %{
-      "circle-color" => ["case", cluster?, "#7c5cd6", "#0f8b8d"],
+      "circle-color" => ["case", cluster?, @cluster_color, kind_color()],
       "circle-radius" => [
         "case",
         cluster?,
@@ -155,6 +178,49 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
       "circle-stroke-width" => 2
     }
   end
+
+  # ["match", ["get", "kind"], "cafe", "#7c5cd6", "shop", "#0f8b8d", ...]:
+  # the last colour is for any other kind.
+  defp kind_color do
+    ["match", ["get", "kind"]] ++ Enum.flat_map(@kinds, &Tuple.to_list/1) ++ ["#63637a"]
+  end
+
+  # What each cluster sums of its places: its cafés and its new places.
+  # Each is a property of the cluster, which the HTML reads.
+  defp cluster_properties do
+    %{
+      "cafes" => ["+", ["case", ["==", ["get", "kind"], "cafe"], 1, 0]],
+      "new" => ["+", ["case", ["get", "new"], 1, 0]]
+    }
+  end
+
+  # The pie of a cluster drawn as HTML: its share of cafés, in the cafés'
+  # colour, the rest in the shops', from the CSS custom properties the
+  # browser sets on each cluster.
+  defp pie_style do
+    [{"cafe", cafe}, {"shop", shop}] = @kinds
+
+    "--share: calc(var(--cluster-cafes) / var(--cluster-point-count) * 100%); " <>
+      "background: conic-gradient(#{cafe} 0 var(--share), #{shop} var(--share) 100%)"
+  end
+
+  # The legend's swatch of a cluster: a pie of so many cafés in so many places.
+  defp pie_style_of(cafes, places) do
+    [{"cafe", cafe}, {"shop", shop}] = @kinds
+    share = round(cafes / places * 100)
+    "background: conic-gradient(#{cafe} 0 #{share}%, #{shop} #{share}% 100%)"
+  end
+
+  defp kind_label("cafe"), do: gettext("Café")
+  defp kind_label("shop"), do: gettext("Shop")
+
+  defp kinds, do: @kinds
+  defp drawings, do: @drawings
+  defp cluster_color, do: @cluster_color
+  defp new_color, do: @new_color
+
+  defp drawing_label("paint"), do: "paint"
+  defp drawing_label("html"), do: ":cluster_marker"
 
   # Sample data, generated with a fixed seed: the same places on every visit.
   defp sample_places do
@@ -175,7 +241,14 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenario do
               Float.round(lat + dy * spread, 5)
             ]
           },
-          "properties" => %{"place_id" => "P-" <> String.pad_leading("#{i}", 3, "0")}
+          "properties" => %{
+            "place_id" => "P-" <> String.pad_leading("#{i}", 3, "0"),
+            # About two in five places are cafés, by a hash of its number
+            # (its hotspot is its number modulo 5), and one in seventeen is
+            # new: the positions stay as the seed gives them.
+            "kind" => if(:erlang.phash2({i, :kind}, 5) < 2, do: "cafe", else: "shop"),
+            "new" => rem(i * 13, 17) == 0
+          }
         }
 
         {feature, seed}

@@ -361,7 +361,7 @@ msgid "Nairobi"
 msgstr "Nairobi"
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:142
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:112
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "Next"
 msgstr "Siguiente"
@@ -453,7 +453,7 @@ msgid "Preview"
 msgstr "Vista previa"
 
 #: lib/maplibrex_demo_web/components/catalogue_components.ex:131
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:104
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "Previous"
 msgstr "Anterior"
@@ -1638,17 +1638,17 @@ msgstr "Zonas"
 msgid "alert"
 msgstr "alerta"
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:125
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "A click on a cluster zooms in to where it breaks apart, in the browser, and the server asks the layer for the places it held, ten at a time."
 msgstr "Un clic en un grupo acerca el mapa hasta donde se separa, en el navegador, y el servidor pide a la capa los lugares que contenía, de diez en diez."
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:80
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "Click a cluster to list its places, or a place to list it alone."
 msgstr "Haz clic en un grupo para listar sus lugares, o en un lugar para listarlo solo."
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:75
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Click it again."
 msgstr "Vuelve a hacer clic en él."
@@ -1658,17 +1658,17 @@ msgstr "Vuelve a hacer clic en él."
 msgid "Clustered places"
 msgstr "Lugares agrupados"
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:96
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "Page through the cluster"
 msgstr "Recorrer el grupo"
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:55
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "Places listed"
 msgstr "Lugares listados"
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:120
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "Sample data: 400 places generated around five parts of Lisbon, with a fixed seed. They are not real places."
 msgstr "Datos de ejemplo: 400 lugares generados alrededor de cinco zonas de Lisboa, con una semilla fija. No son lugares reales."
@@ -1678,7 +1678,7 @@ msgstr "Datos de ejemplo: 400 lugares generados alrededor de cinco zonas de Lisb
 msgid "Sample places drawn as clusters where they are close together on the screen: a click opens a cluster, and the places it held are listed beside the map, ten at a time."
 msgstr "Lugares de ejemplo dibujados como grupos donde están cerca en la pantalla: un clic abre un grupo, y los lugares que contenía se listan junto al mapa, de diez en diez."
 
-#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:73
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "The layer could not list that cluster:"
 msgstr "La capa no pudo listar ese grupo:"
@@ -1974,3 +1974,43 @@ msgstr "Rastros de las furgonetas"
 #, elixir-autogen, elixir-format
 msgid "Van, a marker"
 msgstr "Furgoneta, un marcador"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "A cluster"
+msgstr "Un grupo"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "A cluster: its cafés and shops"
+msgstr "Un grupo: sus cafeterías y tiendas"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.ex:214
+#, elixir-autogen, elixir-format
+msgid "Café"
+msgstr "Cafetería"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:149
+#, elixir-autogen, elixir-format
+msgid "Clusters drawn by"
+msgstr "Grupos dibujados con"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "New places in a cluster"
+msgstr "Lugares nuevos en un grupo"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Places"
+msgstr "Lugares"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.ex:215
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr "Tienda"
+
+#: lib/maplibrex_demo_web/scenarios/clusters_scenario.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "{point_count} places, {cafes} cafés, {new} new"
+msgstr "{point_count} lugares, {cafes} cafeterías, {new} nuevos"

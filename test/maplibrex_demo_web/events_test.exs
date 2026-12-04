@@ -212,7 +212,8 @@ defmodule MaplibrexDemoWeb.EventsTest do
     Scenarios.ClustersScenario => %{
       "scenario-clusters-map" => @map_error,
       "scenario-clusters-places" => ["layer:feature_clicked"],
-      "scenario-clusters-counts" => []
+      "scenario-clusters-counts" => [],
+      "scenario-clusters-legend" => []
     },
     Scenarios.ZonesScenario => %{
       "scenario-zones-map" => @map_error,

@@ -215,6 +215,85 @@ defmodule MaplibrexDemoWeb.Scenarios.ClustersScenarioTest do
     end
   end
 
+  # MaplibreX 0.8.0 (#194): clusters drawn as HTML of the application's own,
+  # with a :cluster_marker slot, filled in the browser from each cluster's
+  # properties.
+  describe "clusters drawn as HTML" do
+    defp template(view) do
+      view
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("##{@layer}")
+      |> LazyHTML.attribute("data-cluster-template")
+      |> List.first()
+    end
+
+    test "each place is a café or a shop, and some are new, which the clusters sum", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      features = attribute(view, @layer, "data-geojson")["features"]
+
+      assert features |> Enum.map(& &1["properties"]["kind"]) |> Enum.uniq() |> Enum.sort() ==
+               ~w(cafe shop)
+
+      assert Enum.any?(features, & &1["properties"]["new"])
+      refute Enum.all?(features, & &1["properties"]["new"])
+
+      assert %{"cafes" => _, "new" => _} = config(view, @layer)["source"]["clusterProperties"]
+    end
+
+    test "are drawn by the layer's paint at first, the counts by the symbol layer", %{conn: conn} do
+      view = mount_scenario(conn)
+
+      assert template(view) == nil
+      assert has_element?(view, "#scenario-clusters-counts")
+      assert has_element?(view, ~s(#scenario-clusters-drawn-paint[aria-pressed="true"]))
+    end
+
+    test "HTML clusters: a template with the count, a badge of new places and a pie of cafés", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      view |> element("#scenario-clusters-drawn-html") |> render_click()
+
+      html = template(view)
+      assert html =~ ~s(data-cluster-text="point_count_abbreviated")
+      assert html =~ ~s(data-cluster-show="new")
+      assert html =~ ~s(data-cluster-text="new")
+      assert html =~ "var(--cluster-cafes)"
+      assert html =~ "var(--cluster-point-count)"
+      assert html =~ "aria-label"
+      refute has_element?(view, "#scenario-clusters-counts")
+      assert has_element?(view, "#assign-drawn", "html")
+
+      view |> element("#scenario-clusters-drawn-paint") |> render_click()
+      assert template(view) == nil
+    end
+
+    test "a way of drawing it does not offer is ignored", %{conn: conn} do
+      view = mount_scenario(conn)
+
+      render_click(view, "drawn", %{"drawn" => "svg"})
+
+      assert has_element?(view, "#assign-drawn", "paint")
+    end
+
+    test "the points are coloured by kind, and the legend says so from the same palette", %{
+      conn: conn
+    } do
+      view = mount_scenario(conn)
+
+      ["case", ["has", "point_count"], _cluster, ["match", ["get", "kind"] | pairs]] =
+        config(view, @layer)["layer"]["paint"]["circle-color"]
+
+      assert Enum.take(pairs, 4) == ["cafe", "#7c5cd6", "shop", "#0f8b8d"]
+      assert has_element?(view, ~s(#scenario-clusters-legend[phx-hook="LegendHook"]))
+    end
+  end
+
   test "map:error is shown over the map", %{conn: conn} do
     view = mount_scenario(conn)
 
