@@ -588,6 +588,18 @@ defmodule MaplibrexDemoWeb.Catalogue do
         sample_data: true,
         module: MaplibrexDemoWeb.Scenarios.FleetScenario,
         notes: []
+      },
+      %{
+        id: :zones,
+        title: gettext("Delivery zones"),
+        summary:
+          gettext(
+            "Sample delivery zones drawn by their outline, picked from a list beside the map or with a click inside them, lit under the pointer and from the list, with alerts raised from the server."
+          ),
+        components: [:map, :geojson_layer, :line_layer, :navigation_control],
+        sample_data: true,
+        module: MaplibrexDemoWeb.Scenarios.ZonesScenario,
+        notes: []
       }
     ]
   end

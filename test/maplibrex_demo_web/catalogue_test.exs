@@ -317,9 +317,9 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
       end
     end
 
-    test "every scenario of the old pages is rebuilt, and the live fleet follows them" do
+    test "every scenario of the old pages is rebuilt, and the later ones follow them" do
       assert Enum.map(Catalogue.scenarios(), & &1.id) ==
-               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl, :fleet]
+               [:terrain_3d, :heatmap, :buildings, :flow, :deckgl, :fleet, :zones]
 
       for scenario <- Catalogue.scenarios() do
         assert scenario.module, "#{scenario.id} has no page"
@@ -336,6 +336,16 @@ defmodule MaplibrexDemoWeb.CatalogueTest do
     assert fleet.module == MaplibrexDemoWeb.Scenarios.FleetScenario
     assert fleet.sample_data
     assert [:map, :marker, :geojson_layer, :image, :trail] -- fleet.components == []
+  end
+
+  # The delivery zones show what MaplibreX 0.7.0 adds to the features of a
+  # layer (#170, #171, #173), on sample zones.
+  test "the delivery zones use the layer and a line layer over its source, on sample data" do
+    {:ok, zones} = Catalogue.fetch_scenario("zones")
+
+    assert zones.module == MaplibrexDemoWeb.Scenarios.ZonesScenario
+    assert zones.sample_data
+    assert [:map, :geojson_layer, :line_layer] -- zones.components == []
   end
 
   describe "next_release/0" do

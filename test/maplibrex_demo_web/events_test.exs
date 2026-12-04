@@ -179,6 +179,11 @@ defmodule MaplibrexDemoWeb.EventsTest do
       "scenario-fleet-VAN-2" => ["marker:clicked"],
       "scenario-fleet-VAN-3" => ["marker:clicked"]
     },
+    Scenarios.ZonesScenario => %{
+      "scenario-zones-map" => @map_error,
+      "scenario-zones-areas" => ["layer:feature_clicked"],
+      "scenario-zones-outlines" => []
+    },
     Scenarios.TerrainScenario => %{
       "scenario-terrain-map" => @moved,
       "scenario-terrain-dem" => @source_error,
