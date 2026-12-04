@@ -1679,41 +1679,6 @@ msgstr "Lugares de ejemplo dibujados como grupos donde están cerca en la pantal
 msgid "The layer could not list that cluster:"
 msgstr "La capa no pudo listar ese grupo:"
 
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:122
-#, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} lets the features of a layer answer the pointer and the LiveView: feature state set from an assign or a push, the feature under the pointer lit in the browser, a wider pointer target for thin lines, a feature of a layer followed by the camera, and clusters that open on a click and give their points. It is merged on the library's main branch but not yet published on Hex."
-msgstr "MaplibreX %{version} hace que los elementos de una capa respondan al puntero y al LiveView: estado de elemento fijado desde un assign o un envío, el elemento bajo el puntero iluminado en el navegador, un objetivo más ancho para el puntero en las líneas finas, un elemento de una capa seguido por la cámara, y grupos que se abren con un clic y dan sus puntos. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
-
-#: lib/maplibrex_demo_web/live/roadmap_live.ex:127
-#, elixir-autogen, elixir-format
-msgid "MaplibreX %{version} lets the features of a layer answer the pointer and the LiveView: feature state set from an assign or a push, the feature under the pointer lit in the browser, a wider pointer target for thin lines, a feature of a layer followed by the camera, and clusters that open on a click and give their points. It is published on Hex."
-msgstr "MaplibreX %{version} hace que los elementos de una capa respondan al puntero y al LiveView: estado de elemento fijado desde un assign o un envío, el elemento bajo el puntero iluminado en el navegador, un objetivo más ancho para el puntero en las líneas finas, un elemento de una capa seguido por la cámara, y grupos que se abren con un clic y dan sus puntos. Está publicada en Hex."
-
-#: lib/maplibrex_demo_web/catalogue.ex:700
-#, elixir-autogen, elixir-format
-msgid "`cluster_expand_on_click` opens a cluster on a click, in the browser. `layer:feature_clicked` names the cluster clicked, and the push `layer:cluster_leaves` asks for its points, which the layer gives back in `layer:cluster_leaves_loaded`."
-msgstr "`cluster_expand_on_click` abre un grupo con un clic, en el navegador. `layer:feature_clicked` nombra el grupo pulsado, y el envío `layer:cluster_leaves` pide sus puntos, que la capa devuelve en `layer:cluster_leaves_loaded`."
-
-#: lib/maplibrex_demo_web/catalogue.ex:672
-#, elixir-autogen, elixir-format
-msgid "`feature_state` on `<.geojson_layer>`, and on the layers over a source they name, gives their features a state that paint reads with `[\"feature-state\", \"<key>\"]`, such as a selected row or an alert, without sending the features again. The pushes `layer:set_feature_state` and `layer:remove_feature_state` send only what changed."
-msgstr "`feature_state` en `<.geojson_layer>`, y en las capas sobre una fuente que nombran, da a sus elementos un estado que la pintura lee con `[\"feature-state\", \"<key>\"]`, como una fila seleccionada o una alerta, sin volver a enviar los elementos. Los envíos `layer:set_feature_state` y `layer:remove_feature_state` mandan solo lo que cambió."
-
-#: lib/maplibrex_demo_web/catalogue.ex:686
-#, elixir-autogen, elixir-format
-msgid "`follow` on `<.map>` takes a feature of a `<.geojson_layer>`, `{layer_id, feature_id}`, and keeps it at the centre as it keeps a marker, until the user drags the map; `map:follow_ended` then names the layer and the feature."
-msgstr "`follow` en `<.map>` acepta un elemento de un `<.geojson_layer>`, `{layer_id, feature_id}`, y lo mantiene en el centro como mantiene un marcador, hasta que el usuario arrastra el mapa; `map:follow_ended` nombra entonces la capa y el elemento."
-
-#: lib/maplibrex_demo_web/catalogue.ex:693
-#, elixir-autogen, elixir-format
-msgid "`hit_width` makes a layer answer the pointer within that many pixels of what it draws, for its events, its `cursor` and its `hover`, so that a thin line is clicked or tapped without aiming at it. A `<.fill_layer>` with `fill-opacity` 0 makes a polygon drawn by its outline answer in its whole area."
-msgstr "`hit_width` hace que una capa responda al puntero a esa cantidad de píxeles de lo que dibuja, para sus eventos, su `cursor` y su `hover`, de modo que una línea fina se pulsa o se toca sin apuntar a ella. Un `<.fill_layer>` con `fill-opacity` 0 hace que un polígono dibujado por su contorno responda en toda su área."
-
-#: lib/maplibrex_demo_web/catalogue.ex:679
-#, elixir-autogen, elixir-format
-msgid "`hover` lights the feature under the pointer in the browser, with nothing pushed: it has the feature state `hover`. The layer's element dispatches `maplibrex:feature_hovered`, so a row beside the map can light up with it, and `hover/2` and `unhover/1` light a feature from outside the map."
-msgstr "`hover` ilumina el elemento bajo el puntero en el navegador, sin enviar nada: tiene el estado de elemento `hover`. El elemento de la capa emite `maplibrex:feature_hovered`, así que una fila junto al mapa puede iluminarse con él, y `hover/2` y `unhover/1` iluminan un elemento desde fuera del mapa."
-
 #: lib/maplibrex_demo_web/examples/draw_example.html.heex:139
 #, elixir-autogen, elixir-format
 msgid "A %{mode} under way. Finish it on the map, or press Escape to give it up."
@@ -1778,3 +1743,38 @@ msgstr "Sin mode, la barra de herramientas del dibujo fija el modo en el navegad
 #, elixir-autogen, elixir-format
 msgid "Lets the user draw and edit shapes on the map, such as geofences, from a toolbar of its own or the application's buttons, sends them to the LiveView as GeoJSON, and shows the shapes the LiveView gives it."
 msgstr "Permite al usuario dibujar y editar formas en el mapa, como geocercas, desde una barra de herramientas propia o los botones de la aplicación, las envía al LiveView como GeoJSON y muestra las formas que el LiveView le da."
+
+#: lib/maplibrex_demo_web/catalogue.ex:682
+#, elixir-autogen, elixir-format
+msgid "A shape of `features` being dragged when a map style change or a new `modes` sets the drawing up again shows as `features` hold it then, with the LiveView's changes made during the drag, and the map can be dragged again afterwards."
+msgstr "Una forma de `features` que se está arrastrando cuando un cambio de estilo del mapa o un `modes` nuevo vuelven a preparar el dibujo se muestra como la tienen entonces `features`, con los cambios que el LiveView hizo durante el arrastre, y el mapa se puede volver a arrastrar después."
+
+#: lib/maplibrex_demo_web/catalogue.ex:675
+#, elixir-autogen, elixir-format
+msgid "In the select mode of `<.draw>`, the first drag after `mode` changed during a drag starts afresh: it no longer moves the corner dragged before to the pointer, nor the shape after a drag of the whole shape."
+msgstr "En el modo select de `<.draw>`, el primer arrastre después de que `mode` cambiara durante un arrastre empieza de nuevo: ya no lleva al puntero el vértice arrastrado antes, ni la forma tras un arrastre de la forma entera."
+
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:122
+#, elixir-autogen, elixir-format
+msgid "MaplibreX %{version} gives the drawing a toolbar of its own and tells the LiveView when a shape is started and when it is given up, fixes drags in the select mode that a change of mode or a restart interrupts, and keeps a pinch, a rotation and a double tap working while the map follows. It is merged on the library's main branch but not yet published on Hex."
+msgstr "MaplibreX %{version} da al dibujo una barra de herramientas propia y le dice al LiveView cuándo se empieza una forma y cuándo se abandona, corrige los arrastres en el modo select que interrumpe un cambio de modo o un reinicio, y mantiene pellizcar, girar y el doble toque mientras el mapa sigue. Está integrada en la rama main de la librería pero aún no se ha publicado en Hex."
+
+#: lib/maplibrex_demo_web/live/roadmap_live.ex:127
+#, elixir-autogen, elixir-format
+msgid "MaplibreX %{version} gives the drawing a toolbar of its own and tells the LiveView when a shape is started and when it is given up, fixes drags in the select mode that a change of mode or a restart interrupts, and keeps a pinch, a rotation and a double tap working while the map follows. It is published on Hex."
+msgstr "MaplibreX %{version} da al dibujo una barra de herramientas propia y le dice al LiveView cuándo se empieza una forma y cuándo se abandona, corrige los arrastres en el modo select que interrumpe un cambio de modo o un reinicio, y mantiene pellizcar, girar y el doble toque mientras el mapa sigue. Está publicada en Hex."
+
+#: lib/maplibrex_demo_web/catalogue.ex:703
+#, elixir-autogen, elixir-format
+msgid "With `follow`, a pinch, a two-finger rotation and a tap then a drag work on maplibre-gl 5 while the followed marker or feature moves; on maplibre-gl 6.20, a double tap no longer ends following."
+msgstr "Con `follow`, pellizcar, girar con dos dedos y tocar y luego arrastrar funcionan en maplibre-gl 5 mientras se mueve el marcador o el elemento seguido; en maplibre-gl 6.20, un doble toque ya no termina el seguimiento."
+
+#: lib/maplibrex_demo_web/catalogue.ex:696
+#, elixir-autogen, elixir-format
+msgid "`<.draw>` pushes `draw:started` when the user places the first point of a polygon, a line, a rectangle or a circle, and `draw:cancelled` when that shape is given up, so that a form beside the map can open and close with it. `events={:all}` leaves them out."
+msgstr "`<.draw>` envía `draw:started` cuando el usuario coloca el primer punto de un polígono, una línea, un rectángulo o un círculo, y `draw:cancelled` cuando abandona esa forma, para que un formulario junto al mapa pueda abrirse y cerrarse con ella. `events={:all}` los deja fuera."
+
+#: lib/maplibrex_demo_web/catalogue.ex:689
+#, elixir-autogen, elixir-format
+msgid "`toolbar` puts a toolbar of `<.draw>`'s own on the map: a button for each of its `modes` and one that cancels the shape being drawn. Without `mode` it sets the mode in the browser and pushes `draw:mode_changed`; with `mode` it asks the LiveView for it. `toolbar_labels` translates its buttons."
+msgstr "`toolbar` pone en el mapa una barra de herramientas propia de `<.draw>`: un botón por cada uno de sus `modes` y otro que cancela la forma que se está dibujando. Sin `mode` fija el modo en el navegador y envía `draw:mode_changed`; con `mode` se lo pide al LiveView. `toolbar_labels` traduce sus botones."

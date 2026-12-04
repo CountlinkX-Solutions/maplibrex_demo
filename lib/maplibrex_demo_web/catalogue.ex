@@ -40,7 +40,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
   # MAPLIBREX_PATH can run a checkout that is ahead of it. Bump it with the
   # dependency whenever the library publishes a release on Hex: the overview's
   # install step and the roadmap compare it with the version the demo runs.
-  @hex_release "0.7.0"
+  @hex_release "0.7.1"
 
   # The families of the library's README, in its order.
   @family_ids ~w(map markers layers sources images controls three_d drawing advanced)a
@@ -646,13 +646,16 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   `state` is `:merged` while the release is on the library's `main` branch
   but not yet published on Hex (`hex`, by default `hex_release/0`), and
-  `:published` once Hex has it. Source: the library's 0.7.0 changelog and
-  its closed issues: feature state on the layers (#170), `hover` (#171),
-  `follow` given a feature of a `<.geojson_layer>` (#172), `hit_width`
-  (#173), and the clusters of a `<.geojson_layer>` that open on a click and
-  give their points (#178). The demo shows them in the circle and line layer
-  examples and in the fleet, delivery zones and clustered places scenarios.
-  What 0.6.3 and earlier releases added is in their changelogs.
+  `:published` once Hex has it. Source: the library's 0.7.1 changelog and
+  its closed issues: the first drag in the select mode of `<.draw>` after a
+  change of mode interrupted one (#163), a drag that the drawing set up
+  again interrupts (#164), the toolbar of `<.draw>` (#175), `draw:started`
+  and `draw:cancelled` (#176), and touch while following on maplibre-gl 5
+  (#193). The demo shows the toolbar and the two events in the draw
+  example, and a pinch and a double tap while following in the browser
+  check of the live fleet. #197, which it closes too, fixed a test of the
+  library alone, and its changelog does not list it. What 0.7.0 and earlier
+  releases added is in their changelogs.
   """
   @spec next_release(String.t()) :: %{
           version: String.t(),
@@ -660,45 +663,45 @@ defmodule MaplibrexDemoWeb.Catalogue do
           items: [%{issues: [pos_integer()], text: String.t()}]
         }
   def next_release(hex \\ @hex_release) do
-    version = "0.7.0"
+    version = "0.7.1"
 
     %{
       version: version,
       state: if(unreleased?(version, hex), do: :merged, else: :published),
       items: [
         %{
-          issues: [170],
+          issues: [163],
           text:
             gettext(
-              "`feature_state` on `<.geojson_layer>`, and on the layers over a source they name, gives their features a state that paint reads with `[\"feature-state\", \"<key>\"]`, such as a selected row or an alert, without sending the features again. The pushes `layer:set_feature_state` and `layer:remove_feature_state` send only what changed."
+              "In the select mode of `<.draw>`, the first drag after `mode` changed during a drag starts afresh: it no longer moves the corner dragged before to the pointer, nor the shape after a drag of the whole shape."
             )
         },
         %{
-          issues: [171],
+          issues: [164],
           text:
             gettext(
-              "`hover` lights the feature under the pointer in the browser, with nothing pushed: it has the feature state `hover`. The layer's element dispatches `maplibrex:feature_hovered`, so a row beside the map can light up with it, and `hover/2` and `unhover/1` light a feature from outside the map."
+              "A shape of `features` being dragged when a map style change or a new `modes` sets the drawing up again shows as `features` hold it then, with the LiveView's changes made during the drag, and the map can be dragged again afterwards."
             )
         },
         %{
-          issues: [172],
+          issues: [175],
           text:
             gettext(
-              "`follow` on `<.map>` takes a feature of a `<.geojson_layer>`, `{layer_id, feature_id}`, and keeps it at the centre as it keeps a marker, until the user drags the map; `map:follow_ended` then names the layer and the feature."
+              "`toolbar` puts a toolbar of `<.draw>`'s own on the map: a button for each of its `modes` and one that cancels the shape being drawn. Without `mode` it sets the mode in the browser and pushes `draw:mode_changed`; with `mode` it asks the LiveView for it. `toolbar_labels` translates its buttons."
             )
         },
         %{
-          issues: [173],
+          issues: [176],
           text:
             gettext(
-              "`hit_width` makes a layer answer the pointer within that many pixels of what it draws, for its events, its `cursor` and its `hover`, so that a thin line is clicked or tapped without aiming at it. A `<.fill_layer>` with `fill-opacity` 0 makes a polygon drawn by its outline answer in its whole area."
+              "`<.draw>` pushes `draw:started` when the user places the first point of a polygon, a line, a rectangle or a circle, and `draw:cancelled` when that shape is given up, so that a form beside the map can open and close with it. `events={:all}` leaves them out."
             )
         },
         %{
-          issues: [178],
+          issues: [193],
           text:
             gettext(
-              "`cluster_expand_on_click` opens a cluster on a click, in the browser. `layer:feature_clicked` names the cluster clicked, and the push `layer:cluster_leaves` asks for its points, which the layer gives back in `layer:cluster_leaves_loaded`."
+              "With `follow`, a pinch, a two-finger rotation and a tap then a drag work on maplibre-gl 5 while the followed marker or feature moves; on maplibre-gl 6.20, a double tap no longer ends following."
             )
         }
       ]
@@ -730,7 +733,7 @@ defmodule MaplibrexDemoWeb.Catalogue do
 
   @doc """
   The version requirement that installs `hex` (by default `hex_release/0`)
-  and its later patch releases: `"~> 0.7.0"` for 0.7.0, as the library README
+  and its later patch releases: `"~> 0.7.1"` for 0.7.1, as the library README
   shows it. The patch is kept because features the install steps use (the
   `maplibrex.copy_worker` task, the `events` attribute) arrived in a patch
   release, 0.2.1.
